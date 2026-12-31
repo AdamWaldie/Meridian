@@ -11,7 +11,7 @@ use crate::icons;
 use crate::l10n::{Lang, lang, tr};
 
 thread_local! {
-    /// Whether the app is drawn dark: color tokens are lighter then, like the Mac's system colors.
+    /// Whether the app is drawn dark: color tokens are lighter then.
     static DARK: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
@@ -22,8 +22,11 @@ pub fn set_dark(dark: bool) {
 #[derive(Clone, Copy, PartialEq)]
 pub struct Rgb(pub f64, pub f64, pub f64);
 
-/// Color tokens stored with projects and labels, as in the Mac app.
+/// Color tokens stored with projects and labels, the same names in every client.
 pub const TOKENS: [&str; 10] = ["indigo", "blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "gray"];
+
+/// The text color on light surfaces, #192837.
+const INK: Rgb = Rgb(25.0 / 255.0, 40.0 / 255.0, 55.0 / 255.0);
 
 impl Rgb {
     pub fn hex(text: &str) -> Option<Rgb> {
@@ -48,21 +51,38 @@ impl Rgb {
         format!("#{:02X}{:02X}{:02X}", b(self.0), b(self.1), b(self.2))
     }
 
-    /// The macOS system color of a token, light or dark with the app. Unknown tokens fall back to gray.
+    /// The color of a token. The light set reads as text on a white card and the dark set on a dark one
+    /// (4.5:1; yellow, only ever drawn as a mark, 3:1). Unknown tokens fall back to gray.
     pub fn token(token: &str) -> Rgb {
         let (light, dark) = match token {
-            "indigo" => ("5856D6", "5E5CE6"),
-            "blue" => ("007AFF", "0A84FF"),
-            "teal" => ("59ADC4", "6AC4DC"),
-            "green" => ("28CD41", "32D74B"),
-            "yellow" => ("FFCC00", "FFD60A"),
-            "orange" => ("FF9500", "FF9F0A"),
-            "red" => ("FF3B30", "FF453A"),
-            "pink" => ("FF2D55", "FF375F"),
-            "purple" => ("AF52DE", "BF5AF2"),
-            _ => ("8E8E93", "98989D"),
+            "indigo" => ("4A5AB0", "9AA8F0"),
+            "blue" => ("0F6CBD", "62ABF5"),
+            "teal" => ("00766E", "45C2B6"),
+            "green" => ("2C7A3F", "6CC67A"),
+            "yellow" => ("A87400", "E8BE4A"),
+            "orange" => ("B4500A", "F2A065"),
+            "red" => ("C42B1C", "FF99A4"),
+            "pink" => ("B4306A", "F08CB8"),
+            "purple" => ("7A4E9C", "C3A3E0"),
+            _ => ("53677A", "A3B4C4"),
         };
         Rgb::hex(if DARK.get() { dark } else { light }).unwrap_or(Rgb::gray(0.55))
+    }
+
+    /// WCAG contrast with another color, 1 to 21.
+    pub fn contrast(self, o: Rgb) -> f64 {
+        let light = |c: Rgb| {
+            let f = |v: f64| if v <= 0.03928 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) };
+            0.2126 * f(c.0) + 0.7152 * f(c.1) + 0.0722 * f(c.2) + 0.05
+        };
+        let (a, b) = (light(self), light(o));
+        a.max(b) / a.min(b)
+    }
+
+    /// White or ink, whichever reads better on this color.
+    pub fn ink(self) -> Rgb {
+        let (white, ink) = (Rgb::gray(1.0), INK);
+        if self.contrast(white) >= self.contrast(ink) { white } else { ink }
     }
 
     pub fn rgba(self) -> gdk::RGBA {
@@ -108,8 +128,8 @@ pub fn theme_colors(project: &Project) -> Vec<Rgb> {
 
 /// Named colors for this project and appearance, then the fixed rules. Every color is mixed here to
 /// an opaque one, so the window paints two gradients and flat fills: nothing to blend per frame.
-/// The numbers are the Mac app's (`ThemeBackground`): the sidebar takes the gradient at
-/// 0.04 + 0.12 x intensity, the page a wash of it at 0.22 x intensity.
+/// The sidebar takes the gradient at 0.04 + 0.12 x intensity, the page a wash of it at 0.22 x intensity.
+/// The surfaces under it are the Windows client's (`Ui.cs`: SolidBase, Layer, SolidLayer, CardStroke).
 pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String {
     let (colors, mode, intensity) = match project {
         Some(p) => (theme_colors(p), p.theme_mode, p.theme_intensity.clamp(0, 100) as f64 / 100.0),
@@ -126,17 +146,18 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
         ThemeMode::Dark => true,
         ThemeMode::Auto => dark,
     };
-    let base = Rgb::gray(if side_dark { 0.13 } else { 0.965 });
+    let slate = |hex: &str| Rgb::hex(hex).unwrap_or(Rgb::gray(0.5));
+    let base = slate(if side_dark { "111D29" } else { "E2E9EE" });
     let strength = (0.04 + 0.12 * intensity) * if side_dark { 0.8 } else { 1.0 };
     let win = stops.map(|s| base.mix(s, strength).css());
     // The page: the window background color with the same gradient washed over it.
-    let page_base = Rgb::gray(if dark { 0.15 } else { 0.96 });
+    let page_base = slate(if dark { "192837" } else { "F1F5F8" });
     let wash = intensity * if dark { 0.55 } else { 0.7 } * 0.22;
     let pages = stops.map(|s| page_base.mix(s, wash));
     let page = pages[1];
     let lane = page.mix(Rgb::gray(0.0), if dark { 0.12 } else { 0.035 });
-    let card = if dark { Rgb(0.14, 0.20, 0.27) } else { Rgb::gray(1.0) };
-    let fg = |is_dark: bool| if is_dark { "#F5F5F7" } else { "#1D1D1F" };
+    let card = slate(if dark { "233446" } else { "FFFFFF" });
+    let fg = |is_dark: bool| if is_dark { "#E8EEF3".to_string() } else { INK.css() };
     // Grain is a small noise tile over the gradients, there only for projects that turn it up; the
     // page takes it at half strength.
     let percent = project.map(|p| p.theme_grain.clamp(0, 100)).unwrap_or(0);
@@ -153,7 +174,8 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
         "@define-color win_a {};\n@define-color win_b {};\n@define-color win_c {};\n@define-color sb_fg {};\n\
          @define-color page_a {};\n@define-color page_c {};\n\
          @define-color page_bg {};\n@define-color page_fg {};\n@define-color lane_bg {};\n@define-color card_bg {};\n\
-         @define-color border {};\n@define-color accent {};\n{}{}{}",
+         @define-color border {};\n@define-color accent {};\n@define-color on_accent {};\n\
+         @define-color warn {};\n@define-color bad {};\n{}{}{}",
         win[0],
         win[1],
         win[2],
@@ -164,8 +186,11 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
         fg(dark),
         lane.css(),
         card.css(),
-        if dark { "rgba(255,255,255,0.10)" } else { "rgba(0,0,0,0.10)" },
+        if dark { "#415569" } else { "#CBD6DF" },
         accent.css(),
+        accent.ink().css(),
+        Rgb::token("orange").css(),
+        Rgb::token("red").css(),
         include_str!("style.css"),
         grain("window.meridian-shell", "@win_a, @win_b, @win_c", grain_tile(side_dark, percent * 10)),
         grain(
@@ -177,7 +202,7 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
 }
 
 /// The noise tile for a grain strength (in thousandths), written once to the cache folder; its URI.
-/// Seeded like the Mac app's, so the pattern is the same. White specks on dark, black on light.
+/// Seeded, so the pattern is the same every time. White specks on dark, black on light.
 fn grain_tile(dark: bool, permille: i64) -> Option<String> {
     if permille == 0 {
         return None;
@@ -736,8 +761,6 @@ pub enum Glyph {
     Dot(Rgb),
     /// A project icon: SVG path data from `icons`.
     Symbol(&'static str),
-    /// A project without an icon in the bottom bar.
-    Bullet,
 }
 
 /// The width in characters of the widest of `texts`, as labels count it: a Chinese character is two wide.
@@ -773,7 +796,7 @@ pub fn glyph(g: Glyph, size: i32) -> gtk::DrawingArea {
             cr.translate(16.0, 0.0);
             cr.scale(-1.0, 1.0);
         }
-        draw(&g, cr, fg.red() > 0.5);
+        draw(&g, cr);
     });
     area
 }
@@ -993,8 +1016,7 @@ pub fn svg_path(cr: &cairo::Context, data: &str) {
     }
 }
 
-/// `on_dark`: the text is light, so type colors are lifted to stay readable.
-fn draw(g: &Glyph, cr: &cairo::Context, on_dark: bool) {
+fn draw(g: &Glyph, cr: &cairo::Context) {
     match *g {
         Glyph::Icon(name) => {
             draw_icon(name, cr);
@@ -1006,14 +1028,10 @@ fn draw(g: &Glyph, cr: &cairo::Context, on_dark: bool) {
             let _ = cr.fill();
         }
         Glyph::Symbol(path) => {
-            // A little smaller than its box, as SF Symbols sit in theirs.
+            // A little smaller than its box.
             cr.translate(1.5, 1.5);
             cr.scale(13.0 / 256.0, 13.0 / 256.0);
             svg_path(cr, path);
-            let _ = cr.fill();
-        }
-        Glyph::Bullet => {
-            circle(cr, 8.0, 8.0, 3.0);
             let _ = cr.fill();
         }
         Glyph::Status(status) => match status {
@@ -1038,7 +1056,7 @@ fn draw(g: &Glyph, cr: &cairo::Context, on_dark: bool) {
                 src(cr, Rgb::token("green"), 1.0);
                 circle(cr, 8.0, 8.0, 6.4);
                 let _ = cr.fill();
-                src(cr, Rgb::gray(1.0), 1.0);
+                src(cr, Rgb::token("green").ink(), 1.0);
                 poly(cr, &[(5.2, 8.2), (7.2, 10.2), (10.8, 6.0)]);
                 let _ = cr.stroke();
             }
@@ -1049,7 +1067,7 @@ fn draw(g: &Glyph, cr: &cairo::Context, on_dark: bool) {
                     src(cr, Rgb::token("red"), 1.0);
                     rrect(cr, 2.0, 2.0, 12.0, 12.0, 2.5);
                     let _ = cr.fill();
-                    src(cr, Rgb::gray(1.0), 1.0);
+                    src(cr, Rgb::token("red").ink(), 1.0);
                     cr.set_line_width(1.8);
                     poly(cr, &[(8.0, 4.8), (8.0, 8.8)]);
                     let _ = cr.stroke();
@@ -1080,12 +1098,11 @@ fn draw(g: &Glyph, cr: &cairo::Context, on_dark: bool) {
                 TaskKind::Improvement => "green",
                 TaskKind::Bug => "red",
             });
-            let color = if on_dark { color.mix(Rgb::gray(1.0), 0.35) } else { color };
-            src(cr, color, if on_dark { 0.24 } else { 0.16 });
-            rrect(cr, 0.0, 0.0, 16.0, 16.0, 4.0);
-            let _ = cr.fill();
             src(cr, color, 1.0);
-            cr.set_line_width(1.2);
+            // Drawn on the middle 9 units of the grid; scaled up to sit level with the other icons.
+            cr.translate(-3.2, -3.2);
+            cr.scale(1.4, 1.4);
+            cr.set_line_width(1.1);
             match kind {
                 TaskKind::Task => {
                     rrect(cr, 4.0, 4.0, 8.0, 8.0, 1.5);
@@ -1294,7 +1311,22 @@ mod tests {
         assert!(Rgb::hex("zzzzzz").is_none());
         assert_eq!(Rgb::hex("#FF8000").map(Rgb::css).as_deref(), Some("#FF8000"));
         assert_eq!(Rgb::gray(0.0).mix(Rgb::gray(1.0), 0.5).css(), "#808080");
-        assert_eq!(Rgb::token("no such token").css(), "#8E8E93");
+        assert_eq!(Rgb::token("no such token").css(), "#53677A");
+    }
+
+    #[test]
+    fn tokens_read_on_cards_and_under_their_ink() {
+        for dark in [false, true] {
+            super::set_dark(dark);
+            let card = Rgb::hex(if dark { "233446" } else { "FFFFFF" }).unwrap();
+            for token in super::TOKENS {
+                let color = Rgb::token(token);
+                let least = if token == "yellow" { 3.0 } else { 4.5 };
+                assert!(color.contrast(card) >= least, "{token}, dark: {dark}: {:.2}", color.contrast(card));
+                assert!(color.contrast(color.ink()) >= least, "ink on {token}, dark: {dark}");
+            }
+        }
+        super::set_dark(false);
     }
 
     #[test]

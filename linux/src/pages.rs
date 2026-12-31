@@ -1,7 +1,6 @@
 //! The page beside the sidebar: Home, and a project's Overview, Work items (Kanban or List),
 //! Modules, Labels, and archived items.
 
-use std::cell::Cell;
 use std::rc::Rc;
 
 use gtk::prelude::*;
@@ -26,10 +25,10 @@ pub fn build(app: &A) {
     match (s.view, project) {
         (View::Home, _) => page.append(&home(app, &s)),
         (_, None) => page.append(&welcome(app)),
-        (View::Overview, Some(p)) => shell(&page, app, p, "grid", tr!("Overview"), None, overview(&s)),
+        (View::Overview, Some(p)) => shell(&page, app, p, tr!("Overview"), None, overview(&s)),
         (View::Items, Some(p)) => {
             let body = if s.list { list(app, &s, p) } else { board(app, &s, p) };
-            shell(&page, app, p, "layers", tr!("Work items"), Some(items_bar(app, &s)), body)
+            shell(&page, app, p, tr!("Work items"), Some(items_tools(app, &s)), body)
         }
         (View::Modules, Some(p)) => {
             let a = app.clone();
@@ -40,8 +39,8 @@ pub fn build(app: &A) {
                     b.act(b.store.create_module(pid, name, String::new()));
                 });
             });
-            let bar = bar("cube", tr!("Modules"), s.modules.len(), vec![add.upcast()]);
-            shell(&page, app, p, "cube", tr!("Modules"), Some(bar), modules(app, &s))
+            let tools = (s.modules.len(), vec![add.upcast()]);
+            shell(&page, app, p, tr!("Modules"), Some(tools), modules(app, &s))
         }
         (View::Labels, Some(p)) => {
             let a = app.clone();
@@ -55,61 +54,47 @@ pub fn build(app: &A) {
                     b.act(b.store.create_label(pid, name, ui::TOKENS[count % ui::TOKENS.len()].into()));
                 });
             });
-            let bar = bar("tag", tr!("Labels"), s.labels.len(), vec![add.upcast()]);
-            shell(&page, app, p, "tag", tr!("Labels"), Some(bar), labels(app, &s))
+            let tools = (s.labels.len(), vec![add.upcast()]);
+            shell(&page, app, p, tr!("Labels"), Some(tools), labels(app, &s))
         }
-        (View::Archived, Some(p)) => shell(&page, app, p, "archive", tr!("Archived"), None, archived(app, p)),
+        (View::Archived, Some(p)) => shell(&page, app, p, tr!("Archived"), None, archived(app, p)),
     }
     app.page.append(&page);
 }
 
-/// The page header (project, then the tab), an optional toolbar, and the body.
+/// The page header: the project, the tab and how much it holds, then the tab's own tools.
 fn shell(
     page: &gtk::Box,
     app: &A,
     project: &Project,
-    icon: &'static str,
     title: &str,
-    toolbar: Option<gtk::Box>,
+    tools: Option<(usize, Vec<gtk::Widget>)>,
     body: gtk::Widget,
 ) {
-    let head = ui::hbox(10);
+    let head = ui::hbox(8);
     head.add_css_class("meridian-page-head");
-    // The icon opens the icon picker, as on the Mac.
+    // The icon opens the icon picker.
     let tile = gtk::Button::new();
-    tile.set_child(Some(&ui::project_tile(project, 24)));
+    tile.set_child(Some(&ui::project_tile(project, 20)));
     tile.add_css_class("meridian-bare");
     tile.set_tooltip_text(Some(tr!("Change Icon…")));
     let (a, p) = (app.clone(), project.clone());
     tile.connect_clicked(move |tile| dialogs::change_icon(&a, tile, gtk::PositionType::Bottom, &p));
     head.append(&tile);
     head.append(&ui::lbl(&project.name, "title"));
-    let chevron = ui::icon("chevron");
-    chevron.add_css_class("meridian-dim");
-    head.append(&chevron);
-    head.append(&ui::icon(icon));
-    head.append(&ui::lbl(title, "dim"));
+    head.append(&ui::lbl(title, "title dim"));
+    let (count, tools) = tools.map_or((None, Vec::new()), |(count, tools)| (Some(count), tools));
+    if let Some(count) = count {
+        head.append(&ui::lbl(&count.to_string(), "dim"));
+    }
     head.append(&ui::spacer());
+    for tool in tools {
+        head.append(&tool);
+    }
     head.append(&ui::menu_button(&ui::icon("dots"), tr!("Project"), dialogs::project_items(app, project)));
     page.append(&head);
-    if let Some(toolbar) = toolbar {
-        page.append(&toolbar);
-    }
     body.set_vexpand(true);
     page.append(&body);
-}
-
-fn bar(icon: &'static str, title: &str, count: usize, trailing: Vec<gtk::Widget>) -> gtk::Box {
-    let bar = ui::hbox(10);
-    bar.add_css_class("meridian-page-head");
-    bar.append(&ui::icon(icon));
-    bar.append(&ui::lbl(title, "strong"));
-    bar.append(&ui::lbl(&count.to_string(), "count"));
-    bar.append(&ui::spacer());
-    for widget in trailing {
-        bar.append(&widget);
-    }
-    bar
 }
 
 fn scrolled(app: &A, name: &str, child: &impl IsA<gtk::Widget>) -> gtk::Widget {
@@ -263,10 +248,10 @@ fn card(app: &A, s: &State, key: &str, task: &TaskItem, row: Option<&SwimlaneMov
         top.append(&ui::lbl(&task_id(key, task), "dim small"));
     }
     card.append(&top);
-    card.append(&ui::wrapped(&task.title, "card-title", 30));
+    card.append(&ui::wrapped(&task.title, "card-title", 24));
     let chips = chips(s, task);
     if !chips.is_empty() {
-        card.append(&ui::flow(chips, 264));
+        card.append(&ui::flow(chips, LANE - 42));
     }
 
     let (a, id) = (app.clone(), task.id.clone());
@@ -349,49 +334,43 @@ fn lane_items(app: &A, s: &State, lane: &Lane) -> Vec<Item> {
     items
 }
 
+/// The narrowest a lane gets: four fit beside the sidebar in the default window. Wider windows share the rest.
+const LANE: i32 = 232;
+
 fn column(app: &A, s: &State, key: &str, lane: &Lane) -> gtk::Box {
     let column = ui::vbox(8);
     column.add_css_class("meridian-lane");
-    column.set_size_request(304, -1);
+    column.set_size_request(LANE, -1);
+    column.set_hexpand(true);
     let visible = shown(s, lane);
 
     let cards = lane_cards(app, s, key, lane, &visible, &column, None);
 
-    // "New task" turns into a field in place; Return adds the item, leaving the field puts the row back.
-    let at_top = Rc::new(Cell::new(false));
-    let stack = gtk::Stack::new();
+    // The header's plus shows a field above the cards; Return adds the item, leaving the field hides it.
     let entry = gtk::Entry::new();
     entry.set_placeholder_text(Some(tr!("Task title")));
-    let add_row = ui::hbox(8);
-    add_row.append(&ui::icon("plus"));
-    add_row.append(&ui::lbl(tr!("New task"), ""));
-    let start = {
-        let (stack, entry, at_top) = (stack.clone(), entry.clone(), at_top.clone());
-        Rc::new(move |top: bool| {
-            at_top.set(top);
-            stack.set_visible_child_name("entry");
-            entry.grab_focus();
-        })
-    };
-    let begin = start.clone();
-    let add = ui::button(&add_row, "bare dim", "", move || begin(false));
-    add.set_halign(gtk::Align::Start);
-    stack.add_named(&add, Some("add"));
-    stack.add_named(&entry, Some("entry"));
-    let (a, lane_id, top) = (app.clone(), lane.id.clone(), at_top.clone());
+    entry.set_visible(false);
+    let (a, lane_id) = (app.clone(), lane.id.clone());
     entry.connect_activate(move |entry| {
         let title = entry.text().to_string();
         if !title.trim().is_empty() {
-            a.act(a.store.create_task(lane_id.clone(), title, top.get()));
+            a.act(a.store.create_task(lane_id.clone(), title, true));
         }
     });
     let focus = gtk::EventControllerFocus::new();
-    let back = stack.clone();
-    focus.connect_leave(move |_| back.set_visible_child_name("add"));
+    let field = entry.downgrade();
+    focus.connect_leave(move |_| {
+        if let Some(field) = field.upgrade() {
+            field.set_visible(false);
+        }
+    });
     entry.add_controller(focus);
-    cards.append(&stack);
+    cards.prepend(&entry);
 
-    let head = lane_header(app, s, lane, visible.len(), move || start(true));
+    let head = lane_header(app, s, lane, visible.len(), move || {
+        entry.set_visible(true);
+        entry.grab_focus();
+    });
     column.append(&head);
     let scroller = gtk::ScrolledWindow::builder()
         .hscrollbar_policy(gtk::PolicyType::Never)
@@ -411,7 +390,7 @@ fn lane_header(app: &A, s: &State, lane: &Lane, count: usize, add: impl Fn() + '
     head.append(&ui::lbl(&lane.name, "strong"));
     head.append(&ui::lbl(&count.to_string(), "count"));
     head.append(&ui::spacer());
-    head.append(&ui::button(&ui::icon("plus"), "bare", tr!("New task"), add));
+    head.append(&ui::button(&ui::icon("plus"), "bare", tr!("New work item"), add));
     head.append(&ui::menu_button(&ui::icon("dots"), tr!("Lane"), lane_items(app, s, lane)));
     head
 }
@@ -584,8 +563,6 @@ fn display_menu(app: &A, s: &State) -> gtk::MenuButton {
     list.append(&ui::lbl(tr!("Swimlanes"), "section"));
     let groups =
         picker(&list, &[tr!("None" as "swimlanes"), tr!("Module"), tr!("Priority"), tr!("Label")], s.swimlanes);
-    list.append(&ui::lbl(tr!("Cards"), "section"));
-    let cards = picker(&list, &["Liquid Glass", tr!("Solid")], s.solid as usize);
     list.append(&ui::lbl(tr!("Density"), "section"));
     let density = picker(&list, &[tr!("Comfortable"), tr!("Compact")], s.dense as usize);
     list.append(&ui::lbl(tr!("Done lanes show"), "section"));
@@ -604,17 +581,16 @@ fn display_menu(app: &A, s: &State) -> gtk::MenuButton {
             backlog.is_active(),
             groups.selected() as usize,
             density.selected() == 1,
-            cards.selected() == 1,
             DAYS[(done.selected() as usize).min(2)],
         );
         let old = {
             let s = a.st.borrow();
-            (s.show, s.backlog_column, s.swimlanes, s.dense, s.solid, s.done_days)
+            (s.show, s.backlog_column, s.swimlanes, s.dense, s.done_days)
         };
         if new != old {
             {
                 let mut s = a.st.borrow_mut();
-                (s.show, s.backlog_column, s.swimlanes, s.dense, s.solid, s.done_days) = new;
+                (s.show, s.backlog_column, s.swimlanes, s.dense, s.done_days) = new;
             }
             a.save_settings();
             a.refresh();
@@ -622,7 +598,7 @@ fn display_menu(app: &A, s: &State) -> gtk::MenuButton {
     })
 }
 
-fn items_bar(app: &A, s: &State) -> gtk::Box {
+fn items_tools(app: &A, s: &State) -> (usize, Vec<gtk::Widget>) {
     let mut trailing: Vec<gtk::Widget> = Vec::new();
     // One module's items, opened from the sidebar or the Modules page: its name, and a way back.
     if let Some(module) = s.modules.iter().find(|m| Some(&m.id) == s.filter.module.as_ref()) {
@@ -644,11 +620,9 @@ fn items_bar(app: &A, s: &State) -> gtk::Box {
     }
     trailing.push(filter_menu(app, s).upcast());
     trailing.push(display_menu(app, s).upcast());
-    let a = app.clone();
-    trailing.push(ui::text_button(tr!("Add work item"), "pill primary", move || dialogs::new_task(&a, None)).upcast());
     let hidden = |l: &&Lane| !s.list && !s.backlog_column && l.status == TaskStatus::Backlog;
     let count = s.lanes.iter().filter(|l| !hidden(l)).map(|lane| shown(s, lane).len()).sum();
-    bar("layers", tr!("Work items"), count, trailing)
+    (count, trailing)
 }
 
 // A multi-label card can occur in several rows. Replace only the label it was dragged from.
@@ -719,7 +693,7 @@ fn grouped_board(app: &A, s: &State, project: &Project) -> gtk::Widget {
     for (lane, tasks) in &lanes {
         let (a, id) = (app.clone(), lane.id.clone());
         let header = lane_header(app, s, lane, tasks.len(), move || dialogs::new_task(&a, Some(id.clone())));
-        header.set_width_request(304);
+        header.set_width_request(LANE);
         headers.append(&header);
     }
     content.append(&headers);
@@ -734,7 +708,7 @@ fn grouped_board(app: &A, s: &State, project: &Project) -> gtk::Widget {
             count += visible.len();
             let cell = ui::vbox(0);
             cell.add_css_class("meridian-lane");
-            cell.set_size_request(304, 52);
+            cell.set_size_request(LANE, 52);
             if visible.is_empty() {
                 cell.append(&ui::lbl(tr!("Empty"), "dim small"));
             }
@@ -778,7 +752,8 @@ fn board(app: &A, s: &State, project: &Project) -> gtk::Widget {
     if s.swimlanes != 0 {
         return grouped_board(app, s, project);
     }
-    let lanes = ui::hbox(14);
+    let lanes = ui::hbox(12);
+    lanes.set_homogeneous(true);
     lanes.set_margin_top(14);
     lanes.set_margin_bottom(14);
     lanes.set_margin_start(14);

@@ -1,4 +1,4 @@
-//! The two popovers taken from the Mac app: the project icon picker (`IconPicker.swift`) and the
+//! Two popovers: the project icon picker (`IconPicker.swift`) and the
 //! theme editor (`ThemeEditor.swift`). Both apply every change at once and stay open over it.
 
 use std::cell::{Cell, RefCell};
@@ -52,7 +52,7 @@ struct Emoji {
     category: usize,
 }
 
-/// The category bar, in the Mac app's order: name, icon, and the groups of GTK's emoji data in it.
+/// The category bar: name, icon, and the groups of GTK's emoji data in it.
 fn categories() -> [(&'static str, &'static str, &'static [u32]); 8] {
     [
         (tr!("Smileys & People"), "face.smiling", &[0, 1]),

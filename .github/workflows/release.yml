@@ -7,7 +7,7 @@
 # The DMG is attached twice: Meridian-0.2.0.dmg, and Meridian.dmg, which the
 # site's download links point at through releases/latest, so they never change.
 # The Linux app goes beside it the same way: Meridian-0.2.0-linux-x86_64.tar.gz and
-# Meridian-linux-x86_64.tar.gz. Unpack it and run ./install.sh; the font and icons are inside.
+# Meridian-linux-x86_64.tar.gz. Unpack it and run ./install.sh; the icons are inside.
 # The Windows zips (x64 and arm64) attach the same way after the DMG job creates the release.
 #
 # The Mac app is signed with the project's own certificate ("Meridian Release Signing", self-signed,
@@ -95,7 +95,7 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           mkdir -p dist/Meridian
-          cp linux/target/release/meridian linux/install.sh linux/fonts/Inter-LICENSE.txt dist/Meridian/
+          cp linux/target/release/meridian linux/install.sh dist/Meridian/
           cp site/shared/icons/columns-dark.png dist/Meridian/meridian.png
           tar -C dist -czf "dist/Meridian-$version-linux-x86_64.tar.gz" Meridian
           cp "dist/Meridian-$version-linux-x86_64.tar.gz" dist/Meridian-linux-x86_64.tar.gz
