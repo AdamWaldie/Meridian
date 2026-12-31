@@ -1,0 +1,4 @@
+[bindings.swift]
+module_name = "MeridianCore"
+ffi_module_name = "MeridianCoreFFI"
+ffi_module_filename = "MeridianCoreFFI"
