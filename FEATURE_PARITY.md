@@ -28,8 +28,8 @@ symbol decides it, so "❌ GUI · ✅ CLI" counts as ❌).
 | Platform | ✅ Full | ◐ Partial | ❌ Missing in GUI | Rows |
 |---|---|---|---|---|
 | macOS | 113 | 17 | 20 | 150 |
-| Windows | 112 | 22 | 16 | 150 |
-| Linux | 40 | 55 | 55 | 150 |
+| Windows | 111 | 21 | 18 | 150 |
+| Linux | 41 | 54 | 55 | 150 |
 
 Headline gaps:
 
@@ -56,7 +56,7 @@ Headline gaps:
 | Sidebar resize by dragging its edge | ✅ 210–320pt, persisted | ✅ 210–320pt, persisted on release | ❌ fixed 240px minimum, no handle |
 | Hide/show sidebar | ✅ ⌘S, animated | ✅ title bar button or Ctrl+S, animated | ✅ Ctrl+S, not animated; below 1100px it also hides while a task is open |
 | Peek sidebar from the left edge when hidden | ✅ 6pt strip, 350ms grace | ✅ 6pt strip, 350ms grace | ❌ |
-| Page frame (rounded card inset around the page) | ✅ width/corner/full-screen options | ✅ same options, Ctrl+Alt+F; off unless turned on | ❌ by design: the page sits flush beside the sidebar |
+| Page frame (rounded card inset around the page) | ✅ width/corner/full-screen options | ❌ by design: the page sits flush beside the sidebar | ❌ by design: same as Windows |
 | Window size/position persisted | ✅ frame autosaved by name | ✅ bounds incl. maximized, 800×560 min | ◐ size and maximized state restored, placement left to the window manager |
 | Launch failure screen + error surfacing | ✅ "Can't Open Your Data" + error alert | ✅ failure window with Retry and the data and backup folders + closable InfoBar | ✅ selectable error and store path, Retry and Quit on launch failure, AlertDialog on failed actions |
 | One-open-at-a-time overlay rule | ✅ 18 presentation cases, mutually exclusive | ✅ Presentation enum, mutually exclusive | ◐ modal dialogs independent; no central arbitration |
@@ -80,7 +80,7 @@ Headline gaps:
 | Project Settings | ◐ name/key/notes/repo/icon/label renames/new label atomic on Save; label color and delete write immediately | ✅ name/key/notes/icon and label names, colors, new and deleted labels atomic on Save; a refused key writes none of it | ◐ name/key/icon/theme only; no notes, repo, or label editing |
 | Git repository linking in GUI | ✅ path field + folder chooser | ◐ Git Repository… in the project menu; typed path only, no folder chooser | ❌ CLI |
 | Project color as its own picker | ❌ color token assigned by rotation at creation, never editable; theme colors are separate | ✅ picked in the theme editor | ✅ picked in the theme editor |
-| Project icon picker (emoji + symbols + clear) | ◐ search in emoji tab only; 111 SF Symbols (mostly filled) | ◐ search in both tabs; 92 of the 111 symbols (names that share a drawing show once): 19 drawn from vector paths, rest Segoe glyphs | ◐ search in emoji tab only; 111 symbols redrawn from Phosphor paths |
+| Project icon picker (emoji + symbols + clear) | ◐ search in emoji tab only; 111 SF Symbols (mostly filled) | ◐ search in both tabs; 92 of the 111 symbols (names that share a drawing show once): 19 drawn from vector paths, rest Segoe glyphs | ◐ GTK's own emoji chooser with its search; no search over the 111 symbols, redrawn from Phosphor paths |
 | Tabs Overview/Board/Modules/Labels with shortcuts | ✅ ⌘1–4 | ✅ Ctrl+1–4 | ◐ tabs exist, no shortcuts |
 
 ## 3. Board, list & lanes
@@ -208,13 +208,13 @@ Headline gaps:
 
 | Feature | macOS | Windows | Linux |
 |---|---|---|---|
-| Settings window with panes + search jump-to-setting | ✅ 880×700 default (resizable, Esc clears search then closes), 7 panes, ⌘F search, ⌘K handoff, scroll + highlight | ✅ 880×700 default (resizable, Esc clears search then closes), 7 panes, Ctrl+F search, Ctrl+K handoff | ◐ single 440px modal, subset of controls, no search, no panes |
-| Appearance system/light/dark + accent choice | ✅ follows system accent option | ✅ follows Windows accent option | ✅ follows GNOME scheme/accent when available (other desktops: light unless set); accent defaults to blue, system accent is opt-in |
-| Global interface style (glass vs solid everywhere) | ✅ Liquid Glass / Solid setting | ❌ no setting (the experimental "tinted search and menus" only tints those) | ❌ no setting; always solid |
-| Card glass/solid style | ✅ own setting, real glass effect | ◐ "Acrylic" label over a translucent brush in dark mode only; light cards opaque white (no AcrylicBrush used) | ❌ no setting; always solid |
+| Settings window with panes + search jump-to-setting | ✅ 880×700 default (resizable, Esc clears search then closes), 7 panes, ⌘F search, ⌘K handoff, scroll + highlight | ✅ 880×700 default (resizable, Esc clears search then closes), 6 panes, Ctrl+F search, Ctrl+K handoff | ◐ single 440px modal, subset of controls, no search, no panes |
+| Appearance system/light/dark + accent choice | ✅ follows system accent option | ✅ follows Windows accent option | ✅ follows GNOME scheme/accent when available (other desktops: light unless set); accent defaults to teal, system accent is opt-in |
+| Global interface style (glass vs solid everywhere) | ✅ Liquid Glass / Solid setting | ❌ no setting; always solid | ❌ no setting; always solid |
+| Card glass/solid style | ✅ own setting, real glass effect | ❌ no setting; always solid | ❌ no setting; always solid |
 | Per-project theme editor (≤3 colors, Auto/Light/Dark, intensity, grain) | ✅ Arc-style dot field, live preview, saves on close | ◐ ten named colors, mode, and strength with live preview; keeps but can't edit a blend or grain | ◐ same as Windows |
 | Theme tint scope (window+sidebar / sidebar only / off) | ✅ | ✅ | ❌ no setting; theme always tints window, sidebar, and page |
-| App icon picker, 10 styles × light/dark look | ✅ live Dock icon; Finder icon updates at next build | ✅ live window icon and matching Start Menu and taskbar shortcuts | ◐ name-only dropdown, no thumbnails; writes hicolor PNG |
+| App icon picker, 10 styles × light/dark look | ✅ live Dock icon; Finder icon updates at next build | ✅ live window icon and matching Start Menu and taskbar shortcuts | ✅ named tiles in a popover; writes the hicolor PNG launchers read |
 | Interface languages and right-to-left layout | ◐ English, Arabic, Brazilian Portuguese, French, German, Japanese, Korean, Simplified Chinese, Spanish, Ukrainian, and Vietnamese, following the system or Settings › General, from the next time the app opens, with right-to-left layout; the core's error messages and connector text stay as they come | ◐ English, Arabic, Brazilian Portuguese, French, German, Japanese, Korean, Polish, Simplified Chinese, Spanish, Ukrainian, and Vietnamese, following Windows or Settings › General, switched live, with right-to-left layout; the welcome page, connectors, subtasks, and some newer texts stay English | ◐ English, Arabic, Brazilian Portuguese, French, German, Japanese, Korean, Simplified Chinese, Spanish, Ukrainian, and Vietnamese, following the system or Settings, switched at once, with right-to-left layout; the core's error messages and emoji search words stay English |
 | Open at launch (Home or last project) | ✅ | ✅ | ◐ last project restored; no setting |
 | Settings storage | ✅ UserDefaults | ✅ `settings.json` beside the store | ✅ key=value file in XDG config |
@@ -332,8 +332,8 @@ binary on all three platforms, and the GUIs above simply don't expose them.
   height and hidden with the sidebar; sidebar peek with 350ms grace; AppKit menus as
   fallback when SwiftUI sidebar context menus don't appear; Show in Finder for the data
   file, backups, and connector folders.
-- **Windows:** Mica backdrop with theme wash/gradient/grain layering; Keyboard Shortcuts dialog (Ctrl+/); "tinted
-  search and menus" experimental overlay tinting; runtime-generated multi-size `.ico` app
+- **Windows:** Mica backdrop with theme wash/gradient/grain layering; Keyboard Shortcuts dialog (Ctrl+/);
+  runtime-generated multi-size `.ico` app
   icon; Settings buttons that copy `claude mcp add` commands for Windows and WSL; PATH
   install toggle; honours the Windows Animations setting and High Contrast; notes editor
   with its own 200-step undo/redo and plain-text paste; per-project board display settings
