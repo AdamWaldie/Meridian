@@ -1,8 +1,8 @@
 # Website
 
-A landing page and a changelog, plain HTML, CSS, and JavaScript with no build step, showing the app's light
-look: `index.html`, `styles.css`, `main.js` (reveal on scroll), and `theme.js`, a working copy of
-the app's theme editor that recolors a small window.
+A landing page and a changelog, plain HTML, CSS, and JavaScript with no build step, in the app's own
+colors: `index.html`, `styles.css`, and `main.js` (the download button for the visitor's platform, and
+the star count).
 
 The changelog (`changelog.html`, `changelog.css`, `changelog.js`) draws the GitHub releases' notes
 from `shared/releases.js`. The Pages workflow rewrites that file on every deploy, so a release needs
@@ -15,9 +15,9 @@ release a headline, add it to `ABOUT` in `changelog.js`. Every release folds; th
   download and repository links). Pages have the same text written in; the script fills elements
   marked `data-fact` and `data-fact-href`. The Pages workflow sets the version from the latest
   release.
-- `shared/clips/`: the motion clips, light and dark, as MP4 with a still. `shared/clips.js` plays
-  them (only on screen, never with reduced motion).
-- `shared/shots/`: app screenshots from `mac/tools/snap.sh`, as JPEG at 2000 px wide.
+- `shared/shots/linux-*.webp`: the screenshots on the page, from the Linux app at twice its size
+  (`GDK_SCALE=2`) with the sample data. The other shots and `shared/clips/` show the macOS app and
+  are not used by the page.
 - `shared/icons/`: the ten app icons as light and dark tiles, from `mac/tools/make_icon --tiles`.
 
 ## Preview
@@ -28,5 +28,5 @@ python3 -m http.server 4173 --directory site
 
 Then open http://localhost:4173/.
 
-Downloads point at `releases/latest/download/Meridian.dmg`, which the release workflow attaches
-to every release, so the links never change.
+Downloads point at `releases/latest/download/`, where the release workflow attaches the same file
+names to every release, so the links never change.
