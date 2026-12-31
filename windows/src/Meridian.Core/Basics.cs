@@ -289,7 +289,7 @@ public static class Names
 
 public static class Palette
 {
-    public static readonly string[] Tokens = { "indigo", "blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "gray" };
+    public static readonly string[] Tokens = { "teal", "blue", "green", "yellow", "orange", "red", "pink", "purple", "indigo", "gray" };
 
     public static string Hex(string token) => token switch
     {
@@ -418,6 +418,17 @@ public sealed record SpaceTheme(string[] Stops, ThemeMode Mode, string Base, dou
         var colors = project.ThemeColors.Where(color => Hsb.FromHex(color) is not null).ToList();
         return colors.Count > 0 ? colors : new List<string> { Palette.Hex(project.Color) };
     }
+
+    /// The project in one of the named colors: a color set, a blend, or grain from elsewhere goes.
+    public static Project WithColor(Project project, string token) => project with
+    {
+        Color = token, ThemeColors = new(), ThemeGrain = 0,
+        ThemeIntensity = project.ThemeIntensity == 0 ? 50 : project.ThemeIntensity,
+    };
+
+    /// The color the editor marks: none for a theme that is off, or whose colors have no name.
+    public static string PickedColor(Project project) =>
+        project.ThemeIntensity > 0 && project.ThemeColors.Count == 0 ? project.Color : "";
 
     public SpaceTheme MixedWith(SpaceTheme other, double fraction)
     {

@@ -1298,15 +1298,6 @@ Ative Configurações › Geral › “Adicionar meridian ao PATH” para usá-l
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>Tema do projeto</value>
   </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>Campo de cor. Esquerda e direita alteram o matiz. Para cima e para baixo alteram a saturação.</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>Remover a cor selecionada</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>Adicionar uma cor</value>
-  </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>Seguir o sistema</value>
   </data>
@@ -1315,12 +1306,6 @@ Ative Configurações › Geral › “Adicionar meridian ao PATH” para usá-l
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>Barra lateral escura</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>Paleta anterior</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>Próxima paleta</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>Sem cor</value>
@@ -1333,15 +1318,6 @@ Ative Configurações › Geral › “Adicionar meridian ao PATH” para usá-l
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>Tonalidade · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>Textura granulada</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>Granulação</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>Granulação · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>Configurações do Meridian</value>

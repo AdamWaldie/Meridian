@@ -435,9 +435,7 @@ foreach ($theme in @('light', 'dark')) {
     Step 'theme editor' {
         Keys 'ctrl+shift+t'
         Wait 'theme-intensity'
-        Wait 'theme-grain'
-        Invoke-Ui 'theme-add'
-        Wait 'theme-remove'
+        Invoke-Ui 'swatch-teal'
         Shot 'theme-editor'
         Keys 'esc'
         Gone 'theme-intensity'

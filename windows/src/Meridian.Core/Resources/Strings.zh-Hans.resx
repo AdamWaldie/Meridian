@@ -1723,18 +1723,6 @@
     <value>项目主题</value>
     <comment>Theme editor automation name</comment>
   </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>颜色选择区。左右键调整色相，上下键调整饱和度。</value>
-    <comment>Color field accessibility label</comment>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>移除所选颜色</value>
-    <comment>Remove handle tooltip</comment>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>添加颜色</value>
-    <comment>Add handle tooltip</comment>
-  </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>跟随系统</value>
     <comment>Theme mode auto tooltip</comment>
@@ -1746,14 +1734,6 @@
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>深色侧边栏</value>
     <comment>Theme mode dark tooltip</comment>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>上一组配色</value>
-    <comment>Swatches previous tooltip</comment>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>下一组配色</value>
-    <comment>Swatches next tooltip</comment>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>无颜色</value>
@@ -1769,18 +1749,6 @@
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>着色 · {0}%</value>
-    <comment>{0} = percentage</comment>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>颗粒纹理</value>
-    <comment>Grain dial tooltip</comment>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>颗粒感</value>
-    <comment>Grain 0 label</comment>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>颗粒感 · {0}%</value>
     <comment>{0} = percentage</comment>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">

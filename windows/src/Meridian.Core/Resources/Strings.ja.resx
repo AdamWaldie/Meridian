@@ -1298,15 +1298,6 @@
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>プロジェクトのテーマ</value>
   </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>カラー フィールド。左右キーで色相、上下キーで彩度を変更します。</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>選択中の色を削除</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>色を追加</value>
-  </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>システム設定に合わせる</value>
   </data>
@@ -1315,12 +1306,6 @@
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>ダーク サイドバー</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>前のパレット</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>次のパレット</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>色なし</value>
@@ -1333,15 +1318,6 @@
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>色合い · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>粒子の質感</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>粒子</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>粒子 · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>Meridian の設定</value>

@@ -59,9 +59,11 @@ pub fn set_icon(name: &str) -> std::io::Result<()> {
     std::fs::write(path, bytes)
 }
 
-/// The first run of a bare binary puts the chosen (or default) icon in place; a chosen one stays.
+/// Puts the chosen (or default) icon in place on the first run of a bare binary, and again when the
+/// one there is an older version's drawing.
 pub fn ensure_icon(chosen: &str) {
-    if !icon_path().exists() {
+    let there = std::fs::read(icon_path()).unwrap_or_default();
+    if !ICONS.iter().any(|(_, png)| *png == there) {
         let _ = set_icon(if chosen.is_empty() { DEFAULT_ICON } else { chosen });
     }
 }

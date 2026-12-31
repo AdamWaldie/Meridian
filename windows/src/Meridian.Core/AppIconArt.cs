@@ -5,47 +5,42 @@ namespace Meridian.Core;
 
 public static class AppIconArt
 {
-    private abstract record Shape(double Alpha);
-    private sealed record Box(double X, double Y, double W, double H, double R, double Alpha, double Stroke = 0) : Shape(Alpha);
-    private sealed record Disc(double X, double Y, double R, double Alpha, double Stroke = 0) : Shape(Alpha);
-    private sealed record Line((double X, double Y)[] Points, double Width, double Alpha) : Shape(Alpha);
-    private sealed record Arc(double X, double Y, double R, double From, double To, double Width, double Alpha) : Shape(Alpha);
-    private sealed record LeftHalf(double X, double Y, double R, double Alpha) : Shape(Alpha);
+    /// A shape on a 100 by 100 grid, in the ink or, for the one part that stands out, the accent.
+    private abstract record Shape(bool Accent);
+    private sealed record Box(double X, double Y, double W, double H, double Stroke = 0, bool Accent = false) : Shape(Accent);
+    private sealed record Ring(double X, double Y, double R, double Stroke) : Shape(false);
+    private sealed record Disc(double X, double Y, double R) : Shape(true);
+    private sealed record Line((double X, double Y)[] Points, double Width, bool Accent = false) : Shape(Accent);
+    private sealed record Arc(double X, double Y, double R, double From, double To, double Width) : Shape(false);
+    private sealed record LeftHalf(double X, double Y, double R) : Shape(true);
 
-    private static Shape[] Glyph(AppIconStyle style)
+    // The same marks as mac/Sources/Meridian/AppIconArt.swift; change both.
+    private static Shape[] Glyph(AppIconStyle style) => style switch
     {
-        const double full = 1, soft = 0.5;
-        return style switch
+        // Three lanes, the middle one short: a board, and an M.
+        AppIconStyle.Columns => new Shape[] { new Box(10, 14, 22, 72), new Box(39, 14, 22, 40, Accent: true), new Box(68, 14, 22, 72) },
+        AppIconStyle.Roadmap => new Shape[] { new Box(8, 16, 46, 18), new Box(28, 41, 50, 18, Accent: true), new Box(52, 66, 40, 18) },
+        AppIconStyle.Checkmark => new Shape[] { new Box(16, 20, 64, 64, 10), new Line(new[] { (34.0, 48.0), (49.0, 63.0), (88.0, 18.0) }, 13, true) },
+        AppIconStyle.Stack => new Shape[] { new Box(26, 14, 48, 10), new Box(18, 32, 64, 10), new Box(10, 50, 80, 36, Accent: true) },
+        AppIconStyle.Cycle => new Shape[] { new Arc(50, 50, 34, -20, 250, 12), new Disc(50 + 34 * Math.Cos(Math.PI * -55 / 180), 50 + 34 * Math.Sin(Math.PI * -55 / 180), 11) },
+        AppIconStyle.Forward => new Shape[]
         {
-            AppIconStyle.Columns => new Shape[] { new Box(12, 12, 21, 76, 8, full), new Box(39.5, 12, 21, 52, 8, full), new Box(67, 12, 21, 30, 8, full) },
-            AppIconStyle.Roadmap => new Shape[] { new Box(10, 16, 46, 16, 8, full), new Box(28, 42, 50, 16, 8, full), new Box(50, 68, 40, 16, 8, soft) },
-            AppIconStyle.Checkmark => new Shape[] { new Disc(50, 50, 38, full, 9), new Line(new[] { (32.0, 51.0), (45.0, 64.0), (69.0, 38.0) }, 10, full) },
-            AppIconStyle.Stack => new Shape[] { new Box(24, 12, 52, 9, 4.5, 0.4), new Box(16, 26, 68, 10, 5, 0.7), new Box(8, 42, 84, 46, 11, full) },
-            AppIconStyle.Cycle => new Shape[]
-            {
-                new Arc(50, 50, 34, -50, 250, 11, full),
-                new Disc(50 + 34 * Math.Cos(Math.PI * -70 / 180), 50 + 34 * Math.Sin(Math.PI * -70 / 180), 9, full),
-            },
-            AppIconStyle.Forward => new Shape[]
-            {
-                new Line(new[] { (22.0, 22.0), (48.0, 50.0), (22.0, 78.0) }, 12, soft),
-                new Line(new[] { (50.0, 22.0), (76.0, 50.0), (50.0, 78.0) }, 12, full),
-            },
-            AppIconStyle.Modules => new Shape[]
-            {
-                new Box(16, 16, 28, 28, 8, full, 7), new Box(56, 16, 28, 28, 8, full, 7), new Box(16, 56, 28, 28, 8, full, 7),
-                new Box(52.5, 52.5, 35, 35, 10, full),
-            },
-            AppIconStyle.Progress => new Shape[] { new Disc(50, 50, 37, full, 9), new LeftHalf(50, 50, 23, full) },
-            AppIconStyle.Checklist => new Shape[]
-            {
-                new Disc(20, 20, 9, full), new Box(38, 14, 52, 12, 6, soft),
-                new Disc(20, 50, 9, full), new Box(38, 44, 40, 12, 6, soft),
-                new Disc(20, 80, 7.5, full, 4.5), new Box(38, 74, 52, 12, 6, full),
-            },
-            _ => new Shape[] { new Disc(50, 50, 37, full, 9), new Disc(50, 50, 19, soft, 9), new Disc(50, 50, 7, full) },
-        };
-    }
+            new Line(new[] { (20.0, 20.0), (48.0, 50.0), (20.0, 80.0) }, 13),
+            new Line(new[] { (52.0, 20.0), (80.0, 50.0), (52.0, 80.0) }, 13, true),
+        },
+        AppIconStyle.Modules => new Shape[] { new Box(12, 12, 34, 34), new Box(54, 12, 34, 34), new Box(12, 54, 34, 34), new Box(54, 54, 34, 34, Accent: true) },
+        AppIconStyle.Progress => new Shape[] { new Ring(50, 50, 36, 11), new LeftHalf(50, 50, 22) },
+        AppIconStyle.Checklist => new Shape[]
+        {
+            new Box(10, 14, 16, 16), new Box(38, 15, 52, 14),
+            new Box(10, 42, 16, 16), new Box(38, 43, 40, 14),
+            new Box(10, 70, 16, 16, Accent: true), new Box(38, 71, 52, 14, Accent: true),
+        },
+        _ => new Shape[] { new Ring(50, 50, 36, 11), new Disc(50, 50, 16) },
+    };
+
+    /// Corner radius of every bar and square on the grid.
+    private const double Corner = 3;
 
     private static double RoundBox(double px, double py, double x, double y, double w, double h, double r)
     {
@@ -67,15 +62,17 @@ public static class AppIconArt
 
     private static double Distance(Shape shape, double x, double y) => shape switch
     {
-        Box box when box.Stroke > 0 => Math.Abs(RoundBox(x, y, box.X, box.Y, box.W, box.H, box.R)) - box.Stroke / 2,
-        Box box => RoundBox(x, y, box.X, box.Y, box.W, box.H, box.R),
-        Disc disc when disc.Stroke > 0 => Math.Abs(Math.Sqrt(Math.Pow(x - disc.X, 2) + Math.Pow(y - disc.Y, 2)) - disc.R) - disc.Stroke / 2,
-        Disc disc => Math.Sqrt(Math.Pow(x - disc.X, 2) + Math.Pow(y - disc.Y, 2)) - disc.R,
+        Box box when box.Stroke > 0 => Math.Abs(RoundBox(x, y, box.X, box.Y, box.W, box.H, Corner)) - box.Stroke / 2,
+        Box box => RoundBox(x, y, box.X, box.Y, box.W, box.H, Corner),
+        Ring ring => Math.Abs(Radius(x - ring.X, y - ring.Y) - ring.R) - ring.Stroke / 2,
+        Disc disc => Radius(x - disc.X, y - disc.Y) - disc.R,
         Line line => Enumerable.Range(0, line.Points.Length - 1).Min(index => Segment(x, y, line.Points[index], line.Points[index + 1])) - line.Width / 2,
         Arc arc => ArcDistance(arc, x, y) - arc.Width / 2,
-        LeftHalf half => Math.Max(Math.Sqrt(Math.Pow(x - half.X, 2) + Math.Pow(y - half.Y, 2)) - half.R, x - half.X),
+        LeftHalf half => Math.Max(Radius(x - half.X, y - half.Y) - half.R, x - half.X),
         _ => double.MaxValue,
     };
+
+    private static double Radius(double dx, double dy) => Math.Sqrt(dx * dx + dy * dy);
 
     private static double ArcDistance(Arc arc, double x, double y)
     {
@@ -89,40 +86,44 @@ public static class AppIconArt
         return Math.Min(Math.Sqrt(Math.Pow(x - ax, 2) + Math.Pow(y - ay, 2)), Math.Sqrt(Math.Pow(x - bx, 2) + Math.Pow(y - by, 2)));
     }
 
+    /// A flat tile in the app's slate with a thin edge, BGRA. The accent is the app's teal.
     public static byte[] Render(AppIconStyle style, AppIconLook look, int size, double margin = 0.04)
     {
-        var dark = look == AppIconLook.Dark;
-        var (top, bottom) = dark ? (0.16, 0.04) : (1.0, 0.91);
-        var ink = dark ? 1.0 : 0.06;
+        var (fill, edge, ink, accent) = look == AppIconLook.Dark
+            ? (0x192837, 0x415569, 0xF1F5F8, 0x45C2B6)
+            : (0xF1F5F8, 0xCBD6DF, 0x192837, 0x00766E);
         var shapes = Glyph(style);
         var pixels = new byte[size * size * 4];
         var tile = size * (1 - 2 * margin);
         var origin = size * margin;
-        var radius = tile * 0.225;
-        var glyphSide = tile * 0.58;
+        var radius = tile * 0.12;
+        var line = Math.Max(1, tile * 0.012);
+        var glyphSide = tile * 0.6;
         var glyphOrigin = origin + (tile - glyphSide) / 2;
         var gridPerPixel = 100 / glyphSide;
+        var color = new double[3];
+        void Paint(int rgb, double coverage)
+        {
+            for (var channel = 0; channel < 3; channel++) color[channel] += ((rgb >> (8 * channel) & 0xFF) - color[channel]) * coverage;
+        }
         for (var row = 0; row < size; row++)
         {
             for (var column = 0; column < size; column++)
             {
                 var px = column + 0.5;
                 var py = row + 0.5;
-                var tileCoverage = Math.Clamp(0.5 - RoundBox(px, py, origin, origin, tile, tile, radius), 0, 1);
+                var tileDistance = RoundBox(px, py, origin, origin, tile, tile, radius);
+                var tileCoverage = Math.Clamp(0.5 - tileDistance, 0, 1);
                 if (tileCoverage <= 0) continue;
-                var gray = top + (bottom - top) * Math.Clamp((py - origin) / tile, 0, 1);
-                var gx = (px - glyphOrigin) * gridPerPixel;
-                var gy = (py - glyphOrigin) * gridPerPixel;
+                Paint(edge, 1);
+                Paint(fill, Math.Clamp(0.5 - (tileDistance + line), 0, 1));
                 foreach (var shape in shapes)
                 {
-                    var coverage = Math.Clamp(0.5 - Distance(shape, gx, gy) / gridPerPixel, 0, 1) * shape.Alpha;
-                    gray += (ink - gray) * coverage;
+                    var distance = Distance(shape, (px - glyphOrigin) * gridPerPixel, (py - glyphOrigin) * gridPerPixel);
+                    Paint(shape.Accent ? accent : ink, Math.Clamp(0.5 - distance / gridPerPixel, 0, 1));
                 }
-                var value = (byte)Math.Round(Math.Clamp(gray, 0, 1) * 255);
                 var index = (row * size + column) * 4;
-                pixels[index] = value;
-                pixels[index + 1] = value;
-                pixels[index + 2] = value;
+                for (var channel = 0; channel < 3; channel++) pixels[index + channel] = (byte)Math.Round(color[channel]);
                 pixels[index + 3] = (byte)Math.Round(tileCoverage * 255);
             }
         }
@@ -166,13 +167,14 @@ public static class AppIconArt
     public static string FileName(AppIconStyle style, AppIconLook look) =>
         $"{AppSettings.RawValue(style)}-{AppSettings.RawValue(look)}.ico";
 
-    /// Writes the icon file once using a unique temporary file so concurrent processes cannot race on a shared .tmp path.
+    /// Writes the icon file once, and again when the one there is older than this program and so may be an
+    /// earlier drawing. Uses a unique temporary file so concurrent processes cannot race on a shared .tmp path.
     public static string EnsureIconFile(string folder, AppIconStyle style, AppIconLook look)
     {
         Directory.CreateDirectory(folder);
         var name = FileName(style, look);
         var file = Path.Combine(folder, name);
-        if (File.Exists(file)) return file;
+        if (File.Exists(file) && File.GetLastWriteTimeUtc(file) >= Installed()) return file;
 
         var temp = Path.Combine(folder, $"{name}.{Guid.NewGuid():N}.tmp");
         try
@@ -180,7 +182,7 @@ public static class AppIconArt
             File.WriteAllBytes(temp, Ico(style, look));
             try
             {
-                File.Move(temp, file, overwrite: false);
+                File.Move(temp, file, overwrite: true);
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException && File.Exists(file))
             {
@@ -202,6 +204,9 @@ public static class AppIconArt
         }
         return file;
     }
+
+    private static DateTime Installed() =>
+        Environment.ProcessPath is { } program ? File.GetLastWriteTimeUtc(program) : DateTime.MinValue;
 
     public static byte[] Ico(AppIconStyle style, AppIconLook look)
     {

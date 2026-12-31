@@ -1297,15 +1297,6 @@ Bật Cài đặt › Chung › «Thêm meridian vào PATH» để dùng lệnh 
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>Giao diện dự án</value>
   </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>Trường màu. Trái và phải đổi sắc độ; lên và xuống đổi độ bão hòa.</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>Gỡ màu đã chọn</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>Thêm một màu</value>
-  </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>Theo hệ thống</value>
   </data>
@@ -1314,12 +1305,6 @@ Bật Cài đặt › Chung › «Thêm meridian vào PATH» để dùng lệnh 
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>Thanh bên tối</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>Bảng màu trước</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>Bảng màu tiếp theo</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>Không màu</value>
@@ -1332,15 +1317,6 @@ Bật Cài đặt › Chung › «Thêm meridian vào PATH» để dùng lệnh 
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>Phủ màu · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>Kết cấu hạt</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>Hạt</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>Hạt · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>Cài đặt Meridian</value>

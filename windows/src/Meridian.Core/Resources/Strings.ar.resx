@@ -1298,15 +1298,6 @@
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>مظهر المشروع</value>
   </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>حقل الألوان. اليمين واليسار يغيّران درجة اللون، والأعلى والأسفل يغيّران التشبّع.</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>إزالة اللون المحدد</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>إضافة لون</value>
-  </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>اتباع النظام</value>
   </data>
@@ -1315,12 +1306,6 @@
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>شريط جانبي داكن</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>اللوحة السابقة</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>اللوحة التالية</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>بدون لون</value>
@@ -1333,15 +1318,6 @@
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>الصبغة · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>ملمس التحبيب</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>التحبيب · متوقف</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>التحبيب · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>إعدادات Meridian</value>

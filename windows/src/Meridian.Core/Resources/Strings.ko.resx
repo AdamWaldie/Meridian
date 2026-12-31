@@ -1298,15 +1298,6 @@
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>프로젝트 테마</value>
   </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>색 영역입니다. 왼쪽/오른쪽 키는 색상을, 위/아래 키는 채도를 변경합니다.</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>선택한 색 제거</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>색 추가</value>
-  </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>시스템 설정 따르기</value>
   </data>
@@ -1315,12 +1306,6 @@
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>어두운 사이드바</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>이전 색상표</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>다음 색상표</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>색 없음</value>
@@ -1333,15 +1318,6 @@
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>색조 · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>입자 질감</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>입자</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>입자 · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>Meridian 설정</value>

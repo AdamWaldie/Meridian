@@ -1298,15 +1298,6 @@
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>Тема проєкту</value>
   </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>Поле кольору. Стрілки ліворуч і праворуч змінюють відтінок. Угору та вниз – насиченість.</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>Прибрати вибраний колір</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>Додати колір</value>
-  </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>Як у системі</value>
   </data>
@@ -1315,12 +1306,6 @@
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>Темна бічна панель</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>Попередня палітра</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>Наступна палітра</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>Без кольору</value>
@@ -1333,15 +1318,6 @@
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>Відтінок · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>Зерниста текстура</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>Зернистість</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>Зернистість · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>Налаштування Meridian</value>

@@ -1170,7 +1170,7 @@ public sealed class AppModel : INotifyPropertyChanged
         {
             var themed = draft with
             {
-                ThemeColors = project.ThemeColors.ToList(), ThemeMode = project.ThemeMode,
+                Color = project.Color, ThemeColors = project.ThemeColors.ToList(), ThemeMode = project.ThemeMode,
                 ThemeIntensity = project.ThemeIntensity, ThemeGrain = project.ThemeGrain,
             };
             if (!themed.Same(draft)) ProjectDraft = themed;
