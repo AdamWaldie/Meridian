@@ -1,5 +1,5 @@
-//! The sidebar: one project at a time, its tabs, pins, modules, and labels, and the projects along
-//! the bottom.
+//! The title bar, and the sidebar: every project by name, the open one with its tabs, then its pins,
+//! modules, and labels.
 
 use gtk::prelude::*;
 use gtk4 as gtk;
@@ -26,50 +26,44 @@ fn row(icon: &impl IsA<gtk::Widget>, text: &str, trailing: &str, selected: bool,
     row
 }
 
+/// The app's name on the left and search in the middle; GTK adds the window buttons.
+pub fn title_bar(app: &A) {
+    let start = &app.title_start;
+    ui::clear(start);
+    let a = app.clone();
+    start.append(&ui::button(&ui::icon("list"), "bare", tr!("Hide or show the sidebar"), move || a.toggle_sidebar()));
+    let logo = gtk::Image::from_paintable(crate::assets::icon_texture(&app.st.borrow().icon).as_ref());
+    logo.set_pixel_size(18);
+    start.append(&logo);
+    start.append(&ui::lbl("Meridian", "strong"));
+
+    let hint = ui::hbox(8);
+    hint.append(&ui::icon("search"));
+    let text = ui::lbl(tr!("Search"), "");
+    text.set_hexpand(true);
+    hint.append(&text);
+    hint.append(&ui::lbl("Ctrl K", "small"));
+    let a = app.clone();
+    let search = ui::button(&hint, "title-search", tr!("Search"), move || dialogs::palette(&a));
+    search.set_size_request(340, -1);
+    // The label inside expands; the button itself stays this wide.
+    search.set_hexpand(false);
+    search.set_halign(gtk::Align::Center);
+    app.title.set_title_widget(Some(&search));
+}
+
 pub fn build(app: &A) {
     let bar = &app.sidebar;
     ui::clear(bar);
     let s = app.st.borrow();
 
-    // Window buttons and the app name; dragging here moves the window.
-    let top = ui::vbox(6);
-    let controls = ui::hbox(0);
-    controls.set_height_request(26);
-    let lights = gtk::WindowControls::new(gtk::PackType::Start);
-    lights.add_css_class("meridian-lights");
-    lights.set_valign(gtk::Align::Center);
-    controls.append(&lights);
-    top.append(&controls);
-    let brand = ui::hbox(8);
-    brand.set_margin_start(8);
-    brand.set_margin_bottom(8);
-    // The app icon chosen in Settings, as the Mac app shows its own.
-    match crate::assets::icon_texture(&s.icon) {
-        Some(texture) => {
-            let logo = gtk::Image::from_paintable(Some(&texture));
-            logo.set_pixel_size(20);
-            logo.add_css_class("meridian-logo");
-            brand.append(&logo);
-        }
-        None => brand.append(&ui::icon("kanban")),
-    }
-    brand.append(&ui::lbl("Meridian", "brand"));
-    top.append(&brand);
-    let handle = gtk::WindowHandle::new();
-    handle.set_child(Some(&top));
-    bar.append(&handle);
-
     let a = app.clone();
     bar.append(&row(&ui::icon("compose"), tr!("New work item" as "sidebar"), "Ctrl N", false, move || {
         dialogs::new_task(&a, None)
     }));
-    let a = app.clone();
-    bar.append(&row(&ui::icon("search"), tr!("Search"), "Ctrl K", false, move || dialogs::palette(&a)));
 
     let list = ui::vbox(1);
-    list.set_margin_top(10);
     let tabs = [
-        (View::Home, "home", tr!("Home")),
         (View::Overview, "grid", tr!("Overview")),
         (View::Items, "layers", tr!("Work items")),
         (View::Modules, "cube", tr!("Modules")),
@@ -78,16 +72,44 @@ pub fn build(app: &A) {
     // A module or label row below is the selected one when the filter is just that row.
     let shortcut = s.modules.iter().any(|m| s.filter == Filter::module(&m.id))
         || s.labels.iter().any(|l| s.filter == Filter::label(&l.id));
-    for (view, icon, title) in tabs {
-        if view != View::Home && s.pid.is_empty() {
+    let a = app.clone();
+    list.append(&row(&ui::icon("home"), tr!("Home"), "Ctrl 0", s.view == View::Home, move || a.go(View::Home)));
+
+    let head = ui::hbox(0);
+    let title = ui::lbl(tr!("Projects"), "section");
+    title.set_hexpand(true);
+    head.append(&title);
+    let a = app.clone();
+    let add = ui::button(&ui::icon("plus"), "bare", tr!("New project (Ctrl Shift N)"), move || {
+        dialogs::edit_project(&a, None)
+    });
+    add.set_valign(gtk::Align::End);
+    head.append(&add);
+    list.append(&head);
+    for (index, project) in s.projects.iter().enumerate() {
+        let open = project.id == s.pid;
+        let (a, pid) = (app.clone(), project.id.clone());
+        let project_row = row(&ui::project_tile(project, 18), &project.name, "", false, move || a.open_project(&pid));
+        if open {
+            project_row.add_css_class("meridian-strong");
+        }
+        if index < 9 {
+            project_row.set_tooltip_text(Some(&format!("{} (Alt {})", project.name, index + 1)));
+        }
+        let (a, p, target) = (app.clone(), project.clone(), project_row.clone());
+        ui::on_right_click(&project_row, move |x, y| {
+            ui::context_menu(&target, x, y, dialogs::project_items(&a, &p));
+        });
+        list.append(&project_row);
+        if !open {
             continue;
         }
-        let a = app.clone();
-        let tab = row(&ui::icon(icon), title, "", s.view == view && !shortcut, move || a.go(view));
-        if view == View::Home {
-            tab.set_margin_bottom(10);
+        for (view, icon, title) in tabs {
+            let a = app.clone();
+            let tab = row(&ui::icon(icon), title, "", s.view == view && !shortcut, move || a.go(view));
+            tab.add_css_class("meridian-nested");
+            list.append(&tab);
         }
-        list.append(&tab);
     }
 
     if !s.pins.is_empty() {
@@ -179,32 +201,6 @@ pub fn build(app: &A) {
         .build();
     bar.append(&scroller);
 
-    // Settings, the projects, New Project.
-    let bottom = ui::hbox(4);
     let a = app.clone();
-    bottom.append(&ui::button(&ui::icon("gear"), "bare", tr!("Settings (Ctrl ,)"), move || dialogs::settings(&a)));
-    bottom.append(&ui::spacer());
-    for (index, project) in s.projects.iter().enumerate() {
-        let (a, pid) = (app.clone(), project.id.clone());
-        // Dots, as in Arc; the current project shows its icon, if it has one.
-        let tile: gtk::Widget = if project.id == s.pid && !project.icon.is_empty() {
-            ui::project_tile(project, 18)
-        } else {
-            ui::glyph(Glyph::Bullet, 18).upcast()
-        };
-        if project.id != s.pid {
-            tile.set_opacity(0.45);
-        }
-        let tip = if index < 9 { format!("{} (Alt {})", project.name, index + 1) } else { project.name.clone() };
-        let b = ui::button(&tile, "bare", &tip, move || a.open_project(&pid));
-        let (a, p, target) = (app.clone(), project.clone(), b.clone());
-        ui::on_right_click(&b, move |x, y| ui::context_menu(&target, x, y, dialogs::project_items(&a, &p)));
-        bottom.append(&b);
-    }
-    bottom.append(&ui::spacer());
-    let a = app.clone();
-    bottom.append(&ui::button(&ui::icon("plus"), "bare", tr!("New project (Ctrl Shift N)"), move || {
-        dialogs::edit_project(&a, None)
-    }));
-    bar.append(&bottom);
+    bar.append(&row(&ui::icon("gear"), tr!("Settings"), "Ctrl ,", false, move || dialogs::settings(&a)));
 }

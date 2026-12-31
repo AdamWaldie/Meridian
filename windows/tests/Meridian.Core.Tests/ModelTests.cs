@@ -822,14 +822,14 @@ public class ModelTests
         using (var temp = new TempStore(seeded: false))
         {
             var settings = AppSettings.InMemory();
-            var model = new AppModel(temp.Store, temp.Path, settings, fresh, supportsDefaultGrain: true);
+            var model = new AppModel(temp.Store, temp.Path, settings, fresh);
             Assert.True(model.IsShowingWelcome);
             Assert.Equal(0, settings.Double(SettingKey.OnboardingVersion));
 
             model.StartProjectFromWelcome();
             Assert.False(model.IsShowingWelcome);
             Assert.NotNull(model.ProjectDraft);
-            Assert.Equal(Onboarding.DefaultProjectGrain, model.ProjectDraft!.ThemeGrain);
+            Assert.Equal(0, model.ProjectDraft!.ThemeGrain);
 
             model.CancelNewProject();
             Assert.True(model.IsShowingWelcome);
@@ -850,8 +850,7 @@ public class ModelTests
             Assert.False(model.IsShowingWelcome);
             Assert.Equal(ProjectTab.WorkItems, model.ProjectTab);
             Assert.Equal(Onboarding.CurrentVersion, settings.Double(SettingKey.OnboardingVersion));
-            Assert.Equal(Onboarding.DefaultProjectGrain, model.SelectedProject!.ThemeGrain);
-            Assert.Equal("SPACE", model.SelectedProject.Key);
+            Assert.Equal("SPACE", model.SelectedProject!.Key);
             Assert.True(model.ShowFirstTaskAction);
             Assert.Empty(model.Tasks);
             temp.Store.CreateTask(model.Lanes[1].Id, "First task", false);
@@ -859,13 +858,11 @@ public class ModelTests
             Assert.False(model.ShowFirstTaskAction);
         }
 
-        // Low-end system disables default grain on new project drafts.
         using (var temp = new TempStore(seeded: false))
         {
             var settings = AppSettings.InMemory();
-            var model = new AppModel(temp.Store, temp.Path, settings, fresh, supportsDefaultGrain: false);
+            var model = new AppModel(temp.Store, temp.Path, settings, fresh);
             model.StartProjectFromWelcome();
-            Assert.Equal(0, model.ProjectDraft!.ThemeGrain);
             model.CancelNewProject();
             model.SkipWelcome();
             Assert.False(model.IsShowingWelcome);
@@ -873,7 +870,7 @@ public class ModelTests
             Assert.Equal(Onboarding.CurrentVersion, settings.Double(SettingKey.OnboardingVersion));
 
             // Relaunch after skip does not show welcome again.
-            var relaunched = new AppModel(temp.Store, temp.Path, settings, fresh, supportsDefaultGrain: false);
+            var relaunched = new AppModel(temp.Store, temp.Path, settings, fresh);
             Assert.False(relaunched.IsShowingWelcome);
         }
 

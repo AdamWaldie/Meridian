@@ -6,7 +6,7 @@ namespace Meridian.App;
 
 public static class IconPicker
 {
-    public static FrameworkElement Build(MainWindow shell, Project project, Action<string> pick, bool compact = false)
+    public static FrameworkElement Build(MainWindow shell, Project project, Action<string> pick)
     {
         var current = project.Icon;
         var iconTiles = new Dictionary<string, FrameworkElement>(StringComparer.OrdinalIgnoreCase);
@@ -14,8 +14,8 @@ public static class IconPicker
         var tabs = new SelectorBar();
         var emojiTab = new SelectorBarItem { Text = L10n.Get("IconPicker_EmojiTab") }.Id("icon-tab-emoji");
         var iconTab = new SelectorBarItem { Text = L10n.Get("IconPicker_IconTab") }.Id("icon-tab-icon");
-        tabs.Items.Add(emojiTab);
         tabs.Items.Add(iconTab);
+        tabs.Items.Add(emojiTab);
 
         var emojiGrid = Grid(emoji: true);
         emojiGrid.Id("icon-emoji-grid");
@@ -102,8 +102,8 @@ public static class IconPicker
             categories.Children.Add(button);
         }
 
-        var clear = Ui.IconButton("", L10n.Get("IconPicker_RemoveTip"), () => Pick(""), 12).Id("icon-clear");
-        var body = new Grid { Height = compact ? 280 : 330 };
+        var clear = Ui.Button(L10n.Get("IconPicker_NoIcon"), () => Pick("")).Id("icon-clear");
+        var body = new Grid { Height = 330 };
         body.Children.Add(emojiPane);
         body.Children.Add(symbols);
         void ShowTab()
@@ -117,9 +117,9 @@ public static class IconPicker
         ShowTab();
         Select();
 
-        var root = Ui.Column(8, Ui.Columns("*,auto", tabs, clear), body);
-        root.Width = compact ? 300 : 316;
-        root.Padding = compact ? new Thickness(0) : new Thickness(12);
+        var root = Ui.Column(8, tabs, body, clear);
+        root.Width = 316;
+        root.Padding = new Thickness(12);
         root.Id("icon-picker", L10n.Get("IconPicker_AccessibleName"));
         return root;
     }

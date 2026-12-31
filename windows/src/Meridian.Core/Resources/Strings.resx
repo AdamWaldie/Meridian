@@ -704,14 +704,6 @@
     <value>Go to Project 1–9</value>
     <comment>Shortcuts dialog entry</comment>
   </data>
-  <data name="Cmd_HidePageFrame" xml:space="preserve">
-    <value>Hide Page Frame</value>
-    <comment>Toggle command</comment>
-  </data>
-  <data name="Cmd_ShowPageFrame" xml:space="preserve">
-    <value>Show Page Frame</value>
-    <comment>Toggle command</comment>
-  </data>
   <data name="Cmd_HideSidebar" xml:space="preserve">
     <value>Hide Sidebar</value>
     <comment>Toggle command</comment>
@@ -1683,10 +1675,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
     <value>Delete label</value>
     <comment>Delete label button tooltip</comment>
   </data>
-  <data name="ProjectSettings_SectionIcon" xml:space="preserve">
-    <value>Icon</value>
-    <comment>Project settings section</comment>
-  </data>
   <data name="ProjectSettings_SectionTheme" xml:space="preserve">
     <value>Theme</value>
     <comment>Project settings section</comment>
@@ -1694,10 +1682,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
   <data name="ProjectSettings_SectionLabels" xml:space="preserve">
     <value>Labels</value>
     <comment>Project settings section</comment>
-  </data>
-  <data name="ProjectSettings_ThemeHint" xml:space="preserve">
-    <value>Opens beside the sidebar: colors, light or dark, intensity, and grain, shown live.</value>
-    <comment>Project settings theme hint</comment>
   </data>
   <data name="ProjectSettings_LabelColorTip" xml:space="preserve">
     <value>Label color</value>
@@ -1715,25 +1699,13 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
     <value>Icon</value>
     <comment>Icon picker tab</comment>
   </data>
-  <data name="IconPicker_RemoveTip" xml:space="preserve">
-    <value>Remove the icon</value>
+  <data name="IconPicker_NoIcon" xml:space="preserve">
+    <value>No icon</value>
     <comment>Clear icon button tooltip</comment>
   </data>
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>Project theme</value>
     <comment>Theme editor automation name</comment>
-  </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>Color field. Left and right change hue. Up and down change saturation.</value>
-    <comment>Color field accessibility label</comment>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>Remove the selected color</value>
-    <comment>Remove handle tooltip</comment>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>Add a color</value>
-    <comment>Add handle tooltip</comment>
   </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>Follow the system</value>
@@ -1746,14 +1718,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>Dark sidebar</value>
     <comment>Theme mode dark tooltip</comment>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>Previous palette</value>
-    <comment>Swatches previous tooltip</comment>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>Next palette</value>
-    <comment>Swatches next tooltip</comment>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>No color</value>
@@ -1769,18 +1733,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>Tint · {0}%</value>
-    <comment>{0} = percentage</comment>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>Grain texture</value>
-    <comment>Grain dial tooltip</comment>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>Grain</value>
-    <comment>Grain 0 label</comment>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>Grain · {0}%</value>
     <comment>{0} = percentage</comment>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
@@ -1807,10 +1759,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
     <value>{0} Settings</value>
     <comment>{0} = pane title</comment>
   </data>
-  <data name="Settings_Pixels" xml:space="preserve">
-    <value>{0} px</value>
-    <comment>{0} = pixel count</comment>
-  </data>
   <data name="Settings_Tab_General" xml:space="preserve">
     <value>General</value>
     <comment>Settings tab</comment>
@@ -1831,20 +1779,12 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
     <value>Data</value>
     <comment>Settings tab</comment>
   </data>
-  <data name="Settings_Tab_Icon" xml:space="preserve">
-    <value>Icon</value>
-    <comment>Settings tab</comment>
-  </data>
   <data name="Settings_Tab_Connectors" xml:space="preserve">
     <value>Connectors</value>
     <comment>Settings tab</comment>
   </data>
   <data name="Settings_Section_Agents" xml:space="preserve">
     <value>Agents</value>
-    <comment>Settings section</comment>
-  </data>
-  <data name="Settings_Section_PageFrame" xml:space="preserve">
-    <value>Page frame</value>
     <comment>Settings section</comment>
   </data>
   <data name="Settings_Section_ShowOnCards" xml:space="preserve">
@@ -1861,10 +1801,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
   </data>
   <data name="Settings_Section_MoveData" xml:space="preserve">
     <value>Move your data</value>
-    <comment>Settings section</comment>
-  </data>
-  <data name="Settings_Section_AppIcon" xml:space="preserve">
-    <value>App icon</value>
     <comment>Settings section</comment>
   </data>
   <data name="Setting_Language" xml:space="preserve">
@@ -1920,7 +1856,7 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
     <comment>Setting title</comment>
   </data>
   <data name="Setting_Accent_Desc" xml:space="preserve">
-    <value>Choose a color for buttons and selection highlights. The first swatch follows Windows.</value>
+    <value>Choose a color for buttons and selection highlights.</value>
     <comment>Setting description</comment>
   </data>
   <data name="Setting_Density" xml:space="preserve">
@@ -1934,34 +1870,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
   <data name="Setting_Density_DescDefault" xml:space="preserve">
     <value>Spacing on board cards.</value>
     <comment>Setting description</comment>
-  </data>
-  <data name="Setting_TintedOverlays" xml:space="preserve">
-    <value>Tinted search and menus</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_TintedOverlays_Desc" xml:space="preserve">
-    <value>Experimental appearance for the search palette and menus.</value>
-    <comment>Setting description</comment>
-  </data>
-  <data name="Setting_PageFrame" xml:space="preserve">
-    <value>Frame around the page</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_PageFrame_Desc" xml:space="preserve">
-    <value>The page sits on a rounded card with the project's theme around it. Ctrl+Alt+F turns it on or off.</value>
-    <comment>Setting description</comment>
-  </data>
-  <data name="Setting_PageFrameWidth" xml:space="preserve">
-    <value>Frame width</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_PageCornerRadius" xml:space="preserve">
-    <value>Page corners</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_PageFrameInFullScreen" xml:space="preserve">
-    <value>In full screen</value>
-    <comment>Setting title</comment>
   </data>
   <data name="Setting_SidebarAutoHides" xml:space="preserve">
     <value>Show the hidden sidebar when pointing at the left edge</value>
@@ -1987,21 +1895,9 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
     <value>Show modules and labels</value>
     <comment>Setting title</comment>
   </data>
-  <data name="Setting_SidebarFootnote" xml:space="preserve">
-    <value>Each project has its own color, gradient, intensity, and grain in Project Settings. Pin tasks and modules to a project's page from their menus, and click a section title to fold it. Click a project's dot at the bottom of the sidebar, press Ctrl+Alt+← or Ctrl+Alt+→, or Alt+1 to Alt+9 to switch.</value>
-    <comment>Sidebar settings footnote</comment>
-  </data>
   <data name="Setting_BoardScopeFootnote" xml:space="preserve">
     <value>These board options apply to {0}.</value>
     <comment>{0} = project name</comment>
-  </data>
-  <data name="Setting_CardStyle" xml:space="preserve">
-    <value>Cards</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_CardStyle_Desc" xml:space="preserve">
-    <value>Acrylic cards let the project's theme show through the board.</value>
-    <comment>Setting description</comment>
   </data>
   <data name="Setting_ShowTaskId" xml:space="preserve">
     <value>Type and ID</value>
@@ -2151,14 +2047,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
     <value>Move your data to another computer or keep a copy anywhere. The file is the same JSON the Mac app reads.</value>
     <comment>Setting description</comment>
   </data>
-  <data name="Setting_AppIconLook" xml:space="preserve">
-    <value>Look</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>A white or a black tile. It keeps its look in light and dark mode.</value>
-    <comment>Setting description</comment>
-  </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>App icon</value>
     <comment>Setting title</comment>
@@ -2234,22 +2122,6 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
   <data name="Opt_Layout_List" xml:space="preserve">
     <value>List</value>
     <comment>WorkLayout.List</comment>
-  </data>
-  <data name="Opt_CardStyle_Solid" xml:space="preserve">
-    <value>Solid</value>
-    <comment>CardStyle.Solid</comment>
-  </data>
-  <data name="Opt_CardStyle_Glass" xml:space="preserve">
-    <value>Acrylic</value>
-    <comment>CardStyle.Glass</comment>
-  </data>
-  <data name="Opt_FullScreen_Keep" xml:space="preserve">
-    <value>Keep frame</value>
-    <comment>FullScreenFrame.Keep</comment>
-  </data>
-  <data name="Opt_FullScreen_Hide" xml:space="preserve">
-    <value>Hide frame</value>
-    <comment>FullScreenFrame.Hide</comment>
   </data>
   <data name="Opt_NewTaskPos_Top" xml:space="preserve">
     <value>Top of the lane</value>

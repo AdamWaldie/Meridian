@@ -47,8 +47,6 @@ public sealed record PaletteCommand(string Id, string Title, string Glyph, strin
             C("all-projects", L10n.Get("Cmd_AllProjects"), "", "Ctrl+P", "all projects list switch go", m => m.ShowProjectList()),
             C("manage", L10n.Get("Cmd_ManageProjects"), "", "Ctrl+Alt+P", "manage projects archive restore reorder", m => m.IsManagingProjects = true),
             C("sidebar", L10n.Get(model.IsSidebarVisible ? "Cmd_HideSidebar" : "Cmd_ShowSidebar"), "", "Ctrl+S", "hide show sidebar toggle", m => m.ToggleSidebar()),
-            C("frame", L10n.Get(model.ShowsPageFrame ? "Cmd_HidePageFrame" : "Cmd_ShowPageFrame"), "", "Ctrl+Alt+F", "hide show page frame toggle border window",
-                m => m.ShowsPageFrame = !m.ShowsPageFrame),
         };
 
         if (model.SpaceProject is { } project)

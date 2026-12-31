@@ -21,9 +21,6 @@ window.FACTS = {
   windowsArm: "https://github.com/AdamWaldie/meridian/releases/latest/download/Meridian-windows-arm64.zip",
   linux: "https://github.com/AdamWaldie/meridian/releases/latest/download/Meridian-linux-x86_64.tar.gz",
   releases: "https://github.com/AdamWaldie/meridian/releases",
-  donate: "https://ko-fi.com/igorrivera",
-  build: "https://github.com/AdamWaldie/meridian#build-from-source",
-  license: "https://github.com/AdamWaldie/meridian/blob/main/LICENSE",
 };
 
 (() => {

@@ -1,49 +1,46 @@
 /* Colors come from named colors that ui::stylesheet writes in front of this file. Classes carry an meridian- prefix: desktop themes style .card, .sidebar, .title. */
-window, popover { font-family: "Inter Variable", Inter, sans-serif; }
 window.meridian-shell { background: @win_b; color: @page_fg; font-size: 13px; }
 window.meridian-dialog { background: @page_bg; color: @page_fg; font-size: 13px; }
+window.meridian-palette { border: 1px solid @border; }
+window.meridian-dialog > .titlebar { background: @page_bg; color: @page_fg; border: none; box-shadow: none; }
 /* A menu takes the page's colors, not the desktop theme's: the theme can be dark while the page is light. */
 popover > contents, popover > arrow { background-color: @card_bg; color: @page_fg; }
 
 .meridian-sidebar, .meridian-panel { color: @sb_fg; }
-.meridian-sidebar { padding: 4px 10px 8px 10px; }
-.meridian-brand { font-weight: 700; font-size: 14px; }
-.meridian-row { padding: 6px 10px; border-radius: 3px; }
+.meridian-sidebar { padding: 4px 8px 8px 8px; }
+.meridian-row { padding: 6px 10px; border-radius: 4px; }
+.meridian-row.meridian-nested { padding-left: 38px; }
+.meridian-row.meridian-nested:dir(rtl) { padding-left: 10px; padding-right: 38px; }
 .meridian-row:hover { background: alpha(currentColor, 0.08); }
-.meridian-row.meridian-sel { background: alpha(@accent, 0.16); box-shadow: inset 3px 0 @accent; font-weight: 600; }
-.meridian-row.meridian-sel:dir(rtl) { box-shadow: inset -3px 0 @accent; }
-.meridian-section { font-size: 11px; font-weight: 600; opacity: 0.6; padding: 12px 10px 4px 10px; }
-.meridian-dim { opacity: 0.6; }
+.meridian-row.meridian-sel { background: alpha(currentColor, 0.1); font-weight: 600; }
+.meridian-section { font-size: 12px; opacity: 0.75; padding: 16px 10px 4px 10px; }
+.meridian-dim { opacity: 0.75; }
 .meridian-small { font-size: 11px; }
 
-.meridian-page { background: @page_bg; color: @page_fg; border-radius: 3px; margin: 8px 8px 8px 0; }
-.meridian-page:dir(rtl) { margin: 8px 0 8px 8px; }
-.meridian-page.meridian-full { margin: 8px; }
-.meridian-page-head { padding: 12px 18px; border-bottom: 1px solid @border; }
-.meridian-title { font-weight: 700; font-size: 16px; }
-.meridian-h1 { font-weight: 700; font-size: 26px; }
+.meridian-page { background: @page_bg; color: @page_fg; }
+.meridian-page-head { padding: 12px 16px 4px 16px; }
+.meridian-title { font-weight: 600; font-size: 15px; }
+.meridian-title.meridian-dim { font-weight: 400; }
+.meridian-h1 { font-weight: 600; font-size: 22px; }
 .meridian-strong { font-weight: 600; }
-.meridian-count { background: alpha(@accent, 0.16); border-radius: 3px; padding: 0 7px; font-size: 11px; font-weight: 600; }
+.meridian-count { font-size: 12px; opacity: 0.75; }
 .meridian-sep { border-bottom: 1px solid @border; }
 
-.meridian-lane { border-top: 2px solid @accent; background: @lane_bg; border-radius: 3px; padding: 8px; }
+.meridian-lane { border-radius: 4px; padding: 4px; }
 .meridian-lane.meridian-drop { background: alpha(@accent, 0.14); }
-.meridian-card { background: @card_bg; border-radius: 3px; padding: 10px 12px; border: 1px solid @border; }
-/* Liquid Glass cards (optional): the lane and theme show through; chips stay readable on top. */
-.meridian-glass .meridian-card { background: alpha(white, 0.03); border-color: transparent; }
-.meridian-glass .meridian-card .meridian-chip { background: alpha(white, 0.8); border-color: alpha(white, 0.9); color: #1D1D1F; }
+.meridian-card { background: @card_bg; border-radius: 4px; padding: 10px 12px; border: 1px solid @border; }
 .meridian-card:hover { border-color: @accent; }
 .meridian-card.meridian-sel { border: 2px solid @accent; padding: 9px 11px; }
-.meridian-card.meridian-done .meridian-card-title { opacity: 0.55; }
-.meridian-card-title { font-weight: 600; font-size: 14px; }
+.meridian-card.meridian-done .meridian-card-title { opacity: 0.75; }
+.meridian-card-title { font-size: 14px; }
 .meridian-block { background: @card_bg; border-radius: 3px; padding: 16px 18px; }
 .meridian-inner { background: @lane_bg; border-radius: 3px; padding: 12px 14px; }
 .meridian-lrow { padding: 8px 4px; border-bottom: 1px solid @border; }
 .meridian-lrow:hover, .meridian-lrow.meridian-sel { background: alpha(currentColor, 0.06); }
 
-.meridian-chip { border: 1px solid @border; border-radius: 3px; padding: 1px 6px; font-size: 11px; font-weight: 500; min-height: 18px; }
-.meridian-chip.meridian-overdue { color: #ff453a; }
-.meridian-chip.meridian-blocked { color: #ff9f0a; }
+.meridian-chip { padding: 1px 6px 1px 0; font-size: 12px; min-height: 18px; }
+.meridian-chip.meridian-overdue { color: @bad; }
+.meridian-chip.meridian-blocked { color: @warn; }
 
 button.meridian-bare, menubutton.meridian-bare > button {
   background: none; border: none; box-shadow: none; outline-offset: -2px;
@@ -51,12 +48,14 @@ button.meridian-bare, menubutton.meridian-bare > button {
 }
 button.meridian-bare:hover, menubutton.meridian-bare > button:hover { background: alpha(currentColor, 0.1); }
 button.meridian-pill {
-  background: alpha(currentColor, 0.1); border: none; box-shadow: none;
-  border-radius: 3px; padding: 3px 10px; min-height: 0; font-weight: 500; color: inherit;
+  background: none; border: none; box-shadow: none;
+  border-radius: 4px; padding: 4px 10px; min-height: 0; font-weight: 500; color: inherit;
 }
 button.meridian-pill:hover { background: alpha(currentColor, 0.16); }
-button.meridian-pill.meridian-on { background: alpha(currentColor, 0.22); }
-button.meridian-primary, button.meridian-primary:hover { background: @accent; color: white; }
+button.meridian-pill.meridian-on { background: alpha(currentColor, 0.1); }
+.meridian-dialog button.meridian-pill:not(.meridian-primary), popover button.meridian-pill { background: alpha(currentColor, 0.08); }
+.meridian-dialog button.meridian-pill:not(.meridian-primary):hover, popover button.meridian-pill:hover { background: alpha(currentColor, 0.14); }
+button.meridian-primary, button.meridian-primary:hover { background: @accent; color: @on_accent; }
 button.meridian-menu-item { padding: 5px 10px; }
 button.meridian-menu-item > label { font-weight: 400; }
 
@@ -71,23 +70,27 @@ textview.meridian-notes { padding: 6px; border-radius: 3px; background: alpha(cu
 .meridian-attachment:hover { background: alpha(currentColor, 0.09); }
 .meridian-attachment.meridian-missing { opacity: 0.78; }
 .meridian-thumb { min-width: 32px; min-height: 32px; border-radius: 3px; background: alpha(currentColor, 0.08); }
-.meridian-missing-text { color: #ff453a; }
+.meridian-missing-text { color: @bad; }
 progressbar > trough, progressbar > trough > progress { min-height: 5px; border-radius: 3px; }
 progressbar > trough > progress { background: @accent; }
 progressbar > trough { background: alpha(currentColor, 0.12); }
 
-/* The window buttons as on the Mac: three small colored dots. */
-windowcontrols.meridian-lights { margin: 6px 0 0 6px; }
-windowcontrols.meridian-lights:dir(rtl) { margin: 6px 6px 0 0; }
-windowcontrols.meridian-lights > button {
-  min-width: 12px; min-height: 12px; padding: 0; margin: 0 4px; border-radius: 9999px;
-  border: none; box-shadow: none; background: alpha(currentColor, 0.25);
+/* One strip across the window: name, search, and flat, square window buttons. */
+headerbar.meridian-titlebar {
+  background: none; color: @sb_fg; border: none; box-shadow: none; min-height: 40px; padding: 0 0 0 8px;
 }
-windowcontrols.meridian-lights > button > image { -gtk-icon-size: 8px; opacity: 0; color: black; }
-windowcontrols.meridian-lights:hover > button > image { opacity: 0.6; }
-windowcontrols.meridian-lights > button.close { background: #ff5f57; }
-windowcontrols.meridian-lights > button.minimize { background: #febc2e; }
-windowcontrols.meridian-lights > button.maximize { background: #28c840; }
+headerbar.meridian-titlebar windowcontrols > button {
+  min-width: 44px; min-height: 40px; padding: 0; margin: 0; border: none; border-radius: 0;
+  background: none; box-shadow: none; color: inherit;
+}
+headerbar.meridian-titlebar windowcontrols > button > image { background: none; box-shadow: none; padding: 0; -gtk-icon-size: 16px; }
+headerbar.meridian-titlebar windowcontrols > button:hover { background: alpha(currentColor, 0.1); }
+headerbar.meridian-titlebar windowcontrols > button.close:hover { background: #C42B1C; color: white; }
+button.meridian-title-search {
+  background: alpha(currentColor, 0.07); color: inherit; border: none; box-shadow: none; border-radius: 4px;
+  padding: 0 10px; min-height: 28px; font-weight: 400;
+}
+button.meridian-title-search:hover { background: alpha(currentColor, 0.12); }
 
 /* Keyboard focus on rows and cards, compact cards, and a menu button whose menu is in effect. */
 .meridian-row:focus-visible, .meridian-card:focus-visible, .meridian-lrow:focus-visible, .meridian-inner:focus-visible {
@@ -101,36 +104,43 @@ menubutton.meridian-bare.meridian-on > button { color: @accent; }
    they read the same whatever the desktop theme: it can be dark while the app is set to light. */
 .meridian-dialog entry, .meridian-panel entry:not(.meridian-plain),
 .meridian-dialog dropdown > button, .meridian-panel dropdown > button, popover dropdown > button,
-.meridian-dialog menubutton > button {
+.meridian-dialog menubutton > button, .meridian-panel menubutton:not(.meridian-bare) > button {
   background: alpha(currentColor, 0.08); color: inherit; border: 1px solid @border; box-shadow: none;
 }
 popover listview, popover listview > row { background: none; color: inherit; }
 popover label { color: inherit; }
+/* GTK's emoji chooser, on the popover's color. */
+popover.emoji-picker scrolledwindow, popover.emoji-picker scrolledwindow > viewport, popover.emoji-picker .emoji-searchbar, popover.emoji-picker .emoji-toolbar { background: none; border: none; box-shadow: none; color: inherit; }
+popover.emoji-picker entry { background: alpha(currentColor, 0.08); color: inherit; }
+popover.emoji-picker button.emoji-section { background: none; border: none; box-shadow: none; color: inherit; }
+popover.emoji-picker button.emoji-section:checked { box-shadow: inset 0 -2px @accent; }
 popover listview > row:hover, popover listview > row:selected { background: alpha(currentColor, 0.1); }
 checkbutton > check:not(:checked) { background: alpha(currentColor, 0.1); border: 1px solid @border; box-shadow: none; }
+checkbutton > check:checked { background: @accent; color: @on_accent; border-color: @accent; box-shadow: none; }
+.meridian-dialog list, .meridian-dialog list > row { background: none; color: inherit; border-radius: 4px; }
+.meridian-dialog list > row:hover { background: alpha(currentColor, 0.06); }
+.meridian-dialog list > row:selected { background: alpha(currentColor, 0.12); }
+entry:not(.meridian-plain):focus-within { outline: 2px solid @accent; outline-offset: -2px; }
 .meridian-dialog textview > text { background: none; color: inherit; }
 .meridian-dialog textview { background: alpha(currentColor, 0.08); color: inherit; border: 1px solid @border; }
 
-/* The icon picker and the theme editor, as in the Mac app. */
-.meridian-tabs { background: alpha(currentColor, 0.1); border-radius: 9999px; padding: 2px; }
+/* The icon picker and the theme editor. */
+.meridian-tabs { background: alpha(currentColor, 0.08); border-radius: 4px; padding: 2px; }
 .meridian-tabs > button {
-  background: none; border: none; box-shadow: none; border-radius: 9999px; min-height: 22px; padding: 0 10px;
+  background: none; border: none; box-shadow: none; border-radius: 3px; min-height: 22px; padding: 0 10px;
   color: inherit; font-weight: 500;
 }
-.meridian-tabs > button.meridian-on { background: @accent; color: white; }
-button.meridian-round { border-radius: 9999px; padding: 5px; background: alpha(currentColor, 0.1); }
+.meridian-tabs > button.meridian-on { background: @accent; color: @on_accent; }
 gridview.meridian-grid { background: none; color: inherit; }
 gridview.meridian-grid > child { padding: 0; margin: 1px; min-width: 30px; min-height: 30px; border-radius: 3px; background: none; }
 gridview.meridian-grid > child:hover { background: alpha(currentColor, 0.09); }
 gridview.meridian-grid > child:selected { background: alpha(currentColor, 0.18); }
-.meridian-emoji { font-size: 20px; }
-popover entry.meridian-search { background: alpha(currentColor, 0.08); color: inherit; border: none; box-shadow: none; border-radius: 3px; min-height: 28px; }
-.meridian-field { background: alpha(currentColor, 0.07); border-radius: 3px; }
-button.meridian-mode { min-width: 34px; min-height: 34px; padding: 0; opacity: 0.6; }
-button.meridian-mode.meridian-on { opacity: 1; box-shadow: inset 0 0 0 2px @accent; }
-button.meridian-accent { border-radius: 9999px; padding: 3px; }
-button.meridian-accent.meridian-on { box-shadow: inset 0 0 0 2px alpha(currentColor, 0.8); }
+button.meridian-swatch { padding: 3px; }
+button.meridian-pill.meridian-swatch { padding: 3px 8px; }
+scale { padding: 8px 4px; }
+scale trough { background: alpha(currentColor, 0.18); border: none; min-height: 4px; border-radius: 2px; }
+scale highlight { background: @accent; border: none; min-height: 4px; border-radius: 2px; }
+scale slider { background: @accent; border: none; box-shadow: none; min-width: 8px; min-height: 20px; margin: -8px 0; border-radius: 2px; }
+scale:focus-visible slider { outline: 2px solid currentColor; outline-offset: 1px; }
+button.meridian-swatch.meridian-on { box-shadow: inset 0 0 0 2px alpha(currentColor, 0.8); }
 button.meridian-bare:disabled { opacity: 0.3; }
-.meridian-page-dot { min-width: 5px; min-height: 5px; border-radius: 9999px; background: alpha(currentColor, 0.25); }
-.meridian-page-dot.meridian-on { background: alpha(currentColor, 0.6); }
-.meridian-logo { border-radius: 3px; }

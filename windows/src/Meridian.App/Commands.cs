@@ -140,8 +140,6 @@ public static class Commands
                 doneDisplay == DoneDisplay.Hidden ? "\uE7B3" : "\uED1A", VirtualKey.None, None, HasProject,
                 () => shell.Settings.Set(SettingKey.DoneDisplay, doneDisplay == DoneDisplay.Hidden ? DoneDisplay.Expanded : DoneDisplay.Hidden)),
             null,
-            C("frame", L10n.Get(model.ShowsPageFrame ? "Cmd_HidePageFrame" : "Cmd_ShowPageFrame"), "", VirtualKey.F, CtrlAlt, Always,
-                () => model.ShowsPageFrame = !model.ShowsPageFrame),
             C("sidebar", L10n.Get(model.IsSidebarVisible ? "Cmd_HideSidebar" : "Cmd_ShowSidebar"), "", VirtualKey.S, Ctrl, Always, model.ToggleSidebar),
         });
 
@@ -210,11 +208,6 @@ public static class Commands
         foreach (var (key, title, items) in Menus(shell))
         {
             var menu = new MenuBarItem { Title = title };
-            if (Ui.UsesTintedOverlays)
-            {
-                menu.Resources["MenuFlyoutPresenterBackground"] = Ui.OverlayBackground();
-                menu.Resources["OverlayCornerRadius"] = new Microsoft.UI.Xaml.CornerRadius(12);
-            }
             AutomationProperties.SetAutomationId(menu, $"menu-{key}");
             List<AppCommand>? goTo = null;
             foreach (var command in items)

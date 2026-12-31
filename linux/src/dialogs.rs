@@ -13,12 +13,11 @@ use gtk4 as gtk;
 use meridian_core::{ImportMode, NewProject, Project, TaskItem, TaskStatus, ThemeMode};
 
 use crate::l10n::{self, LANGUAGES, plural, tr};
-use crate::ui::{self, Glyph, Item, Rgb};
+use crate::ui::{self, Glyph, Item};
 use crate::{A, View, pickers};
 
-/// The accent colors of Settings, as in the Mac app.
-const ACCENTS: [&str; 10] =
-    ["system", "indigo", "blue", "purple", "pink", "red", "orange", "green", "teal", "graphite"];
+/// The accent colors of Settings, beside the desktop's own.
+const ACCENTS: [&str; 9] = ["teal", "blue", "green", "orange", "red", "pink", "purple", "indigo", "graphite"];
 
 /// What a row of the Ctrl K bar does.
 type Run = Rc<dyn Fn()>;
@@ -245,6 +244,7 @@ pub fn edit_theme(app: &A, project: &Project) {
             match (draft, stored) {
                 (Some(draft), Some(stored)) => {
                     b.act(b.store.update_project(Project {
+                        color: draft.color.clone(),
                         theme_colors: draft.theme_colors.clone(),
                         theme_mode: draft.theme_mode,
                         theme_intensity: draft.theme_intensity,
@@ -259,7 +259,7 @@ pub fn edit_theme(app: &A, project: &Project) {
 }
 
 /// The project form: name, key, icon, and theme. `None` makes a new project, which starts as the
-/// Mac app's does: a folder icon, the next color in the rotation, and the theme at half strength.
+/// other clients' do: a folder icon, the next color in the rotation, and the theme at half strength.
 pub fn edit_project(app: &A, project: Option<Project>) {
     let is_new = project.is_none();
     let (window, body) = modal(app, if is_new { tr!("New project") } else { tr!("Project settings") }, 440);
@@ -316,6 +316,7 @@ pub fn edit_project(app: &A, project: Option<Project>) {
             move |edited| {
                 {
                     let mut d = d.borrow_mut();
+                    d.color = edited.color.clone();
                     d.theme_colors = edited.theme_colors.clone();
                     (d.theme_mode, d.theme_intensity, d.theme_grain) =
                         (edited.theme_mode, edited.theme_intensity, edited.theme_grain);
@@ -546,49 +547,50 @@ pub fn settings(app: &A) {
     });
     body.append(&field(tr!("Language"), &language));
 
-    // The Mac app's accent choices as dots; the first follows the desktop's accent color.
+    // The desktop's accent color by name, since its square would look like one of the others.
     let accents = ui::hbox(2);
-    let dots: Rc<RefCell<Vec<(&str, gtk::Button)>>> = Rc::default();
-    for choice in ACCENTS {
-        let color = if choice == "system" { app.system_accent() } else { Rgb::token(choice) };
-        let tip = if choice == "system" { tr!("Use the desktop's accent color") } else { ui::color_title(choice) };
-        let (a, all) = (app.clone(), dots.clone());
-        let dot = ui::button(&ui::glyph(Glyph::Dot(color), 22), "bare accent", tip, move || {
+    let choices: Rc<RefCell<Vec<(&str, gtk::Button)>>> = Rc::default();
+    for choice in std::iter::once("system").chain(ACCENTS) {
+        let (a, all) = (app.clone(), choices.clone());
+        let pick = move || {
             a.st.borrow_mut().accent = choice.into();
             a.save_settings();
             a.refresh();
-            for (name, dot) in all.borrow().iter() {
-                if *name == choice { dot.add_css_class("meridian-on") } else { dot.remove_css_class("meridian-on") }
+            for (name, button) in all.borrow().iter() {
+                pickers::mark(button, *name == choice);
             }
-        });
-        if choice == accent {
-            dot.add_css_class("meridian-on");
-        }
-        accents.append(&dot);
-        dots.borrow_mut().push((choice, dot));
+        };
+        let button = if choice == "system" {
+            let name = gtk::Label::new(Some(tr!("System")));
+            ui::button(&name, "pill swatch", tr!("Use the desktop's accent color"), pick)
+        } else {
+            ui::button(&pickers::swatch(Some(choice)), "bare swatch", ui::color_title(choice), pick)
+        };
+        pickers::mark(&button, choice == accent);
+        accents.append(&button);
+        choices.borrow_mut().push((choice, button));
     }
     body.append(&field(tr!("Accent"), &accents));
 
     // The app icons the binary carries: choosing one writes it where launchers look.
-    let names: Vec<&str> = crate::assets::ICONS.iter().map(|(name, _)| *name).collect();
     let current = app.st.borrow().icon.clone();
-    let wanted = if current.is_empty() { crate::assets::DEFAULT_ICON } else { &current };
-    let choice = gtk::DropDown::from_strings(&names);
-    choice.set_selected(names.iter().position(|name| *name == wanted).unwrap_or(0) as u32);
-    choice.set_tooltip_text(Some(tr!("Launchers may show the new icon only after you log in again.")));
     let a = app.clone();
-    choice.connect_selected_notify(move |choice| {
-        let Some(name) = names.get(choice.selected() as usize) else { return };
-        match crate::assets::set_icon(name) {
+    let icon = pickers::app_icon_button(
+        if current.is_empty() { crate::assets::DEFAULT_ICON } else { &current },
+        move |name| match crate::assets::set_icon(name) {
             Ok(()) => {
                 a.st.borrow_mut().icon = name.to_string();
                 a.save_settings();
                 a.refresh();
+                true
             }
-            Err(error) => a.error(&tr!("Couldn't write {0}: {1}", crate::assets::icon_path().display(), error)),
-        }
-    });
-    body.append(&field(tr!("App icon"), &choice));
+            Err(error) => {
+                a.error(&tr!("Couldn't write {0}: {1}", crate::assets::icon_path().display(), error));
+                false
+            }
+        },
+    );
+    body.append(&field(tr!("App icon"), &icon));
 
     let data = ui::hbox(8);
     let a = app.clone();
@@ -597,14 +599,13 @@ pub fn settings(app: &A) {
     data.append(&ui::text_button(tr!("Import…"), "pill", move || import(&a)));
     body.append(&field(tr!("Data"), &data));
     let (a, parent) = (app.clone(), window.downgrade());
-    body.append(&field(
-        tr!("Connectors"),
-        &ui::text_button(tr!("Manage…"), "pill", move || {
-            if let Some(parent) = parent.upgrade() {
-                connectors(&a, &parent);
-            }
-        }),
-    ));
+    let manage = ui::text_button(tr!("Manage…"), "pill", move || {
+        if let Some(parent) = parent.upgrade() {
+            connectors(&a, &parent);
+        }
+    });
+    manage.set_halign(gtk::Align::Start);
+    body.append(&field(tr!("Connectors"), &manage));
     let folders = ui::hbox(8);
     for (label, folder) in [(tr!("Data folder"), app.data_folder().to_owned()), (tr!("Backups folder"), app.backups())]
     {
@@ -764,8 +765,15 @@ fn commands(query: &str) -> Vec<Command> {
 
 /// The Ctrl K bar: searches every project, and runs commands.
 pub fn palette(app: &A) {
-    let window = gtk::Window::builder().transient_for(&app.win).modal(true).decorated(false).default_width(560).build();
+    let window = gtk::Window::builder()
+        .transient_for(&app.win)
+        .modal(true)
+        .decorated(false)
+        .default_width(560)
+        .default_height(420)
+        .build();
     window.add_css_class("meridian-dialog");
+    window.add_css_class("meridian-palette");
     let body = ui::vbox(6);
     body.set_margin_top(10);
     body.set_margin_bottom(10);
@@ -776,7 +784,9 @@ pub fn palette(app: &A) {
     let list = gtk::ListBox::new();
     list.set_selection_mode(gtk::SelectionMode::Browse);
     body.append(&entry);
-    body.append(&list);
+    let scroll =
+        gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).vexpand(true).child(&list).build();
+    body.append(&scroll);
     window.set_child(Some(&body));
 
     let actions: Rc<RefCell<Vec<Run>>> = Rc::default();
@@ -885,6 +895,10 @@ pub fn palette(app: &A) {
         let at = rows.selected_row().map(|row| row.index()).unwrap_or(0);
         if let Some(row) = rows.row_at_index(at + step) {
             rows.select_row(Some(&row));
+            // Focus stays in the field, so the list has to be told to keep up.
+            if let Some(bounds) = row.compute_bounds(&rows) {
+                scroll.vadjustment().clamp_page(bounds.y().into(), (bounds.y() + bounds.height()).into());
+            }
         }
         glib::Propagation::Stop
     });

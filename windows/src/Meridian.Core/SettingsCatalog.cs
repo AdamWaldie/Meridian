@@ -6,12 +6,10 @@ namespace Meridian.Core;
 public sealed record SettingEntry(string Id, SettingsTab Pane, string Title, string? Section = null, string Keywords = "")
 {
     public static string AgentsSection => L10n.Get("Settings_Section_Agents");
-    public static string PageFrameSection => L10n.Get("Settings_Section_PageFrame");
     public static string ShowOnCardsSection => L10n.Get("Settings_Section_ShowOnCards");
     public static string LanesSection => L10n.Get("Settings_Section_Lanes");
     public static string BackupsSection => L10n.Get("Settings_Section_Backups");
     public static string MoveDataSection => L10n.Get("Settings_Section_MoveData");
-    public static string AppIconSection => L10n.Get("Settings_Section_AppIcon");
 
     public bool IsPane => Id == PaneId(Pane);
 
@@ -25,9 +23,8 @@ public sealed record SettingEntry(string Id, SettingsTab Pane, string Title, str
         SettingsTab.Appearance => "\uE790",
         SettingsTab.Sidebar => "\uE89F",
         SettingsTab.Board => "\uE8A1",
-        SettingsTab.Connectors => "\uE71B",
         SettingsTab.Data => "\uE8B7",
-        _ => "\uE91B",
+        _ => "\uE71B",
     };
 
     private static string Options<T>(Func<T, string> title) where T : struct, Enum =>
@@ -75,21 +72,9 @@ public sealed record SettingEntry(string Id, SettingsTab Pane, string Title, str
     public static SettingEntry Density => Make(
         SettingKey.Density, SettingsTab.Appearance, "Setting_Density",
         keywords: "spacing size " + Options<CardDensity>(v => v.Title()));
-    public static SettingEntry TintedOverlays => Make(
-        SettingKey.TintedOverlays, SettingsTab.Appearance, "Setting_TintedOverlays",
-        keywords: "overlay palette menu experimental appearance");
-    public static SettingEntry PageFrame => Make(
-        SettingKey.PageFrame, SettingsTab.Appearance, "Setting_PageFrame", "Settings_Section_PageFrame",
-        keywords: "border inset card rounded");
-    public static SettingEntry PageFrameWidth => Make(
-        SettingKey.PageFrameWidth, SettingsTab.Appearance, "Setting_PageFrameWidth", "Settings_Section_PageFrame",
-        keywords: "border size padding inset");
-    public static SettingEntry PageCornerRadius => Make(
-        SettingKey.PageCornerRadius, SettingsTab.Appearance, "Setting_PageCornerRadius", "Settings_Section_PageFrame",
-        keywords: "radius round rounded");
-    public static SettingEntry PageFrameInFullScreen => Make(
-        SettingKey.PageFrameInFullScreen, SettingsTab.Appearance, "Setting_PageFrameInFullScreen", "Settings_Section_PageFrame",
-        keywords: "fullscreen " + Options<FullScreenFrame>(v => v.Title()));
+    public static SettingEntry AppIcon => Make(
+        SettingKey.AppIcon, SettingsTab.Appearance, "Setting_AppIcon",
+        keywords: "taskbar style look " + Options<AppIconStyle>(v => v.Title()) + " " + Options<AppIconLook>(v => v.Title()));
 
     public static SettingEntry SidebarAutoHides => Make(
         SettingKey.SidebarAutoHides, SettingsTab.Sidebar, "Setting_SidebarAutoHides",
@@ -104,9 +89,6 @@ public sealed record SettingEntry(string Id, SettingsTab Pane, string Title, str
         SettingKey.SidebarShowsPlanning, SettingsTab.Sidebar, "Setting_SidebarShowsPlanning",
         keywords: "planning hide");
 
-    public static SettingEntry CardStyle => Make(
-        SettingKey.CardStyle, SettingsTab.Board, "Setting_CardStyle",
-        keywords: "card style acrylic glass solid transparent " + Options<Meridian.Core.CardStyle>(v => v.Title()));
     public static SettingEntry ShowTaskId => Make(
         SettingKey.ShowTaskId, SettingsTab.Board, "Setting_ShowTaskId", "Settings_Section_ShowOnCards",
         keywords: "card identifier kind");
@@ -148,24 +130,16 @@ public sealed record SettingEntry(string Id, SettingsTab Pane, string Title, str
         "transfer", SettingsTab.Data, "Setting_Transfer", "Settings_Section_MoveData",
         keywords: "json move copy another computer mac migrate");
 
-    public static SettingEntry AppIconLook => Make(
-        SettingKey.AppIconLook, SettingsTab.Icon, "Setting_AppIconLook", "Settings_Section_AppIcon",
-        keywords: "taskbar icon " + Options<Meridian.Core.AppIconLook>(v => v.Title()));
-    public static SettingEntry AppIcon => Make(
-        SettingKey.AppIcon, SettingsTab.Icon, "Setting_AppIcon", "Settings_Section_AppIcon",
-        keywords: "taskbar style " + Options<AppIconStyle>(v => v.Title()));
-
     public static IReadOnlyList<SettingEntry> All => Enum.GetValues<SettingsTab>()
         .Select(pane => new SettingEntry(PaneId(pane), pane, L10n.Format("Settings_PaneTitleFormat", pane.Title()),
             Keywords: $"{pane} Settings preferences"))
         .Concat(new[]
         {
             AppLanguage, LaunchPage, NewTaskPosition, ConfirmDeletes, DismissDialogsOnOutsideClick, CommandPath, CopyMcpCommand,
-            Appearance, Accent, Density, TintedOverlays, PageFrame, PageFrameWidth, PageCornerRadius, PageFrameInFullScreen,
+            Appearance, Accent, Density, AppIcon,
             SidebarAutoHides, ThemeTint, SwipeBetweenProjects, SidebarShowsPlanning,
-            CardStyle, ShowTaskId, ShowPriority, ShowLabels, ShowDueDate, ShowModule, ShowBacklogColumn, DoneDisplay, DoneWindow,
+            ShowTaskId, ShowPriority, ShowLabels, ShowDueDate, ShowModule, ShowBacklogColumn, DoneDisplay, DoneWindow,
             DataFile, AutomaticBackups, BackUpAttachments, LastBackup, Transfer,
-            AppIconLook, AppIcon,
         })
         .ToList();
 

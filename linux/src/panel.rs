@@ -801,7 +801,9 @@ pub fn build(app: &A) {
         for label in what.labels.iter().filter(|l| task.label_ids.contains(&l.id)) {
             shown.push(ui::chip(Some(ui::glyph(Glyph::Dot(Rgb::token(&label.color)), 10)), &label.name, ""));
         }
-        labels.append(&ui::flow(shown, 200));
+        let shown = ui::flow(shown, 200);
+        shown.set_valign(gtk::Align::Center);
+        labels.append(&shown);
         let choices = ui::vbox(4);
         if what.labels.is_empty() {
             choices.append(&ui::lbl(tr!("No labels yet. Add them on the Labels page."), "dim"));

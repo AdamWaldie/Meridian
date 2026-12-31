@@ -532,12 +532,6 @@
   <data name="Cmd_GoToProjectRange" xml:space="preserve">
     <value>Перейти до проєкту 1–9</value>
   </data>
-  <data name="Cmd_HidePageFrame" xml:space="preserve">
-    <value>Приховати рамку сторінки</value>
-  </data>
-  <data name="Cmd_ShowPageFrame" xml:space="preserve">
-    <value>Показати рамку сторінки</value>
-  </data>
   <data name="Cmd_HideSidebar" xml:space="preserve">
     <value>Приховати бічну панель</value>
   </data>
@@ -1268,17 +1262,11 @@
   <data name="ProjectSettings_DeleteLabelTip" xml:space="preserve">
     <value>Видалити тег</value>
   </data>
-  <data name="ProjectSettings_SectionIcon" xml:space="preserve">
-    <value>Іконка</value>
-  </data>
   <data name="ProjectSettings_SectionTheme" xml:space="preserve">
     <value>Тема</value>
   </data>
   <data name="ProjectSettings_SectionLabels" xml:space="preserve">
     <value>Теги</value>
-  </data>
-  <data name="ProjectSettings_ThemeHint" xml:space="preserve">
-    <value>Відкривається біля бічної панелі: кольори, світла чи темна, насиченість і зернистість – одразу видно результат.</value>
   </data>
   <data name="ProjectSettings_LabelColorTip" xml:space="preserve">
     <value>Колір тега</value>
@@ -1292,20 +1280,11 @@
   <data name="IconPicker_IconTab" xml:space="preserve">
     <value>Іконка</value>
   </data>
-  <data name="IconPicker_RemoveTip" xml:space="preserve">
-    <value>Прибрати іконку</value>
+  <data name="IconPicker_NoIcon" xml:space="preserve">
+    <value>Без піктограми</value>
   </data>
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>Тема проєкту</value>
-  </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>Поле кольору. Стрілки ліворуч і праворуч змінюють відтінок. Угору та вниз – насиченість.</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>Прибрати вибраний колір</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>Додати колір</value>
   </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>Як у системі</value>
@@ -1315,12 +1294,6 @@
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>Темна бічна панель</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>Попередня палітра</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>Наступна палітра</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>Без кольору</value>
@@ -1333,15 +1306,6 @@
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>Відтінок · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>Зерниста текстура</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>Зернистість</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>Зернистість · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>Налаштування Meridian</value>
@@ -1361,9 +1325,6 @@
   <data name="Settings_PaneTitleFormat" xml:space="preserve">
     <value>Налаштування: {0}</value>
   </data>
-  <data name="Settings_Pixels" xml:space="preserve">
-    <value>{0} px</value>
-  </data>
   <data name="Settings_Tab_General" xml:space="preserve">
     <value>Загальні</value>
   </data>
@@ -1379,17 +1340,11 @@
   <data name="Settings_Tab_Data" xml:space="preserve">
     <value>Дані</value>
   </data>
-  <data name="Settings_Tab_Icon" xml:space="preserve">
-    <value>Іконка</value>
-  </data>
   <data name="Settings_Tab_Connectors" xml:space="preserve">
     <value>Конектори</value>
   </data>
   <data name="Settings_Section_Agents" xml:space="preserve">
     <value>Агенти</value>
-  </data>
-  <data name="Settings_Section_PageFrame" xml:space="preserve">
-    <value>Рамка сторінки</value>
   </data>
   <data name="Settings_Section_ShowOnCards" xml:space="preserve">
     <value>Показувати на картках</value>
@@ -1402,9 +1357,6 @@
   </data>
   <data name="Settings_Section_MoveData" xml:space="preserve">
     <value>Перенесення даних</value>
-  </data>
-  <data name="Settings_Section_AppIcon" xml:space="preserve">
-    <value>Іконка застосунку</value>
   </data>
   <data name="Setting_Language" xml:space="preserve">
     <value>Мова</value>
@@ -1446,7 +1398,7 @@
     <value>Колір акценту</value>
   </data>
   <data name="Setting_Accent_Desc" xml:space="preserve">
-    <value>Виберіть колір кнопок і виділення. Перший зразок повторює колір Windows.</value>
+    <value>Виберіть колір кнопок і виділення.</value>
   </data>
   <data name="Setting_Density" xml:space="preserve">
     <value>Щільність карток</value>
@@ -1456,27 +1408,6 @@
   </data>
   <data name="Setting_Density_DescDefault" xml:space="preserve">
     <value>Відступи на картках дошки.</value>
-  </data>
-  <data name="Setting_TintedOverlays" xml:space="preserve">
-    <value>Тонований пошук і меню</value>
-  </data>
-  <data name="Setting_TintedOverlays_Desc" xml:space="preserve">
-    <value>Експериментальний вигляд вікна пошуку та меню.</value>
-  </data>
-  <data name="Setting_PageFrame" xml:space="preserve">
-    <value>Рамка навколо сторінки</value>
-  </data>
-  <data name="Setting_PageFrame_Desc" xml:space="preserve">
-    <value>Сторінка лежить на картці із заокругленими кутами, а навколо – тема проєкту. Ctrl+Alt+F вмикає або вимикає.</value>
-  </data>
-  <data name="Setting_PageFrameWidth" xml:space="preserve">
-    <value>Ширина рамки</value>
-  </data>
-  <data name="Setting_PageCornerRadius" xml:space="preserve">
-    <value>Кути сторінки</value>
-  </data>
-  <data name="Setting_PageFrameInFullScreen" xml:space="preserve">
-    <value>У повноекранному режимі</value>
   </data>
   <data name="Setting_SidebarAutoHides" xml:space="preserve">
     <value>Показувати приховану бічну панель, коли вказівник біля лівого краю</value>
@@ -1496,17 +1427,8 @@
   <data name="Setting_SidebarShowsPlanning" xml:space="preserve">
     <value>Показувати модулі та теги</value>
   </data>
-  <data name="Setting_SidebarFootnote" xml:space="preserve">
-    <value>Кожен проєкт має власні колір, градієнт, насиченість і зернистість у налаштуваннях проєкту. Закріплюйте завдання й модулі на сторінці проєкту через їхні меню, а щоб згорнути розділ, клацніть його заголовок. Щоб перемкнутися, клацніть крапку проєкту внизу бічної панелі або натисніть Ctrl+Alt+←, Ctrl+Alt+→ чи від Alt+1 до Alt+9.</value>
-  </data>
   <data name="Setting_BoardScopeFootnote" xml:space="preserve">
     <value>Ці параметри дошки стосуються проєкту «{0}».</value>
-  </data>
-  <data name="Setting_CardStyle" xml:space="preserve">
-    <value>Картки</value>
-  </data>
-  <data name="Setting_CardStyle_Desc" xml:space="preserve">
-    <value>Крізь акрилові картки видно тему проєкту на дошці.</value>
   </data>
   <data name="Setting_ShowTaskId" xml:space="preserve">
     <value>Тип та ID</value>
@@ -1619,12 +1541,6 @@
   <data name="Setting_Transfer_Desc" xml:space="preserve">
     <value>Перенесіть дані на інший комп’ютер або збережіть копію будь-де. Це такий самий файл JSON, який читає застосунок для Mac.</value>
   </data>
-  <data name="Setting_AppIconLook" xml:space="preserve">
-    <value>Варіант</value>
-  </data>
-  <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>Біла або чорна плитка. Вона не змінюється у світлому й темному режимах.</value>
-  </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>Іконка застосунку</value>
   </data>
@@ -1681,18 +1597,6 @@
   </data>
   <data name="Opt_Layout_List" xml:space="preserve">
     <value>Список</value>
-  </data>
-  <data name="Opt_CardStyle_Solid" xml:space="preserve">
-    <value>Суцільні</value>
-  </data>
-  <data name="Opt_CardStyle_Glass" xml:space="preserve">
-    <value>Акрилові</value>
-  </data>
-  <data name="Opt_FullScreen_Keep" xml:space="preserve">
-    <value>Залишати рамку</value>
-  </data>
-  <data name="Opt_FullScreen_Hide" xml:space="preserve">
-    <value>Приховувати рамку</value>
   </data>
   <data name="Opt_NewTaskPos_Top" xml:space="preserve">
     <value>На початок колонки</value>

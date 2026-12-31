@@ -3,7 +3,6 @@ namespace Meridian.Core;
 public static class Onboarding
 {
     public const int CurrentVersion = 1;
-    public const long DefaultProjectGrain = 25;
 
     public sealed record LaunchProfile(bool StoreExistedBeforeOpen, bool SettingsExistedBeforeLoad, bool IsSeededTest);
 
@@ -16,6 +15,4 @@ public static class Onboarding
         !profile.SettingsExistedBeforeLoad &&
         allProjects.Count == 0 &&
         settings.Double(SettingKey.OnboardingVersion) < CurrentVersion;
-
-    public static long DefaultThemeGrain(bool supportsGrain) => supportsGrain ? DefaultProjectGrain : 0;
 }

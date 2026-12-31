@@ -532,12 +532,6 @@
   <data name="Cmd_GoToProjectRange" xml:space="preserve">
     <value>Przejdź do projektu 1–9</value>
   </data>
-  <data name="Cmd_HidePageFrame" xml:space="preserve">
-    <value>Ukryj ramkę strony</value>
-  </data>
-  <data name="Cmd_ShowPageFrame" xml:space="preserve">
-    <value>Pokaż ramkę strony</value>
-  </data>
   <data name="Cmd_HideSidebar" xml:space="preserve">
     <value>Ukryj pasek boczny</value>
   </data>
@@ -1268,17 +1262,11 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   <data name="ProjectSettings_DeleteLabelTip" xml:space="preserve">
     <value>Usuń etykietę</value>
   </data>
-  <data name="ProjectSettings_SectionIcon" xml:space="preserve">
-    <value>Ikona</value>
-  </data>
   <data name="ProjectSettings_SectionTheme" xml:space="preserve">
     <value>Motyw</value>
   </data>
   <data name="ProjectSettings_SectionLabels" xml:space="preserve">
     <value>Etykiety</value>
-  </data>
-  <data name="ProjectSettings_ThemeHint" xml:space="preserve">
-    <value>Otwiera się obok paska bocznego: kolory, jasny lub ciemny, intensywność i ziarno z podglądem na żywo.</value>
   </data>
   <data name="ProjectSettings_LabelColorTip" xml:space="preserve">
     <value>Kolor etykiety</value>
@@ -1292,20 +1280,11 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   <data name="IconPicker_IconTab" xml:space="preserve">
     <value>Ikona</value>
   </data>
-  <data name="IconPicker_RemoveTip" xml:space="preserve">
-    <value>Usuń ikonę</value>
+  <data name="IconPicker_NoIcon" xml:space="preserve">
+    <value>Bez ikony</value>
   </data>
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>Motyw projektu</value>
-  </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>Pole koloru. Strzałki w lewo i w prawo zmieniają barwę. Strzałki w górę i w dół zmieniają nasycenie.</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>Usuń wybrany kolor</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>Dodaj kolor</value>
   </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>Zgodnie z systemem</value>
@@ -1315,12 +1294,6 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>Ciemny pasek boczny</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>Poprzednia paleta</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>Następna paleta</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>Bez koloru</value>
@@ -1333,15 +1306,6 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>Zabarwienie · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>Tekstura ziarna</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>Ziarno</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>Ziarno · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>Ustawienia Meridian</value>
@@ -1361,9 +1325,6 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   <data name="Settings_PaneTitleFormat" xml:space="preserve">
     <value>Ustawienia: {0}</value>
   </data>
-  <data name="Settings_Pixels" xml:space="preserve">
-    <value>{0} px</value>
-  </data>
   <data name="Settings_Tab_General" xml:space="preserve">
     <value>Ogólne</value>
   </data>
@@ -1379,17 +1340,11 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   <data name="Settings_Tab_Data" xml:space="preserve">
     <value>Dane</value>
   </data>
-  <data name="Settings_Tab_Icon" xml:space="preserve">
-    <value>Ikona</value>
-  </data>
   <data name="Settings_Tab_Connectors" xml:space="preserve">
     <value>Konektory</value>
   </data>
   <data name="Settings_Section_Agents" xml:space="preserve">
     <value>Agenci</value>
-  </data>
-  <data name="Settings_Section_PageFrame" xml:space="preserve">
-    <value>Ramka strony</value>
   </data>
   <data name="Settings_Section_ShowOnCards" xml:space="preserve">
     <value>Pokazuj na kartach</value>
@@ -1402,9 +1357,6 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   </data>
   <data name="Settings_Section_MoveData" xml:space="preserve">
     <value>Przenoszenie danych</value>
-  </data>
-  <data name="Settings_Section_AppIcon" xml:space="preserve">
-    <value>Ikona aplikacji</value>
   </data>
   <data name="Setting_Language" xml:space="preserve">
     <value>Język</value>
@@ -1446,7 +1398,7 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
     <value>Kolor akcentu</value>
   </data>
   <data name="Setting_Accent_Desc" xml:space="preserve">
-    <value>Wybierz kolor przycisków i zaznaczenia. Pierwsza próbka to kolor systemu Windows.</value>
+    <value>Wybierz kolor przycisków i zaznaczenia.</value>
   </data>
   <data name="Setting_Density" xml:space="preserve">
     <value>Gęstość kart</value>
@@ -1456,27 +1408,6 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   </data>
   <data name="Setting_Density_DescDefault" xml:space="preserve">
     <value>Odstępy na kartach tablicy.</value>
-  </data>
-  <data name="Setting_TintedOverlays" xml:space="preserve">
-    <value>Zabarwione wyszukiwanie i menu</value>
-  </data>
-  <data name="Setting_TintedOverlays_Desc" xml:space="preserve">
-    <value>Eksperymentalny wygląd okna wyszukiwania i menu.</value>
-  </data>
-  <data name="Setting_PageFrame" xml:space="preserve">
-    <value>Ramka wokół strony</value>
-  </data>
-  <data name="Setting_PageFrame_Desc" xml:space="preserve">
-    <value>Strona leży na zaokrąglonej karcie otoczonej motywem projektu. Ctrl+Alt+F włącza ją lub wyłącza.</value>
-  </data>
-  <data name="Setting_PageFrameWidth" xml:space="preserve">
-    <value>Szerokość ramki</value>
-  </data>
-  <data name="Setting_PageCornerRadius" xml:space="preserve">
-    <value>Rogi strony</value>
-  </data>
-  <data name="Setting_PageFrameInFullScreen" xml:space="preserve">
-    <value>Na pełnym ekranie</value>
   </data>
   <data name="Setting_SidebarAutoHides" xml:space="preserve">
     <value>Pokazuj ukryty pasek boczny po wskazaniu lewej krawędzi</value>
@@ -1496,17 +1427,8 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   <data name="Setting_SidebarShowsPlanning" xml:space="preserve">
     <value>Pokazuj moduły i etykiety</value>
   </data>
-  <data name="Setting_SidebarFootnote" xml:space="preserve">
-    <value>Każdy projekt ma w ustawieniach projektu własny kolor, gradient, intensywność i ziarno. Zadania i moduły przypniesz do strony projektu z ich menu, a sekcję zwiniesz, klikając jej tytuł. Aby przełączyć projekt, kliknij jego kropkę na dole paska bocznego, naciśnij Ctrl+Alt+← lub Ctrl+Alt+→ albo od Alt+1 do Alt+9.</value>
-  </data>
   <data name="Setting_BoardScopeFootnote" xml:space="preserve">
     <value>Te opcje tablicy dotyczą projektu „{0}”.</value>
-  </data>
-  <data name="Setting_CardStyle" xml:space="preserve">
-    <value>Karty</value>
-  </data>
-  <data name="Setting_CardStyle_Desc" xml:space="preserve">
-    <value>Przez karty akrylowe na tablicy prześwituje motyw projektu.</value>
   </data>
   <data name="Setting_ShowTaskId" xml:space="preserve">
     <value>Typ i ID</value>
@@ -1619,12 +1541,6 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   <data name="Setting_Transfer_Desc" xml:space="preserve">
     <value>Przenieś dane na inny komputer lub zachowaj kopię w dowolnym miejscu. To ten sam plik JSON, który odczytuje aplikacja na Maca.</value>
   </data>
-  <data name="Setting_AppIconLook" xml:space="preserve">
-    <value>Wariant</value>
-  </data>
-  <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>Biały lub czarny kafelek. Wygląda tak samo w trybie jasnym i ciemnym.</value>
-  </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>Ikona aplikacji</value>
   </data>
@@ -1681,18 +1597,6 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
   </data>
   <data name="Opt_Layout_List" xml:space="preserve">
     <value>Lista</value>
-  </data>
-  <data name="Opt_CardStyle_Solid" xml:space="preserve">
-    <value>Pełne krycie</value>
-  </data>
-  <data name="Opt_CardStyle_Glass" xml:space="preserve">
-    <value>Akryl</value>
-  </data>
-  <data name="Opt_FullScreen_Keep" xml:space="preserve">
-    <value>Zachowaj ramkę</value>
-  </data>
-  <data name="Opt_FullScreen_Hide" xml:space="preserve">
-    <value>Ukryj ramkę</value>
   </data>
   <data name="Opt_NewTaskPos_Top" xml:space="preserve">
     <value>Na górę kolumny</value>

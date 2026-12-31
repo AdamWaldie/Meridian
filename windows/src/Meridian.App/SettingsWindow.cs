@@ -4,6 +4,7 @@ using Microsoft.UI.Text;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.Win32;
@@ -333,8 +334,7 @@ public sealed class SettingsWindow : Window
             SettingsTab.Sidebar => SidebarPage(),
             SettingsTab.Board => Board(),
             SettingsTab.Data => Data(),
-            SettingsTab.Connectors => new FrameworkElement[] { new ConnectorPanel(Model.Store, this) },
-            _ => IconPage(),
+            _ => new FrameworkElement[] { new ConnectorPanel(Model.Store, this) },
         })
         {
             column.Children.Add(element);
@@ -419,6 +419,7 @@ public sealed class SettingsWindow : Window
             description is null ? null : Ui.Text(description, 13, null, Ui.TextSecondary, wrap: true));
         text.VerticalAlignment = VerticalAlignment.Center;
         var icon = glyph is null ? null : Ui.Icon(glyph, 18, Ui.TextSecondary).Margin(0, 0, 16, 0);
+        if (stacked && icon is not null) icon.VerticalAlignment = VerticalAlignment.Top;
         var grid = stacked ? Ui.Columns("auto,*", icon, Ui.Column(12, text, control)) : Ui.Columns("auto,*,auto", icon, text, control);
         if (control is FrameworkElement element)
         {
@@ -488,22 +489,6 @@ public sealed class SettingsWindow : Window
         return box;
     }
 
-    private FrameworkElement NumberSlider(string key, double min, double max, string id, bool enabled)
-    {
-        var slider = new Slider { Minimum = min, Maximum = max, StepFrequency = 1, Width = 180, Value = Settings.Double(key), IsEnabled = enabled }.Id(id);
-        var value = Ui.Text(Pixels(slider.Value), 13, null, Ui.TextSecondary).Width(44);
-        value.TextAlignment = TextAlignment.Right;
-        slider.ValueChanged += (_, _) =>
-        {
-            value.Text = Pixels(slider.Value);
-            Settings.Set(key, Math.Round(slider.Value));
-        };
-        return Ui.Row(8, slider, value);
-    }
-
-    private static string Pixels(double value) => L10n.Format("Settings_Pixels", Math.Round(value));
-
-
     private IEnumerable<FrameworkElement> General()
     {
         yield return Card(SettingEntry.AppLanguage, L10n.Get("Setting_Language_Desc"), LanguageChoice(), "\uE774");
@@ -549,21 +534,26 @@ public sealed class SettingsWindow : Window
     {
         yield return Card(SettingEntry.Appearance, L10n.Get("Setting_Appearance_Desc"), Choice(SettingKey.Appearance, AppAppearance.System, value => value.Title(), "setting-appearance"), "");
         var accents = new FlowPanel { Spacing = 6 };
-        var current = Settings.Choice(SettingKey.Accent, AccentChoice.System);
+        var current = Settings.Choice(SettingKey.Accent, AccentChoice.Teal);
         foreach (var choice in Enum.GetValues<AccentChoice>())
         {
-            var color = choice.Hex() is { } hex ? Ui.Hex(hex) : Accent.SystemColor;
-            var dot = new Border
-            {
-                Width = 24,
-                Height = 24,
-                CornerRadius = new CornerRadius(3),
-                Background = Ui.Solid(color),
-                BorderBrush = choice == current ? Ui.TextPrimary : (choice == AccentChoice.System ? Ui.Solid(Microsoft.UI.Colors.White) : Ui.Transparent),
-                BorderThickness = new Thickness(choice == current ? 2.5 : 1),
-            };
-            var button = new Button { Content = dot, Padding = new Thickness(4), MinWidth = 32, Background = Ui.Transparent, BorderThickness = new Thickness(0) }
-                .Tip(choice.Title()).Id($"setting-accent-{choice.ToString().ToLowerInvariant()}");
+            // The Windows color goes by name: its square would look like one of the others.
+            ButtonBase button = choice.Hex() is { } hex
+                ? new Button
+                {
+                    Content = new Border
+                    {
+                        Width = 24,
+                        Height = 24,
+                        CornerRadius = new CornerRadius(3),
+                        Background = Ui.Solid(Ui.Hex(hex)),
+                        BorderBrush = choice == current ? Ui.TextPrimary : Ui.Transparent,
+                        BorderThickness = new Thickness(2),
+                    },
+                    Padding = new Thickness(4), MinWidth = 32, Background = Ui.Transparent, BorderThickness = new Thickness(0),
+                }.Tip(choice.Title())
+                : new ToggleButton { Content = choice.Title(), IsChecked = choice == current };
+            button.Id($"setting-accent-{choice.ToString().ToLowerInvariant()}");
             button.Click += (_, _) =>
             {
                 Settings.Set(SettingKey.Accent, choice);
@@ -576,31 +566,65 @@ public sealed class SettingsWindow : Window
             ? L10n.Format("Setting_Density_DescProject", densityProject.Name)
             : L10n.Get("Setting_Density_DescDefault");
         yield return Card(SettingEntry.Density, densityNote, Choice(SettingKey.Density, CardDensity.Comfortable, value => value.Title(), "setting-density"), "");
-        yield return Card(SettingEntry.TintedOverlays, L10n.Get("Setting_TintedOverlays_Desc"), Switch(SettingKey.TintedOverlays, "setting-tinted-overlays"), "");
-        yield return Heading(SettingEntry.PageFrameSection);
-        var frame = Settings.Bool(SettingKey.PageFrame);
-        var toggle = Switch(SettingKey.PageFrame, "setting-page-frame");
-        toggle.Toggled += (_, _) => Render();
-        yield return Card(SettingEntry.PageFrame, L10n.Get("Setting_PageFrame_Desc"), toggle, "");
-        yield return Card(SettingEntry.PageFrameWidth, null, NumberSlider(SettingKey.PageFrameWidth, PageFrame.MinWidth, PageFrame.MaxWidth, "setting-frame-width", frame), enabled: frame);
-        yield return Card(SettingEntry.PageCornerRadius, null, NumberSlider(SettingKey.PageCornerRadius, PageFrame.MinCorner, PageFrame.MaxCorner, "setting-page-corners", frame), enabled: frame);
-        yield return Card(SettingEntry.PageFrameInFullScreen, null, Choice(SettingKey.PageFrameInFullScreen, FullScreenFrame.Keep, value => value.Title(), "setting-frame-full-screen"), enabled: frame);
+        yield return Card(SettingEntry.AppIcon, L10n.Get("Setting_AppIconFootnote"), AppIcons(), "\uE91B", stacked: true);
+    }
+
+    /// A light or a dark tile, then one of the ten marks.
+    private FrameworkElement AppIcons()
+    {
+        var chosen = Settings.Choice(SettingKey.AppIcon, AppIconStyle.Columns);
+        var pictures = new List<(AppIconStyle Style, Image Image)>();
+        var grid = new GridView { SelectionMode = ListViewSelectionMode.Single, Padding = new Thickness(0) }.Id("setting-app-icons", SettingEntry.AppIcon.Title);
+        foreach (var style in Enum.GetValues<AppIconStyle>())
+        {
+            var image = new Image { Width = 48, Height = 48 };
+            pictures.Add((style, image));
+            var tile = Ui.Column(6, image.Center(), Ui.Text(style.Title(), 12).Center());
+            tile.Width = 88;
+            tile.Padding = new Thickness(0, 10, 0, 8);
+            var item = new GridViewItem { Content = tile, Tag = style }.Id($"setting-icon-{AppSettings.RawValue(style)}", style.Title());
+            grid.Items.Add(item);
+            if (style == chosen) grid.SelectedItem = item;
+        }
+        grid.SelectionChanged += (_, _) =>
+        {
+            if (grid.SelectedItem is GridViewItem { Tag: AppIconStyle style }) Settings.Set(SettingKey.AppIcon, style);
+        };
+
+        var looks = new List<(AppIconLook Look, ToggleButton Button)>();
+        void Show(AppIconLook look)
+        {
+            foreach (var (value, button) in looks) button.IsChecked = value == look;
+            foreach (var (style, image) in pictures) image.Source = AppIcon.Bitmap(style, look, 96);
+        }
+        var tabs = Ui.Row(4);
+        foreach (var look in Enum.GetValues<AppIconLook>())
+        {
+            var button = new ToggleButton { Content = look.Title() }.Id($"setting-icon-look-{AppSettings.RawValue(look)}");
+            button.Click += (_, _) =>
+            {
+                Settings.Set(SettingKey.AppIconLook, look);
+                Show(look);
+            };
+            looks.Add((look, button));
+            tabs.Children.Add(button);
+        }
+        Show(Settings.Choice(SettingKey.AppIconLook, AppIconLook.Light));
+        return Ui.Column(12, tabs, grid);
     }
 
     private IEnumerable<FrameworkElement> SidebarPage()
     {
         yield return Card(SettingEntry.SidebarAutoHides, null, Switch(SettingKey.SidebarAutoHides, "setting-sidebar-auto-hides"), "");
-        yield return Card(SettingEntry.ThemeTint, L10n.Get("Setting_ThemeTint_Desc"), Choice(SettingKey.ThemeTint, ThemeTint.Off, value => value.Title(), "setting-theme-tint"), "");
+        yield return Card(SettingEntry.ThemeTint, L10n.Get("Setting_ThemeTint_Desc"), Choice(SettingKey.ThemeTint, ThemeTint.Sidebar, value => value.Title(), "setting-theme-tint"), "");
         yield return Card(SettingEntry.SwipeBetweenProjects, L10n.Get("Setting_SwipeBetweenProjects_Desc"), Switch(SettingKey.SwipeBetweenProjects, "setting-swipe"), "");
         yield return Card(SettingEntry.SidebarShowsPlanning, null, Switch(SettingKey.SidebarShowsPlanning, "setting-sidebar-planning"), "");
-        yield return Footnote(L10n.Get("Setting_SidebarFootnote"));
     }
 
     private IEnumerable<FrameworkElement> Board()
     {
         if (Model.SpaceProject is { } boardProject)
             yield return Footnote(L10n.Format("Setting_BoardScopeFootnote", boardProject.Name));
-        yield return Card(SettingEntry.CardStyle, L10n.Get("Setting_CardStyle_Desc"), Choice(SettingKey.CardStyle, CardStyle.Solid, value => value.Title(), "setting-card-style"), "");
         yield return Heading(SettingEntry.ShowOnCardsSection);
         yield return Card(SettingEntry.ShowTaskId, null, Switch(SettingKey.ShowTaskId, "setting-show-id"));
         yield return Card(SettingEntry.ShowPriority, null, Switch(SettingKey.ShowPriority, "setting-show-priority"));
@@ -642,59 +666,11 @@ public sealed class SettingsWindow : Window
         var export = Ui.Button(L10n.Get("Cmd_Export"), () => _ = DataTransfer.Export(shell, this)).Id("setting-export");
         yield return Card(SettingEntry.Transfer, L10n.Get("Setting_Transfer_Desc"), Ui.Row(8, import, export), "");
     }
-
-    private IEnumerable<FrameworkElement> IconPage()
-    {
-        var look = Settings.Choice(SettingKey.AppIconLook, AppIconLook.Light);
-        var lookBox = Choice(SettingKey.AppIconLook, AppIconLook.Light, value => value.Title(), "setting-icon-look");
-        lookBox.SelectionChanged += (_, _) => DispatcherQueue.TryEnqueue(Render);
-        yield return Card(SettingEntry.AppIconLook, L10n.Get("Setting_AppIconLook_Desc"), lookBox, "");
-        var chosen = Settings.Choice(SettingKey.AppIcon, AppIconStyle.Columns);
-        var grid = new VariableSizedWrapGrid { Orientation = Orientation.Horizontal, ItemWidth = 104, ItemHeight = 108 };
-        foreach (var style in Enum.GetValues<AppIconStyle>())
-        {
-            var tile = new Border
-            {
-                Child = new Image { Source = AppIcon.Bitmap(style, look, 128), Width = 56, Height = 56 },
-                Padding = new Thickness(6),
-                CornerRadius = new CornerRadius(3),
-                BorderBrush = style == chosen ? Ui.Accent : Ui.Transparent,
-                BorderThickness = new Thickness(2.5),
-                HorizontalAlignment = HorizontalAlignment.Center,
-            };
-            var label = Ui.Text(style.Title(), 12, null, style == chosen ? Ui.TextPrimary : Ui.TextSecondary);
-            label.HorizontalAlignment = HorizontalAlignment.Center;
-            var button = new Button
-            {
-                Content = Ui.Column(6, tile, label),
-                Background = Ui.Transparent,
-                BorderThickness = new Thickness(0),
-                Padding = new Thickness(4),
-            }.Id($"setting-icon-{AppSettings.RawValue(style)}", style.Title());
-            button.Click += (_, _) =>
-            {
-                Settings.Set(SettingKey.AppIcon, style);
-                Render();
-            };
-            grid.Children.Add(button);
-        }
-        yield return Heading(SettingEntry.AppIconSection);
-        var iconCard = Ui.Card(grid, 16, 4);
-        if (revealedSettingId == SettingEntry.AppIcon.Id)
-        {
-            iconCard.Background = Ui.Solid(Ui.AccentColor with { A = 0x18 });
-            iconCard.BorderBrush = Ui.Accent;
-            iconCard.BorderThickness = new Thickness(1.5);
-        }
-        settingCards[SettingEntry.AppIcon.Id] = iconCard;
-        yield return iconCard;
-        yield return Footnote(L10n.Get("Setting_AppIconFootnote"));
-    }
 }
 
 internal static partial class WindowSizing
 {
-    // Match the Mac Settings window: 880×700 default, resizable.
+    // 880×700 default, resizable.
     private const int DefaultWidth = 880;
     private const int DefaultHeight = 700;
     private const int GwlpHwndParent = -8;

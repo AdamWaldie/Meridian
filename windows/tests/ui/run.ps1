@@ -435,9 +435,7 @@ foreach ($theme in @('light', 'dark')) {
     Step 'theme editor' {
         Keys 'ctrl+shift+t'
         Wait 'theme-intensity'
-        Wait 'theme-grain'
-        Invoke-Ui 'theme-add'
-        Wait 'theme-remove'
+        Invoke-Ui 'swatch-teal'
         Shot 'theme-editor'
         Keys 'esc'
         Gone 'theme-intensity'
@@ -445,6 +443,8 @@ foreach ($theme in @('light', 'dark')) {
 
     Step 'icon picker' {
         Keys 'ctrl+alt+i'
+        Wait 'icon-symbol-search'
+        Shot 'icon-picker-icons' -Screen
         Invoke-Ui 'icon-tab-emoji'
         Wait 'icon-search'
         Shot 'icon-picker' -Screen
@@ -659,11 +659,18 @@ foreach ($theme in @('light', 'dark')) {
         $script:appId = 'Meridian Settings'
         try {
             Wait 'settings-window' 15000
-            foreach ($tab in 'general', 'appearance', 'sidebar', 'board', 'data', 'icon', 'connectors') {
+            foreach ($tab in 'general', 'appearance', 'sidebar', 'board', 'data', 'connectors') {
                 Invoke-Ui "settings-tab-$tab"
                 Start-Sleep -Milliseconds 500
                 Shot "settings-$tab"
             }
+            Set-UiValue 'settings-search' 'taskbar'
+            Invoke-Ui 'settings-result-appIcon'
+            Wait 'setting-icon-stack'
+            Invoke-Ui 'setting-icon-look-dark'
+            Start-Sleep -Milliseconds 500
+            Shot 'settings-app-icon'
+            Invoke-Ui 'setting-icon-look-light'
             Set-UiValue 'settings-search' 'backup'
             Wait 'settings-result-automaticBackups'
             Shot 'settings-search'

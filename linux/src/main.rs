@@ -1,4 +1,4 @@
-//! Meridian for Linux: a GTK 4 window over the same Rust core as the Mac app.
+//! Meridian for Linux: a GTK 4 window over the same Rust core as the other apps.
 //!
 //! The window is rebuilt from the store after each change (`App::refresh`): the store is the only
 //! state that matters, and a board is a few hundred widgets. Started with arguments, the same
@@ -98,8 +98,6 @@ pub struct State {
     pub swimlanes: usize,
     pub collapsed_rows: Vec<(String, SwimlaneMove)>,
     pub dense: bool,
-    /// Use opaque task cards.
-    pub solid: bool,
     /// Done lanes show items finished in this many days; 0 shows all.
     pub done_days: i64,
     /// Backups keep a copy of the attached files too.
@@ -133,6 +131,9 @@ pub struct App {
     pub store: Arc<ProjectStore>,
     pub store_path: String,
     pub win: gtk::ApplicationWindow,
+    pub title: gtk::HeaderBar,
+    /// The left end of the title bar; refilled with the rest, so the language and icon follow.
+    pub title_start: gtk::Box,
     pub sidebar: gtk::Box,
     pub page: gtk::Box,
     pub panel: gtk::Box,
@@ -271,16 +272,12 @@ impl App {
         self.reload();
         self.restyle();
         self.sidebar.set_visible(self.st.borrow().sidebar_shown());
-        if self.st.borrow().solid {
-            self.page.remove_css_class("meridian-glass");
-        } else {
-            self.page.add_css_class("meridian-glass");
-        }
         if self.st.borrow().dense {
             self.page.add_css_class("meridian-dense");
         } else {
             self.page.remove_css_class("meridian-dense");
         }
+        sidebar::title_bar(self);
         sidebar::build(self);
         pages::build(self);
         panel::build(self);
@@ -293,7 +290,7 @@ impl App {
         let (width, height) = self.win.default_size();
         let maximized = self.win.is_maximized();
         let text = format!(
-            "size={width}x{height}\nmaximized={maximized}\nswimlanes={swimlanes}\nproject={}\nlist={}\nappearance={}\naccent={}\nsidebar={}\nshow={show}\nbacklog={}\ndense={}\nsolid={}\ndone={}\nbackup_files={}\nicon={}\nlanguage={}\n",
+            "size={width}x{height}\nmaximized={maximized}\nswimlanes={swimlanes}\nproject={}\nlist={}\nappearance={}\naccent={}\nsidebar={}\nshow={show}\nbacklog={}\ndense={}\ndone={}\nbackup_files={}\nicon={}\nlanguage={}\n",
             s.pid,
             s.list,
             s.appearance,
@@ -301,7 +298,6 @@ impl App {
             s.sidebar,
             s.backlog_column,
             s.dense,
-            s.solid,
             s.done_days,
             s.back_up_files,
             s.icon,
@@ -455,7 +451,7 @@ impl App {
         true
     }
 
-    /// A JSON export next to the data file once a day, the newest 14 kept, as the Mac app does.
+    /// A JSON export next to the data file once a day, the newest 14 kept.
     fn back_up_if_due(&self) {
         let folder = self.backups();
         let mut names: Vec<String> = std::fs::read_dir(&folder)
@@ -512,7 +508,6 @@ fn load_settings(state: &mut State, win: &gtk::ApplicationWindow) {
             "swimlanes" => state.swimlanes = value.parse().ok().filter(|n| *n < 4).unwrap_or_default(),
             "backlog" => state.backlog_column = value != "false",
             "dense" => state.dense = value == "true",
-            "solid" => state.solid = value == "true",
             "done" => state.done_days = value.parse().unwrap_or(30),
             "backup_files" => state.back_up_files = value != "false",
             "icon" => state.icon = value.into(),
@@ -604,10 +599,12 @@ fn build(application: &gtk::Application) {
         .default_height(800)
         .build();
     win.add_css_class("meridian-shell");
-    // A hidden title bar: the sidebar carries the window buttons and drags the window, as on the Mac.
-    let no_title = ui::hbox(0);
-    no_title.set_visible(false);
-    win.set_titlebar(Some(&no_title));
+    // GTK puts the window buttons on the side, and in the order, the desktop is set to.
+    let title = gtk::HeaderBar::new();
+    title.add_css_class("meridian-titlebar");
+    let title_start = ui::hbox(8);
+    title.pack_start(&title_start);
+    win.set_titlebar(Some(&title));
 
     let root = ui::hbox(0);
     let sidebar = ui::vbox(0);
@@ -635,13 +632,15 @@ fn build(application: &gtk::Application) {
         .filter(|schema| schema.has_key("color-scheme"))
         .map(|_| gio::Settings::new("org.gnome.desktop.interface"));
 
-    let mut state = State { solid: true, dense: true, ..State::default() };
+    let mut state = State { dense: true, ..State::default() };
     load_settings(&mut state, &win);
     assets::ensure_icon(&state.icon);
     let app = Rc::new(App {
         store,
         store_path,
         win: win.clone(),
+        title,
+        title_start,
         sidebar,
         page,
         panel,
@@ -775,7 +774,6 @@ fn main() -> glib::ExitCode {
         unsafe { std::env::set_var("GSK_RENDERER", "cairo") };
     }
     l10n::choose(&saved_language());
-    assets::load_font();
     // Every window, dialogs too, carries the app id, so the desktop file and window rules match.
     glib::set_prgname(Some("local.meridian.Meridian"));
     let application = gtk::Application::builder().application_id("local.meridian.Meridian").build();

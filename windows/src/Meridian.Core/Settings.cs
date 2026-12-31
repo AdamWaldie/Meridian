@@ -8,7 +8,6 @@ public static class SettingKey
     public const string Appearance = "appearance";
     public const string AppLanguage = "language";
     public const string Accent = "accent";
-    public const string TintedOverlays = "tintedOverlays";
     public const string AppIcon = "appIcon";
     public const string AppIconLook = "appIconLook";
     public const string Density = "cardDensity";
@@ -39,12 +38,7 @@ public static class SettingKey
     public const string SidebarWidth = "sidebarWidth";
     public const string FoldedSidebarSections = "foldedSidebarSections";
     public const string SidebarAutoHides = "sidebarAutoHides";
-    public const string CardStyle = "cardStyle";
     public const string BoardPrefs = "boardPrefs";
-    public const string PageFrame = "pageFrame";
-    public const string PageFrameWidth = "pageFrameWidth";
-    public const string PageCornerRadius = "pageCornerRadius";
-    public const string PageFrameInFullScreen = "pageFrameInFullScreen";
     public const string WindowBounds = "windowBounds";
     public const string OnboardingVersion = "onboardingVersion";
 }
@@ -76,14 +70,6 @@ public static class Sidebar
     public const double MaxWidth = 320;
 }
 
-public static class PageFrame
-{
-    public const double DefaultWidth = 8;
-    public const double DefaultCornerRadius = 2;
-    public const double MinWidth = 2, MaxWidth = 16;
-    public const double MinCorner = 0, MaxCorner = 20;
-}
-
 public static class BoardSettings
 {
     public static readonly HashSet<string> Keys = new(StringComparer.Ordinal)
@@ -99,7 +85,6 @@ public static class BoardSettings
         SettingKey.WorkLayout,
         SettingKey.DoneWindow,
         SettingKey.Swimlanes,
-        SettingKey.CardStyle,
     };
 
     public static bool IsKey(string key) => Keys.Contains(key);
@@ -112,7 +97,6 @@ public sealed class AppSettings
         [SettingKey.Appearance] = "system",
         [SettingKey.AppLanguage] = L10n.SystemTag,
         [SettingKey.Accent] = "teal",
-        [SettingKey.TintedOverlays] = false,
         [SettingKey.AppIcon] = "columns",
         [SettingKey.AppIconLook] = "light",
         [SettingKey.Density] = "comfortable",
@@ -133,18 +117,13 @@ public sealed class AppSettings
         [SettingKey.AutomaticBackups] = true,
         [SettingKey.BackUpAttachments] = true,
         [SettingKey.SwipeBetweenProjects] = true,
-        [SettingKey.ThemeTint] = "off",
+        [SettingKey.ThemeTint] = "sidebar",
         [SettingKey.LiveNotesPreview] = false,
         [SettingKey.SidebarShowsPlanning] = true,
         [SettingKey.InspectorWidth] = Inspector.DefaultWidth,
         [SettingKey.SidebarWidth] = Sidebar.DefaultWidth,
         [SettingKey.FoldedSidebarSections] = "",
         [SettingKey.SidebarAutoHides] = true,
-        [SettingKey.CardStyle] = "solid",
-        [SettingKey.PageFrame] = true,
-        [SettingKey.PageFrameWidth] = PageFrame.DefaultWidth,
-        [SettingKey.PageCornerRadius] = PageFrame.DefaultCornerRadius,
-        [SettingKey.PageFrameInFullScreen] = "keep",
         [SettingKey.SettingsTab] = "general",
         [SettingKey.OnboardingVersion] = 0,
     };
@@ -331,7 +310,7 @@ public sealed class AppSettings
 
 public enum AppAppearance { System, Light, Dark }
 
-public enum AccentChoice { System, Indigo, Blue, Purple, Pink, Red, Orange, Green, Teal, Graphite }
+public enum AccentChoice { System, Teal, Blue, Green, Orange, Red, Pink, Purple, Indigo, Graphite }
 
 public enum CardDensity { Comfortable, Compact }
 
@@ -345,15 +324,11 @@ public enum LaunchPage { Home, LastProject }
 
 public enum WorkLayout { Kanban, List }
 
-public enum CardStyle { Solid, Glass }
-
-public enum FullScreenFrame { Keep, Hide }
-
 public enum NewTaskPosition { Top, Bottom }
 
 public enum ThemeTint { Window, Sidebar, Off }
 
-public enum SettingsTab { General, Appearance, Sidebar, Board, Data, Icon, Connectors }
+public enum SettingsTab { General, Appearance, Sidebar, Board, Data, Connectors }
 
 public enum AppIconStyle { Columns, Roadmap, Checkmark, Stack, Cycle, Forward, Modules, Progress, Checklist, Focus }
 
@@ -368,8 +343,7 @@ public static class SettingTitles
         SettingsTab.Sidebar => L10n.Get("Settings_Tab_Sidebar"),
         SettingsTab.Board => L10n.Get("Settings_Tab_Board"),
         SettingsTab.Data => L10n.Get("Settings_Tab_Data"),
-        SettingsTab.Connectors => L10n.Get("Settings_Tab_Connectors"),
-        _ => L10n.Get("Settings_Tab_Icon"),
+        _ => L10n.Get("Settings_Tab_Connectors"),
     };
 
     public static string Title(this AppAppearance value) => value switch
@@ -425,8 +399,6 @@ public static class SettingTitles
     public static string Title(this LaunchPage value) => value == LaunchPage.Home ? L10n.Get("Opt_Launch_Home") : L10n.Get("Opt_Launch_LastProject");
     public static string Title(this WorkLayout value) => value == WorkLayout.List ? L10n.Get("Opt_Layout_List") : L10n.Get("Opt_Layout_Kanban");
     public static string Glyph(this WorkLayout value) => value == WorkLayout.List ? "" : "";
-    public static string Title(this CardStyle value) => value == CardStyle.Solid ? L10n.Get("Opt_CardStyle_Solid") : L10n.Get("Opt_CardStyle_Glass");
-    public static string Title(this FullScreenFrame value) => value == FullScreenFrame.Hide ? L10n.Get("Opt_FullScreen_Hide") : L10n.Get("Opt_FullScreen_Keep");
     public static string Title(this NewTaskPosition value) => value == NewTaskPosition.Top ? L10n.Get("Opt_NewTaskPos_Top") : L10n.Get("Opt_NewTaskPos_Bottom");
     public static string Title(this ThemeTint value) => value switch
     {

@@ -5,7 +5,7 @@
 # From a release download: run ./install.sh in the unpacked folder; it installs the binary beside it.
 # From the source: it builds first. Needs Rust (rustup) and the GTK 4 headers:
 #   sudo apt install build-essential libgtk-4-dev
-# The font and the other app icons are inside the binary.
+# The other app icons are inside the binary.
 set -eu
 cd "$(dirname "$0")"
 

@@ -3,7 +3,7 @@ import SwiftUI
 // Shared by the app and tools/make_icon.swift, so it imports SwiftUI only.
 // The glyphs are drawn shapes, not SF Symbols: Apple's license does not allow symbols in app icons.
 
-/// The icon's look, chosen in Settings › Icon: a white tile with black art, or the reverse. It doesn't
+/// The icon's look, chosen in Settings › Icon: a light tile with dark art, or the reverse. It doesn't
 /// follow the system's light or dark mode.
 enum AppIconLook: String, CaseIterable, Identifiable {
     case light, dark
@@ -42,8 +42,8 @@ enum AppIconStyle: String, CaseIterable, Identifiable {
     }
 }
 
-/// A full-bleed icon tile in black and white: a white tile with a black mark in light mode,
-/// inverted in dark mode.
+/// A full-bleed icon tile: a flat slate mark with one teal part on a light tile, or the reverse. The
+/// same marks and colors as `windows/src/Meridian.Core/AppIconArt.cs`; change both.
 struct AppIconTile: View {
     let style: AppIconStyle
     let isDark: Bool
@@ -56,9 +56,9 @@ struct AppIconTile: View {
             let side = min(proxy.size.width, proxy.size.height)
             let shape = RoundedRectangle(cornerRadius: side * 0.225, style: .continuous)
             ZStack {
-                shape.fill(tileFill)
+                shape.fill(isDark ? Self.slate : Self.paper)
                 if hasEdge { shape.strokeBorder(edge, lineWidth: max(side * 0.008, 0.5)) }
-                AppIconGlyph(style: style, color: isDark ? .white : Color(white: 0.06))
+                AppIconGlyph(style: style, color: isDark ? Self.paper : Self.slate, accent: accent)
                     .frame(width: side * 0.58, height: side * 0.58)
             }
             .frame(width: side, height: side)
@@ -67,13 +67,19 @@ struct AppIconTile: View {
         .aspectRatio(1, contentMode: .fit)
     }
 
-    private var tileFill: LinearGradient {
-        let colors = isDark ? [Color(white: 0.16), Color(white: 0.04)] : [.white, Color(white: 0.91)]
-        return LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom)
+    private static let slate = Color(.sRGB, red: 0x19 / 255, green: 0x28 / 255, blue: 0x37 / 255)
+    private static let paper = Color(.sRGB, red: 0xF1 / 255, green: 0xF5 / 255, blue: 0xF8 / 255)
+
+    private var accent: Color {
+        isDark
+            ? Color(.sRGB, red: 0x45 / 255, green: 0xC2 / 255, blue: 0xB6 / 255)
+            : Color(.sRGB, red: 0x00 / 255, green: 0x76 / 255, blue: 0x6E / 255)
     }
 
     private var edge: Color {
-        isDark ? .white.opacity(0.12) : .black.opacity(0.10)
+        isDark
+            ? Color(.sRGB, red: 0x41 / 255, green: 0x55 / 255, blue: 0x69 / 255)
+            : Color(.sRGB, red: 0xCB / 255, green: 0xD6 / 255, blue: 0xDF / 255)
     }
 }
 
@@ -81,6 +87,7 @@ struct AppIconTile: View {
 struct AppIconGlyph: View {
     let style: AppIconStyle
     let color: Color
+    let accent: Color
 
     var body: some View {
         Canvas { context, size in
@@ -90,13 +97,18 @@ struct AppIconGlyph: View {
     }
 
     private func draw(in context: inout GraphicsContext) {
-        let full = GraphicsContext.Shading.color(color)
-        let soft = GraphicsContext.Shading.color(color.opacity(0.5))
-        func box(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ r: CGFloat) -> Path {
-            Path(roundedRect: CGRect(x: x, y: y, width: w, height: h), cornerRadius: r, style: .continuous)
+        let ink = GraphicsContext.Shading.color(color)
+        let mark = GraphicsContext.Shading.color(accent)
+        func box(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> Path {
+            Path(roundedRect: CGRect(x: x, y: y, width: w, height: h), cornerRadius: 3)
         }
         func circle(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat) -> Path {
             Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2))
+        }
+        func line(_ points: (CGFloat, CGFloat)...) -> Path {
+            var path = Path()
+            path.addLines(points.map { CGPoint(x: $0.0, y: $0.1) })
+            return path
         }
         func stroke(_ path: Path, _ shading: GraphicsContext.Shading, _ width: CGFloat) {
             context.stroke(path, with: shading, style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
@@ -104,61 +116,51 @@ struct AppIconGlyph: View {
 
         switch style {
         case .columns:
-            context.fill(box(12, 12, 21, 76, 8), with: full)
-            context.fill(box(39.5, 12, 21, 52, 8), with: full)
-            context.fill(box(67, 12, 21, 30, 8), with: full)
+            context.fill(box(10, 14, 22, 72), with: ink)
+            context.fill(box(39, 14, 22, 40), with: mark)
+            context.fill(box(68, 14, 22, 72), with: ink)
         case .roadmap:
-            context.fill(box(10, 16, 46, 16, 8), with: full)
-            context.fill(box(28, 42, 50, 16, 8), with: full)
-            context.fill(box(50, 68, 40, 16, 8), with: soft)
+            context.fill(box(8, 16, 46, 18), with: ink)
+            context.fill(box(28, 41, 50, 18), with: mark)
+            context.fill(box(52, 66, 40, 18), with: ink)
         case .checkmark:
-            stroke(circle(50, 50, 38), full, 9)
-            var check = Path()
-            check.addLines([CGPoint(x: 32, y: 51), CGPoint(x: 45, y: 64), CGPoint(x: 69, y: 38)])
-            stroke(check, full, 10)
+            stroke(box(16, 20, 64, 64), ink, 10)
+            stroke(line((34, 48), (49, 63), (88, 18)), mark, 13)
         case .stack:
-            context.fill(box(24, 12, 52, 9, 4.5), with: .color(color.opacity(0.4)))
-            context.fill(box(16, 26, 68, 10, 5), with: .color(color.opacity(0.7)))
-            context.fill(box(8, 42, 84, 46, 11), with: full)
+            context.fill(box(26, 14, 48, 10), with: ink)
+            context.fill(box(18, 32, 64, 10), with: ink)
+            context.fill(box(10, 50, 80, 36), with: mark)
         case .cycle:
             var arc = Path()
             arc.addArc(center: CGPoint(x: 50, y: 50), radius: 34,
-                       startAngle: .degrees(-50), endAngle: .degrees(250), clockwise: false)
-            stroke(arc, full, 11)
-            context.fill(circle(50 + 34 * cos(.pi * -70 / 180), 50 + 34 * sin(.pi * -70 / 180), 9), with: full)
+                       startAngle: .degrees(-20), endAngle: .degrees(250), clockwise: false)
+            stroke(arc, ink, 12)
+            context.fill(circle(50 + 34 * cos(.pi * -55 / 180), 50 + 34 * sin(.pi * -55 / 180), 11), with: mark)
         case .forward:
-            var near = Path()
-            near.addLines([CGPoint(x: 22, y: 22), CGPoint(x: 48, y: 50), CGPoint(x: 22, y: 78)])
-            stroke(near, soft, 12)
-            var far = Path()
-            far.addLines([CGPoint(x: 50, y: 22), CGPoint(x: 76, y: 50), CGPoint(x: 50, y: 78)])
-            stroke(far, full, 12)
+            stroke(line((20, 20), (48, 50), (20, 80)), ink, 13)
+            stroke(line((52, 20), (80, 50), (52, 80)), mark, 13)
         case .modules:
-            stroke(box(16, 16, 28, 28, 8), full, 7)
-            stroke(box(56, 16, 28, 28, 8), full, 7)
-            stroke(box(16, 56, 28, 28, 8), full, 7)
-            context.fill(box(52.5, 52.5, 35, 35, 10), with: full)
+            context.fill(box(12, 12, 34, 34), with: ink)
+            context.fill(box(54, 12, 34, 34), with: ink)
+            context.fill(box(12, 54, 34, 34), with: ink)
+            context.fill(box(54, 54, 34, 34), with: mark)
         case .progress:
-            stroke(circle(50, 50, 37), full, 9)
+            stroke(circle(50, 50, 36), ink, 11)
             var half = Path()
-            half.addArc(center: CGPoint(x: 50, y: 50), radius: 23,
+            half.addArc(center: CGPoint(x: 50, y: 50), radius: 22,
                         startAngle: .degrees(90), endAngle: .degrees(270), clockwise: false)
             half.closeSubpath()
-            context.fill(half, with: full)
+            context.fill(half, with: mark)
         case .checklist:
-            for (index, y) in [CGFloat(20), 50, 80].enumerated() {
-                let isDone = index < 2
-                if isDone {
-                    context.fill(circle(20, y, 9), with: full)
-                } else {
-                    stroke(circle(20, y, 7.5), full, 4.5)
-                }
-                context.fill(box(38, y - 6, index == 1 ? 40 : 52, 12, 6), with: isDone ? soft : full)
-            }
+            context.fill(box(10, 14, 16, 16), with: ink)
+            context.fill(box(38, 15, 52, 14), with: ink)
+            context.fill(box(10, 42, 16, 16), with: ink)
+            context.fill(box(38, 43, 40, 14), with: ink)
+            context.fill(box(10, 70, 16, 16), with: mark)
+            context.fill(box(38, 71, 52, 14), with: mark)
         case .focus:
-            stroke(circle(50, 50, 37), full, 9)
-            stroke(circle(50, 50, 19), soft, 9)
-            context.fill(circle(50, 50, 7), with: full)
+            stroke(circle(50, 50, 36), ink, 11)
+            context.fill(circle(50, 50, 16), with: mark)
         }
     }
 }

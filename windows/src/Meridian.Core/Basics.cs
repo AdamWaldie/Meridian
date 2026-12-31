@@ -289,11 +289,11 @@ public static class Names
 
 public static class Palette
 {
-    public static readonly string[] Tokens = { "indigo", "blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "gray" };
+    public static readonly string[] Tokens = { "teal", "blue", "green", "yellow", "orange", "red", "pink", "purple", "indigo", "gray" };
 
     public static string Hex(string token) => token switch
     {
-        "indigo" => "#5856D6",
+        "indigo" => "#4F6BED",
         "blue" => "#0078D4",
         "teal" => "#00B7C3",
         "green" => "#10893E",
@@ -401,8 +401,8 @@ public sealed record SpaceTheme(string[] Stops, ThemeMode Mode, string Base, dou
         };
         var (baseColor, opacity) = mode switch
         {
-            ThemeMode.Light => ("#F6F6F6", 1.0),
-            ThemeMode.Dark => ("#212121", 1.0),
+            ThemeMode.Light => ("#E2E9EE", 1.0),
+            ThemeMode.Dark => ("#111D29", 1.0),
             _ => ("#808080", 0.0),
         };
         return new SpaceTheme(stops, mode, baseColor, opacity, intensity, grain);
@@ -419,6 +419,17 @@ public sealed record SpaceTheme(string[] Stops, ThemeMode Mode, string Base, dou
         return colors.Count > 0 ? colors : new List<string> { Palette.Hex(project.Color) };
     }
 
+    /// The project in one of the named colors: a color set, a blend, or grain from elsewhere goes.
+    public static Project WithColor(Project project, string token) => project with
+    {
+        Color = token, ThemeColors = new(), ThemeGrain = 0,
+        ThemeIntensity = project.ThemeIntensity == 0 ? 50 : project.ThemeIntensity,
+    };
+
+    /// The color the editor marks: none for a theme that is off, or whose colors have no name.
+    public static string PickedColor(Project project) =>
+        project.ThemeIntensity > 0 && project.ThemeColors.Count == 0 ? project.Color : "";
+
     public SpaceTheme MixedWith(SpaceTheme other, double fraction)
     {
         var t = Math.Clamp(fraction, 0, 1);
@@ -432,10 +443,6 @@ public sealed record SpaceTheme(string[] Stops, ThemeMode Mode, string Base, dou
             Intensity + (other.Intensity - Intensity) * t,
             Grain + (other.Grain - Grain) * t);
     }
-
-    public double Strength(bool isWash, bool isDark) => isWash
-        ? Intensity * (isDark ? 0.55 : 0.7) * 0.22
-        : (0.25 + 0.55 * Intensity) * (isDark ? 0.8 : 1);
 }
 
 public static class McpCommand

@@ -298,6 +298,18 @@ public class BasicsTests
         Assert.True(theme.Stops.Length >= 2);
         Assert.Equal("#000000", Hsb.Mix("#000000", "#FFFFFF", 0).ToUpperInvariant());
     }
+
+    [Fact]
+    public void PickingAColorReplacesABlendAndTurnsTheThemeOn()
+    {
+        var blend = new Project { Color = "blue", ThemeColors = new() { "#6E5BF0", "#C45BD8" }, ThemeIntensity = 80, ThemeGrain = 40 };
+        Assert.Equal("", SpaceTheme.PickedColor(blend));
+        var teal = SpaceTheme.WithColor(blend with { ThemeIntensity = 0 }, "teal");
+        Assert.Equal("teal", SpaceTheme.PickedColor(teal));
+        Assert.Equal((50, 0), (teal.ThemeIntensity, teal.ThemeGrain));
+        Assert.Equal(new List<string> { Palette.Hex("teal") }, SpaceTheme.Colors(teal));
+        Assert.Equal(80, SpaceTheme.WithColor(blend, "red").ThemeIntensity);
+    }
 }
 
 public class AppIconTests
@@ -320,38 +332,69 @@ public class AppIconTests
             var offset = BitConverter.ToInt32(ico, entry + 12);
             var png = ico.AsSpan(offset, length).ToArray();
             var size = (png[16] << 24) | (png[17] << 16) | (png[18] << 8) | png[19];
-            using var data = new MemoryStream();
-            for (var at = 8; at < png.Length;)
-            {
-                var chunk = (png[at] << 24) | (png[at + 1] << 16) | (png[at + 2] << 8) | png[at + 3];
-                if (System.Text.Encoding.ASCII.GetString(png, at + 4, 4) == "IDAT") data.Write(png, at + 8, chunk);
-                at += 12 + chunk;
-            }
-            data.Position = 0;
-            using var inflated = new MemoryStream();
-            using (var zlib = new System.IO.Compression.ZLibStream(data, System.IO.Compression.CompressionMode.Decompress)) zlib.CopyTo(inflated);
-            var raw = inflated.ToArray();
-            var pixels = new byte[size * size * 4];
-            for (var row = 0; row < size; row++)
-            {
-                Assert.Equal(0, raw[row * (size * 4 + 1)]);
-                Array.Copy(raw, row * (size * 4 + 1) + 1, pixels, row * size * 4, size * 4);
-            }
-            images[size] = pixels;
+            images[size] = Pixels(png);
         }
         return images;
+    }
+
+    private static byte[] Pixels(byte[] png)
+    {
+        var size = (png[16] << 24) | (png[17] << 16) | (png[18] << 8) | png[19];
+        using var data = new MemoryStream();
+        for (var at = 8; at < png.Length;)
+        {
+            var chunk = (png[at] << 24) | (png[at + 1] << 16) | (png[at + 2] << 8) | png[at + 3];
+            if (System.Text.Encoding.ASCII.GetString(png, at + 4, 4) == "IDAT") data.Write(png, at + 8, chunk);
+            at += 12 + chunk;
+        }
+        data.Position = 0;
+        using var inflated = new MemoryStream();
+        using (var zlib = new System.IO.Compression.ZLibStream(data, System.IO.Compression.CompressionMode.Decompress)) zlib.CopyTo(inflated);
+        var raw = inflated.ToArray();
+        var pixels = new byte[size * size * 4];
+        for (var row = 0; row < size; row++)
+        {
+            Assert.Equal(0, raw[row * (size * 4 + 1)]);
+            Array.Copy(raw, row * (size * 4 + 1) + 1, pixels, row * size * 4, size * 4);
+        }
+        return pixels;
+    }
+
+    private static void AssertSame(byte[] drawn, byte[] committed, string name)
+    {
+        var differences = drawn.Zip(committed).Count(pair => Math.Abs(pair.First - pair.Second) > 2);
+        Assert.True(drawn.Length == committed.Length && differences == 0, $"{name} differs: run the tests with MERIDIAN_DRAW_ICONS=1");
+    }
+
+    // With MERIDIAN_DRAW_ICONS=1 the committed icon files are drawn again first.
+    private static byte[] Committed(byte[] drawn, params string[] path)
+    {
+        var file = Path.Combine(path.Prepend(Repository()).ToArray());
+        if (Environment.GetEnvironmentVariable("MERIDIAN_DRAW_ICONS") == "1") File.WriteAllBytes(file, drawn);
+        return File.ReadAllBytes(file);
     }
 
     [Fact]
     public void TheExecutableIconIsTheDefaultDrawnIcon()
     {
-        var committed = Images(File.ReadAllBytes(Path.Combine(Repository(), "windows", "src", "Meridian.App", "Assets", "Meridian.ico")));
-        var drawn = Images(AppIconArt.Ico(AppIconStyle.Columns, AppIconLook.Light));
+        var ico = AppIconArt.Ico(AppIconStyle.Columns, AppIconLook.Light);
+        var committed = Images(Committed(ico, "windows", "src", "Meridian.App", "Assets", "Meridian.ico"));
+        var drawn = Images(ico);
         Assert.Equal(drawn.Keys.Order(), committed.Keys.Order());
-        foreach (var (size, pixels) in drawn)
+        foreach (var (size, pixels) in drawn) AssertSame(pixels, committed[size], $"Meridian.ico at {size} px");
+    }
+
+    [Fact]
+    public void TheIconsOfTheLinuxAppAndTheSiteAreTheDrawnOnes()
+    {
+        foreach (var style in Enum.GetValues<AppIconStyle>())
         {
-            var differences = pixels.Zip(committed[size]).Count(pair => Math.Abs(pair.First - pair.Second) > 2);
-            Assert.True(differences == 0, $"{differences} channel values differ at {size} px");
+            foreach (var look in Enum.GetValues<AppIconLook>())
+            {
+                var name = Path.ChangeExtension(AppIconArt.FileName(style, look), ".png");
+                var png = AppIconArt.Png(AppIconArt.Render(style, look, 256), 256);
+                AssertSame(Pixels(png), Pixels(Committed(png, "site", "shared", "icons", name)), name);
+            }
         }
     }
 
@@ -403,6 +446,14 @@ public class AppIconTests
             Assert.Equal((byte)1, bytes[2]);
             Assert.Equal((byte)0, bytes[3]);
             Assert.Empty(Directory.GetFiles(folder.FullName, "*.tmp"));
+
+            // A file from before this program was installed may be an older drawing.
+            File.WriteAllText(expected, "old");
+            AppIconArt.EnsureIconFile(folder.FullName, AppIconStyle.Columns, AppIconLook.Dark);
+            Assert.Equal("old", File.ReadAllText(expected));
+            File.SetLastWriteTimeUtc(expected, new DateTime(2001, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+            AppIconArt.EnsureIconFile(folder.FullName, AppIconStyle.Columns, AppIconLook.Dark);
+            Assert.Equal(bytes, File.ReadAllBytes(expected));
         }
         finally
         {
@@ -424,10 +475,10 @@ public class AppIconTests
         var byKeyword = SettingEntry.Matching("sqlite");
         Assert.Contains(byKeyword, entry => entry.Id == SettingEntry.DataFile.Id);
 
-        var multiWord = SettingEntry.Matching("page corner");
-        Assert.Single(multiWord);
-        Assert.Equal(SettingKey.PageCornerRadius, multiWord[0].Id);
-        Assert.Equal("Appearance › Page frame", multiWord[0].Location);
+        var multiWord = SettingEntry.Matching("done lane");
+        Assert.Equal(SettingKey.DoneDisplay, multiWord[0].Id);
+        Assert.Equal("Board › Lanes", multiWord[0].Location);
+        Assert.Contains(SettingEntry.Matching("taskbar"), entry => entry.Id == SettingKey.AppIcon && entry.Pane == SettingsTab.Appearance);
 
         var mcp = SettingEntry.Matching("wsl");
         Assert.Contains(mcp, entry => entry.Id == SettingEntry.CopyMcpCommand.Id);

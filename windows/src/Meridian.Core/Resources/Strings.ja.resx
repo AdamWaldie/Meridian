@@ -532,12 +532,6 @@
   <data name="Cmd_GoToProjectRange" xml:space="preserve">
     <value>プロジェクト 1～9 へ移動</value>
   </data>
-  <data name="Cmd_HidePageFrame" xml:space="preserve">
-    <value>ページの枠を非表示</value>
-  </data>
-  <data name="Cmd_ShowPageFrame" xml:space="preserve">
-    <value>ページの枠を表示</value>
-  </data>
   <data name="Cmd_HideSidebar" xml:space="preserve">
     <value>サイドバーを非表示</value>
   </data>
@@ -1268,17 +1262,11 @@
   <data name="ProjectSettings_DeleteLabelTip" xml:space="preserve">
     <value>ラベルを削除</value>
   </data>
-  <data name="ProjectSettings_SectionIcon" xml:space="preserve">
-    <value>アイコン</value>
-  </data>
   <data name="ProjectSettings_SectionTheme" xml:space="preserve">
     <value>テーマ</value>
   </data>
   <data name="ProjectSettings_SectionLabels" xml:space="preserve">
     <value>ラベル</value>
-  </data>
-  <data name="ProjectSettings_ThemeHint" xml:space="preserve">
-    <value>サイドバーの横に開き、色、ライト/ダーク、濃さ、粒子をその場で確認しながら変更できます。</value>
   </data>
   <data name="ProjectSettings_LabelColorTip" xml:space="preserve">
     <value>ラベルの色</value>
@@ -1292,20 +1280,11 @@
   <data name="IconPicker_IconTab" xml:space="preserve">
     <value>アイコン</value>
   </data>
-  <data name="IconPicker_RemoveTip" xml:space="preserve">
-    <value>アイコンを削除</value>
+  <data name="IconPicker_NoIcon" xml:space="preserve">
+    <value>アイコンなし</value>
   </data>
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>プロジェクトのテーマ</value>
-  </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>カラー フィールド。左右キーで色相、上下キーで彩度を変更します。</value>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>選択中の色を削除</value>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>色を追加</value>
   </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>システム設定に合わせる</value>
@@ -1315,12 +1294,6 @@
   </data>
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>ダーク サイドバー</value>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>前のパレット</value>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>次のパレット</value>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>色なし</value>
@@ -1333,15 +1306,6 @@
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>色合い · {0}%</value>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>粒子の質感</value>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>粒子</value>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>粒子 · {0}%</value>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
     <value>Meridian の設定</value>
@@ -1361,9 +1325,6 @@
   <data name="Settings_PaneTitleFormat" xml:space="preserve">
     <value>{0}の設定</value>
   </data>
-  <data name="Settings_Pixels" xml:space="preserve">
-    <value>{0} px</value>
-  </data>
   <data name="Settings_Tab_General" xml:space="preserve">
     <value>一般</value>
   </data>
@@ -1379,17 +1340,11 @@
   <data name="Settings_Tab_Data" xml:space="preserve">
     <value>データ</value>
   </data>
-  <data name="Settings_Tab_Icon" xml:space="preserve">
-    <value>アイコン</value>
-  </data>
   <data name="Settings_Tab_Connectors" xml:space="preserve">
     <value>コネクタ</value>
   </data>
   <data name="Settings_Section_Agents" xml:space="preserve">
     <value>エージェント</value>
-  </data>
-  <data name="Settings_Section_PageFrame" xml:space="preserve">
-    <value>ページの枠</value>
   </data>
   <data name="Settings_Section_ShowOnCards" xml:space="preserve">
     <value>カードに表示</value>
@@ -1402,9 +1357,6 @@
   </data>
   <data name="Settings_Section_MoveData" xml:space="preserve">
     <value>データの移行</value>
-  </data>
-  <data name="Settings_Section_AppIcon" xml:space="preserve">
-    <value>アプリのアイコン</value>
   </data>
   <data name="Setting_Language" xml:space="preserve">
     <value>言語</value>
@@ -1446,7 +1398,7 @@
     <value>アクセント カラー</value>
   </data>
   <data name="Setting_Accent_Desc" xml:space="preserve">
-    <value>ボタンと選択の強調表示の色を選びます。最初の色見本は Windows の設定に従います。</value>
+    <value>ボタンと選択の強調表示の色を選びます。</value>
   </data>
   <data name="Setting_Density" xml:space="preserve">
     <value>カードの密度</value>
@@ -1456,27 +1408,6 @@
   </data>
   <data name="Setting_Density_DescDefault" xml:space="preserve">
     <value>ボードのカードの間隔です。</value>
-  </data>
-  <data name="Setting_TintedOverlays" xml:space="preserve">
-    <value>検索とメニューに色合いを付ける</value>
-  </data>
-  <data name="Setting_TintedOverlays_Desc" xml:space="preserve">
-    <value>検索パレットとメニューの試験的な外観です。</value>
-  </data>
-  <data name="Setting_PageFrame" xml:space="preserve">
-    <value>ページの周りの枠</value>
-  </data>
-  <data name="Setting_PageFrame_Desc" xml:space="preserve">
-    <value>ページは角の丸いカードに表示され、その周りにプロジェクトのテーマが表示されます。Ctrl+Alt+F でオン/オフを切り替えます。</value>
-  </data>
-  <data name="Setting_PageFrameWidth" xml:space="preserve">
-    <value>枠の幅</value>
-  </data>
-  <data name="Setting_PageCornerRadius" xml:space="preserve">
-    <value>ページの角</value>
-  </data>
-  <data name="Setting_PageFrameInFullScreen" xml:space="preserve">
-    <value>全画面表示のとき</value>
   </data>
   <data name="Setting_SidebarAutoHides" xml:space="preserve">
     <value>左端をポイントしたときに非表示のサイドバーを表示する</value>
@@ -1496,17 +1427,8 @@
   <data name="Setting_SidebarShowsPlanning" xml:space="preserve">
     <value>モジュールとラベルを表示</value>
   </data>
-  <data name="Setting_SidebarFootnote" xml:space="preserve">
-    <value>各プロジェクトには、プロジェクトの設定で固有の色、グラデーション、濃さ、粒子を指定できます。タスクとモジュールはメニューからプロジェクトのページにピン留めでき、セクションのタイトルをクリックすると折りたためます。切り替えるには、サイドバー下部のプロジェクトのドットをクリックするか、Ctrl+Alt+← または Ctrl+Alt+→、Alt+1～Alt+9 を押します。</value>
-  </data>
   <data name="Setting_BoardScopeFootnote" xml:space="preserve">
     <value>これらのボードのオプションは{0}に適用されます。</value>
-  </data>
-  <data name="Setting_CardStyle" xml:space="preserve">
-    <value>カード</value>
-  </data>
-  <data name="Setting_CardStyle_Desc" xml:space="preserve">
-    <value>アクリルのカードでは、ボード越しにプロジェクトのテーマが透けて見えます。</value>
   </data>
   <data name="Setting_ShowTaskId" xml:space="preserve">
     <value>種類と ID</value>
@@ -1619,12 +1541,6 @@
   <data name="Setting_Transfer_Desc" xml:space="preserve">
     <value>データを別のコンピューターに移したり、任意の場所にコピーを保存したりできます。ファイルは Mac アプリが読み込むものと同じ JSON です。</value>
   </data>
-  <data name="Setting_AppIconLook" xml:space="preserve">
-    <value>見た目</value>
-  </data>
-  <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>白または黒のタイル。ライト モードでもダーク モードでも見た目は変わりません。</value>
-  </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>アプリのアイコン</value>
   </data>
@@ -1681,18 +1597,6 @@
   </data>
   <data name="Opt_Layout_List" xml:space="preserve">
     <value>リスト</value>
-  </data>
-  <data name="Opt_CardStyle_Solid" xml:space="preserve">
-    <value>単色</value>
-  </data>
-  <data name="Opt_CardStyle_Glass" xml:space="preserve">
-    <value>アクリル</value>
-  </data>
-  <data name="Opt_FullScreen_Keep" xml:space="preserve">
-    <value>枠を表示したままにする</value>
-  </data>
-  <data name="Opt_FullScreen_Hide" xml:space="preserve">
-    <value>枠を非表示にする</value>
   </data>
   <data name="Opt_NewTaskPos_Top" xml:space="preserve">
     <value>レーンの先頭</value>

@@ -704,14 +704,6 @@
     <value>前往项目 1–9</value>
     <comment>Shortcuts dialog entry</comment>
   </data>
-  <data name="Cmd_HidePageFrame" xml:space="preserve">
-    <value>隐藏页面边框</value>
-    <comment>Toggle command</comment>
-  </data>
-  <data name="Cmd_ShowPageFrame" xml:space="preserve">
-    <value>显示页面边框</value>
-    <comment>Toggle command</comment>
-  </data>
   <data name="Cmd_HideSidebar" xml:space="preserve">
     <value>隐藏侧边栏</value>
     <comment>Toggle command</comment>
@@ -1683,10 +1675,6 @@
     <value>删除标签</value>
     <comment>Delete label button tooltip</comment>
   </data>
-  <data name="ProjectSettings_SectionIcon" xml:space="preserve">
-    <value>图标</value>
-    <comment>Project settings section</comment>
-  </data>
   <data name="ProjectSettings_SectionTheme" xml:space="preserve">
     <value>主题</value>
     <comment>Project settings section</comment>
@@ -1694,10 +1682,6 @@
   <data name="ProjectSettings_SectionLabels" xml:space="preserve">
     <value>标签</value>
     <comment>Project settings section</comment>
-  </data>
-  <data name="ProjectSettings_ThemeHint" xml:space="preserve">
-    <value>在侧边栏旁打开，实时预览配色、明暗模式、强度和颗粒感。</value>
-    <comment>Project settings theme hint</comment>
   </data>
   <data name="ProjectSettings_LabelColorTip" xml:space="preserve">
     <value>标签颜色</value>
@@ -1715,25 +1699,13 @@
     <value>图标</value>
     <comment>Icon picker tab</comment>
   </data>
-  <data name="IconPicker_RemoveTip" xml:space="preserve">
-    <value>移除图标</value>
+  <data name="IconPicker_NoIcon" xml:space="preserve">
+    <value>无图标</value>
     <comment>Clear icon button tooltip</comment>
   </data>
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>项目主题</value>
     <comment>Theme editor automation name</comment>
-  </data>
-  <data name="ThemeEditor_FieldAccessible" xml:space="preserve">
-    <value>颜色选择区。左右键调整色相，上下键调整饱和度。</value>
-    <comment>Color field accessibility label</comment>
-  </data>
-  <data name="ThemeEditor_RemoveColorTip" xml:space="preserve">
-    <value>移除所选颜色</value>
-    <comment>Remove handle tooltip</comment>
-  </data>
-  <data name="ThemeEditor_AddColorTip" xml:space="preserve">
-    <value>添加颜色</value>
-    <comment>Add handle tooltip</comment>
   </data>
   <data name="ThemeEditor_ModeAutoTip" xml:space="preserve">
     <value>跟随系统</value>
@@ -1746,14 +1718,6 @@
   <data name="ThemeEditor_ModeDarkTip" xml:space="preserve">
     <value>深色侧边栏</value>
     <comment>Theme mode dark tooltip</comment>
-  </data>
-  <data name="ThemeEditor_PrevPaletteTip" xml:space="preserve">
-    <value>上一组配色</value>
-    <comment>Swatches previous tooltip</comment>
-  </data>
-  <data name="ThemeEditor_NextPaletteTip" xml:space="preserve">
-    <value>下一组配色</value>
-    <comment>Swatches next tooltip</comment>
   </data>
   <data name="ThemeEditor_NoColorTip" xml:space="preserve">
     <value>无颜色</value>
@@ -1769,18 +1733,6 @@
   </data>
   <data name="ThemeEditor_TintPercent" xml:space="preserve">
     <value>着色 · {0}%</value>
-    <comment>{0} = percentage</comment>
-  </data>
-  <data name="ThemeEditor_GrainTip" xml:space="preserve">
-    <value>颗粒纹理</value>
-    <comment>Grain dial tooltip</comment>
-  </data>
-  <data name="ThemeEditor_GrainOff" xml:space="preserve">
-    <value>颗粒感</value>
-    <comment>Grain 0 label</comment>
-  </data>
-  <data name="ThemeEditor_GrainPercent" xml:space="preserve">
-    <value>颗粒感 · {0}%</value>
     <comment>{0} = percentage</comment>
   </data>
   <data name="Settings_WindowTitle" xml:space="preserve">
@@ -1807,10 +1759,6 @@
     <value>{0}设置</value>
     <comment>{0} = pane title</comment>
   </data>
-  <data name="Settings_Pixels" xml:space="preserve">
-    <value>{0} 像素</value>
-    <comment>{0} = pixel count</comment>
-  </data>
   <data name="Settings_Tab_General" xml:space="preserve">
     <value>常规</value>
     <comment>Settings tab</comment>
@@ -1831,20 +1779,12 @@
     <value>数据</value>
     <comment>Settings tab</comment>
   </data>
-  <data name="Settings_Tab_Icon" xml:space="preserve">
-    <value>图标</value>
-    <comment>Settings tab</comment>
-  </data>
   <data name="Settings_Tab_Connectors" xml:space="preserve">
     <value>连接器</value>
     <comment>Settings tab</comment>
   </data>
   <data name="Settings_Section_Agents" xml:space="preserve">
     <value>智能体</value>
-    <comment>Settings section</comment>
-  </data>
-  <data name="Settings_Section_PageFrame" xml:space="preserve">
-    <value>页面边框</value>
     <comment>Settings section</comment>
   </data>
   <data name="Settings_Section_ShowOnCards" xml:space="preserve">
@@ -1861,10 +1801,6 @@
   </data>
   <data name="Settings_Section_MoveData" xml:space="preserve">
     <value>迁移数据</value>
-    <comment>Settings section</comment>
-  </data>
-  <data name="Settings_Section_AppIcon" xml:space="preserve">
-    <value>应用图标</value>
     <comment>Settings section</comment>
   </data>
   <data name="Setting_Language" xml:space="preserve">
@@ -1920,7 +1856,7 @@
     <comment>Setting title</comment>
   </data>
   <data name="Setting_Accent_Desc" xml:space="preserve">
-    <value>选择按钮和选中项的高亮颜色。第一个色块跟随 Windows。</value>
+    <value>选择按钮和选中项的高亮颜色。</value>
     <comment>Setting description</comment>
   </data>
   <data name="Setting_Density" xml:space="preserve">
@@ -1934,34 +1870,6 @@
   <data name="Setting_Density_DescDefault" xml:space="preserve">
     <value>看板卡片间距。</value>
     <comment>Setting description</comment>
-  </data>
-  <data name="Setting_TintedOverlays" xml:space="preserve">
-    <value>为搜索和菜单着色</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_TintedOverlays_Desc" xml:space="preserve">
-    <value>搜索面板和菜单的实验性外观。</value>
-    <comment>Setting description</comment>
-  </data>
-  <data name="Setting_PageFrame" xml:space="preserve">
-    <value>显示页面边框</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_PageFrame_Desc" xml:space="preserve">
-    <value>页面显示在圆角卡片上，四周显示项目主题。按 Ctrl+Alt+F 切换。</value>
-    <comment>Setting description</comment>
-  </data>
-  <data name="Setting_PageFrameWidth" xml:space="preserve">
-    <value>边框宽度</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_PageCornerRadius" xml:space="preserve">
-    <value>页面圆角</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_PageFrameInFullScreen" xml:space="preserve">
-    <value>全屏时</value>
-    <comment>Setting title</comment>
   </data>
   <data name="Setting_SidebarAutoHides" xml:space="preserve">
     <value>指向左边缘时显示隐藏的侧边栏</value>
@@ -1987,21 +1895,9 @@
     <value>显示模块和标签</value>
     <comment>Setting title</comment>
   </data>
-  <data name="Setting_SidebarFootnote" xml:space="preserve">
-    <value>可在项目设置中为各项目设置颜色、渐变、强度和颗粒感。通过菜单将任务和模块固定到项目页面，单击分区标题即可折叠。单击侧边栏底部的项目圆点，或按 Ctrl+Alt+←、Ctrl+Alt+→ 或 Alt+1 至 Alt+9 切换项目。</value>
-    <comment>Sidebar settings footnote</comment>
-  </data>
   <data name="Setting_BoardScopeFootnote" xml:space="preserve">
     <value>这些看板选项适用于 {0}。</value>
     <comment>{0} = project name</comment>
-  </data>
-  <data name="Setting_CardStyle" xml:space="preserve">
-    <value>卡片</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_CardStyle_Desc" xml:space="preserve">
-    <value>亚克力卡片可透出项目主题。</value>
-    <comment>Setting description</comment>
   </data>
   <data name="Setting_ShowTaskId" xml:space="preserve">
     <value>类型和编号</value>
@@ -2151,14 +2047,6 @@
     <value>将数据迁移到另一台电脑，或在任意位置保留副本。Mac 应用也能读取此 JSON 文件。</value>
     <comment>Setting description</comment>
   </data>
-  <data name="Setting_AppIconLook" xml:space="preserve">
-    <value>外观</value>
-    <comment>Setting title</comment>
-  </data>
-  <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>白色或黑色底板，在浅色和深色模式下保持不变。</value>
-    <comment>Setting description</comment>
-  </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>应用图标</value>
     <comment>Setting title</comment>
@@ -2234,22 +2122,6 @@
   <data name="Opt_Layout_List" xml:space="preserve">
     <value>列表</value>
     <comment>WorkLayout.List</comment>
-  </data>
-  <data name="Opt_CardStyle_Solid" xml:space="preserve">
-    <value>纯色</value>
-    <comment>CardStyle.Solid</comment>
-  </data>
-  <data name="Opt_CardStyle_Glass" xml:space="preserve">
-    <value>亚克力</value>
-    <comment>CardStyle.Glass</comment>
-  </data>
-  <data name="Opt_FullScreen_Keep" xml:space="preserve">
-    <value>保留边框</value>
-    <comment>FullScreenFrame.Keep</comment>
-  </data>
-  <data name="Opt_FullScreen_Hide" xml:space="preserve">
-    <value>隐藏边框</value>
-    <comment>FullScreenFrame.Hide</comment>
   </data>
   <data name="Opt_NewTaskPos_Top" xml:space="preserve">
     <value>列顶部</value>

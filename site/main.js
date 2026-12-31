@@ -1,30 +1,12 @@
-// The hero window rises into place as the page starts to scroll.
-const shot = document.querySelector(".hero-shot");
-const lift = () => shot?.style.setProperty("--lift", `${Math.max(0, 40 - scrollY / 6)}px`);
-addEventListener("scroll", lift, { passive: true });
-requestAnimationFrame(() => shot?.style.setProperty("--lift", "18px"));
-
-// Rows, cards and lists come in as you reach them.
-const targets = document.querySelectorAll(".row-media, .row-copy, .card, .themes-copy, .themes-stage, .rest-grid > div, .bench-grid > div, .dev-in, .faq-list dt, .steps li, .checks li, .facts > div");
-targets.forEach((el, i) => {
-  el.classList.add("rv");
-  el.style.transitionDelay = `${(i % 4) * 60}ms`;
-});
-const seen = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); seen.unobserve(e.target); }
-}, { threshold: 0.12 });
-targets.forEach((el) => seen.observe(el));
-
-// The hero's download button offers the visitor's own platform; the download section lists all three.
+// The hero's download button offers the visitor's own platform; without a match it leads to the list.
 const hero = document.getElementById("hero-download");
 const ua = navigator.userAgent;
-const own = /Windows/.test(ua) ? ["windows", "i-windows", "Download for Windows"]
-  : /Linux/.test(ua) && !/Android/.test(ua) ? ["linux", "i-linux", "Download for Linux"] : null;
+const own = /Windows/.test(ua) ? ["windows", "Windows"]
+  : /Linux/.test(ua) && !/Android/.test(ua) ? ["linux", "Linux"]
+  : /Macintosh/.test(ua) ? ["dmg", "macOS"] : null;
 if (hero && own) {
-  const [fact, icon, label] = own;
-  hero.dataset.factHref = fact;
-  hero.href = window.FACTS?.[fact] ?? hero.href;
-  hero.innerHTML = `<svg class="ico"><use href="#${icon}"/></svg>${label}`;
+  hero.href = window.FACTS[own[0]];
+  hero.textContent = `Download for ${own[1]}`;
 }
 
 // The header's star count, from GitHub's public API, kept for an hour so a visit makes at most one call.
@@ -45,7 +27,7 @@ if (hero && own) {
       localStorage.setItem(key, JSON.stringify({ stars, at: Date.now() }));
     } catch { return; }
   }
-  if (typeof stars !== "number") return;
+  if (typeof stars !== "number" || !stars) return;
   out.textContent = stars >= 1000 ? `${(stars / 1000).toFixed(stars >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(stars);
-  out.closest(".stars-count").hidden = false;
+  out.closest(".stars").hidden = false;
 })();
