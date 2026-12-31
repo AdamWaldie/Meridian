@@ -141,7 +141,7 @@ public sealed class AppSettings
         [SettingKey.FoldedSidebarSections] = "",
         [SettingKey.SidebarAutoHides] = true,
         [SettingKey.CardStyle] = "solid",
-        [SettingKey.PageFrame] = true,
+        [SettingKey.PageFrame] = false,
         [SettingKey.PageFrameWidth] = PageFrame.DefaultWidth,
         [SettingKey.PageCornerRadius] = PageFrame.DefaultCornerRadius,
         [SettingKey.PageFrameInFullScreen] = "keep",

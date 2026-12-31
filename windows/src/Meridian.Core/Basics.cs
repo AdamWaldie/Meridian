@@ -293,7 +293,7 @@ public static class Palette
 
     public static string Hex(string token) => token switch
     {
-        "indigo" => "#5856D6",
+        "indigo" => "#4F6BED",
         "blue" => "#0078D4",
         "teal" => "#00B7C3",
         "green" => "#10893E",

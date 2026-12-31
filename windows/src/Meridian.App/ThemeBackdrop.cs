@@ -12,7 +12,7 @@ namespace Meridian.App;
 public sealed class ThemeBackdrop
 {
     private static readonly AccessibilitySettings Accessibility = new();
-    private static readonly string[] WelcomeColors = { "#5B6AF0", "#8B6CE8", "#4BA8E6" };
+    private static readonly string[] WelcomeColors = { "#00766E", "#53677A" };
 
     private readonly MainWindow shell;
     private readonly Grid root = new() { IsHitTestVisible = false };

@@ -424,7 +424,7 @@ public static class ThemeEditor
             swatches.Children.Add(Ui.Columns("auto,*,auto", prev, row, next));
         }
 
-        // Arc-style wavy intensity slider
+        // Wavy intensity slider
         const double waveWidth = 194;
         const double waveHeight = 36;
         var waveCanvas = new Canvas
@@ -521,7 +521,7 @@ public static class ThemeEditor
             else if (e.Key == VirtualKey.Right) { SetIntensity(draft.ThemeIntensity + 5); e.Handled = true; }
         };
 
-        // Arc-style circular grain dial
+        // Circular grain dial
         const double dialSize = 36;
         var dialCanvas = new Canvas
         {

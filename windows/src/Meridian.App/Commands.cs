@@ -213,7 +213,6 @@ public static class Commands
             if (Ui.UsesTintedOverlays)
             {
                 menu.Resources["MenuFlyoutPresenterBackground"] = Ui.OverlayBackground();
-                menu.Resources["OverlayCornerRadius"] = new Microsoft.UI.Xaml.CornerRadius(12);
             }
             AutomationProperties.SetAutomationId(menu, $"menu-{key}");
             List<AppCommand>? goTo = null;

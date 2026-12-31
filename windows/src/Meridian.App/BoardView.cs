@@ -508,9 +508,6 @@ public sealed class BoardView
             items.Children.Add(new Border
             {
                 MinHeight = 64,
-                CornerRadius = new CornerRadius(3),
-                BorderBrush = Ui.Divider,
-                BorderThickness = new Thickness(1),
                 Child = Ui.Text(L10n.Get(Model.HasActiveFilters ? "Board_NoMatchingTasks" : "Board_DropTasksHere"), 13, null, Ui.TextTertiary).Center(),
                 Tag = "empty",
             });
@@ -592,8 +589,8 @@ public sealed class BoardView
         {
             Width = width,
             CornerRadius = new CornerRadius(3),
-            Background = Ui.SubtleSecondary,
-            BorderBrush = Ui.CardStroke,
+            Background = Ui.Transparent,
+            BorderBrush = Ui.Transparent,
             BorderThickness = new Thickness(1),
             Child = Ui.Rows("auto,*", LaneHeader(lane, tasks.Count), laneScroll),
             VerticalAlignment = VerticalAlignment.Stretch,
@@ -615,8 +612,8 @@ public sealed class BoardView
         {
             Width = CollapsedLaneWidth,
             CornerRadius = new CornerRadius(3),
-            Background = Ui.SubtleSecondary,
-            BorderBrush = Ui.CardStroke,
+            Background = Ui.Transparent,
+            BorderBrush = Ui.Transparent,
             BorderThickness = new Thickness(1),
             Child = body,
             VerticalAlignment = VerticalAlignment.Stretch,
@@ -629,7 +626,7 @@ public sealed class BoardView
         };
         column.PointerExited += (_, _) =>
         {
-            if (drag is null) column.BorderBrush = Ui.CardStroke;
+            if (drag is null) column.BorderBrush = Ui.Transparent;
         };
         column.Tapped += (_, e) =>
         {
@@ -716,8 +713,8 @@ public sealed class BoardView
                 {
                     Width = CollapsedLaneWidth,
                     CornerRadius = new CornerRadius(3),
-                    Background = Ui.SubtleSecondary,
-                    BorderBrush = Ui.CardStroke,
+                    Background = Ui.Transparent,
+                    BorderBrush = Ui.Transparent,
                     BorderThickness = new Thickness(1),
                     Padding = new Thickness(4, 8, 4, 8),
                     Child = Ui.Column(4,
@@ -732,7 +729,7 @@ public sealed class BoardView
                 };
                 collapsedHeader.PointerExited += (_, _) =>
                 {
-                    if (drag is null) collapsedHeader.BorderBrush = Ui.CardStroke;
+                    if (drag is null) collapsedHeader.BorderBrush = Ui.Transparent;
                 };
                 collapsedHeader.Tapped += (_, e) =>
                 {
@@ -749,8 +746,8 @@ public sealed class BoardView
                 {
                     Width = width,
                     CornerRadius = new CornerRadius(3),
-                    Background = Ui.SubtleSecondary,
-                    BorderBrush = Ui.CardStroke,
+                    Background = Ui.Transparent,
+                    BorderBrush = Ui.Transparent,
                     BorderThickness = new Thickness(1),
                     Child = Model.AddingTaskInLaneId == lane.Id
                         ? Ui.Column(4, header, NewTaskField(lane).Margin(6, 0, 6, 6))
@@ -788,8 +785,8 @@ public sealed class BoardView
                             Width = CollapsedLaneWidth,
                             MinHeight = 64,
                             CornerRadius = new CornerRadius(3),
-                            Background = Ui.SubtleSecondary,
-                            BorderBrush = Ui.CardStroke,
+                            Background = Ui.Transparent,
+                            BorderBrush = Ui.Transparent,
                             BorderThickness = new Thickness(1),
                             Child = Ui.Text(cellTasks.Count > 0 ? cellTasks.Count.ToString(CultureInfo.InvariantCulture) : "·",
                                 12, FontWeights.SemiBold, cellTasks.Count > 0 ? Ui.TextSecondary : Ui.TextTertiary).Center(),
@@ -824,8 +821,8 @@ public sealed class BoardView
                             Width = width,
                             MinHeight = 64,
                             CornerRadius = new CornerRadius(3),
-                            Background = Ui.SubtleSecondary,
-                            BorderBrush = Ui.CardStroke,
+                            Background = Ui.Transparent,
+                            BorderBrush = Ui.Transparent,
                             BorderThickness = new Thickness(1),
                             Child = items,
                         };
@@ -926,7 +923,7 @@ public sealed class BoardView
             MinWidth = 20,
             Height = 18,
             CornerRadius = new CornerRadius(3),
-            Background = Ui.SolidLayer,
+            Background = Ui.Transparent,
             Padding = new Thickness(6, 0, 6, 0),
             Child = Ui.Text(L10n.BadgeNumber(count), 11, FontWeights.SemiBold, Ui.TextSecondary).Center(),
         };
@@ -1626,9 +1623,9 @@ public sealed class BoardView
         if (ReferenceEquals(current.HighlightedTarget, target)) return;
         if (current.HighlightedTarget is { } previous)
         {
-            previous.BorderBrush = Ui.CardStroke;
+            previous.BorderBrush = Ui.Transparent;
             previous.BorderThickness = new Thickness(1);
-            previous.Background = Ui.SubtleSecondary;
+            previous.Background = Ui.Transparent;
         }
         current.HighlightedTarget = target;
         if (target is not null)

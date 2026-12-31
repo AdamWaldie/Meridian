@@ -694,7 +694,7 @@ public sealed class SettingsWindow : Window
 
 internal static partial class WindowSizing
 {
-    // Match the Mac Settings window: 880×700 default, resizable.
+    // 880×700 default, resizable.
     private const int DefaultWidth = 880;
     private const int DefaultHeight = 700;
     private const int GwlpHwndParent = -8;

@@ -205,7 +205,7 @@ public sealed class SearchPalette
         foreach (var hint in footerHints) hint.Foreground = Ui.TextTertiary;
         foreach (var divider in dividers) divider.Background = Ui.Divider;
         panel.Background = Ui.OverlayBackground();
-        panel.CornerRadius = new CornerRadius(Ui.UsesTintedOverlays ? 16 : 8);
+        panel.CornerRadius = new CornerRadius(8);
         panel.BorderBrush = Ui.SurfaceStroke;
         field.Text = Model.SearchQuery;
         Refresh();
