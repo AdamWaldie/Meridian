@@ -66,15 +66,13 @@ public sealed class SidebarView
 
     internal const double PeekGap = 8;
 
-    internal void SetFloating(bool show, double pageInset)
+    internal void SetFloating(bool show)
     {
-        // The board starts inside the window frame on the left and ends above it.
-        if (show && (!floating || root.Margin.Bottom != PeekGap + pageInset))
-            root.Margin = new Thickness(pageInset + PeekGap, PeekGap, PeekGap, pageInset + PeekGap);
         if (floating == show) return;
         floating = show;
         if (show)
         {
+            root.Margin = new Thickness(PeekGap);
             root.CornerRadius = new CornerRadius(3);
             root.BorderThickness = new Thickness(1);
             root.Shadow = Accessibility.HighContrast ? null : new ThemeShadow();

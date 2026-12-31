@@ -20,7 +20,7 @@ public static class SeedData
         if (store.Projects(true).Count > 0) return;
 
         var website = store.CreateProject("Personal Website");
-        store.UpdateProject(website with { Key = "WEB", Icon = "globe", ThemeColors = new() { "#6E5BF0", "#C45BD8" }, ThemeGrain = 25 });
+        store.UpdateProject(website with { Key = "WEB", Icon = "globe" });
         store.CreateLane(website.Id, "Review", TaskStatus.Doing);
         var labels = new Dictionary<string, TaskLabel>
         {

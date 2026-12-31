@@ -62,7 +62,7 @@ public sealed class App : Application, IXamlMetadataProvider
             failed.Activate();
             return;
         }
-        var model = new AppModel(store, launch.StorePath, settings, launchProfile, ThemeBackdrop.SupportsDefaultGrain());
+        var model = new AppModel(store, launch.StorePath, settings, launchProfile);
         window = new MainWindow(model, launch);
         window.Activate();
         recovery?.Close();

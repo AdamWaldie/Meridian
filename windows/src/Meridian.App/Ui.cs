@@ -14,9 +14,6 @@ namespace Meridian.App;
 public static class Ui
 {
     public static bool IsDark { get; set; }
-    private static readonly Windows.UI.ViewManagement.AccessibilitySettings Accessibility = new();
-    public static string? OverlayTint { get; set; }
-    public static bool UsesTintedOverlays => OverlayTint is not null && !Accessibility.HighContrast;
 
     private static readonly SolidColorBrush textPrimaryDark = new(Argb(0xFF, 0xFF, 0xFF, 0xFF));
     private static readonly SolidColorBrush textPrimaryLight = new(Argb(0xE4, 0, 0, 0));
@@ -404,11 +401,8 @@ public static class Ui
     public static MenuFlyout LazyMenu(Func<MenuFlyout> build)
     {
         var menu = new MenuFlyout();
-        if (UsesTintedOverlays) menu.MenuFlyoutPresenterStyle = OverlayStyle<MenuFlyoutPresenter>();
         menu.Opening += (_, _) =>
         {
-            if (UsesTintedOverlays) menu.MenuFlyoutPresenterStyle = OverlayStyle<MenuFlyoutPresenter>();
-            else menu.ClearValue(MenuFlyout.MenuFlyoutPresenterStyleProperty);
             menu.Items.Clear();
             var built = build();
             var items = built.Items.ToList();
@@ -424,26 +418,8 @@ public static class Ui
     public static MenuFlyout Menu(params MenuFlyoutItemBase?[] items)
     {
         var menu = new MenuFlyout();
-        if (UsesTintedOverlays) menu.MenuFlyoutPresenterStyle = OverlayStyle<MenuFlyoutPresenter>();
         foreach (var item in items) if (item is not null) menu.Items.Add(item);
         return menu;
-    }
-
-    public static Brush OverlayBackground()
-    {
-        if (!UsesTintedOverlays) return SolidLayer;
-        var neutral = IsDark ? "#232329" : "#FBFAFC";
-        return HexBrush(Hsb.Mix(neutral, OverlayTint!, IsDark ? 0.17 : 0.10));
-    }
-
-    public static Style OverlayStyle<T>() where T : Control
-    {
-        var style = new Style(typeof(T));
-        style.Setters.Add(new Setter(Control.BackgroundProperty, OverlayBackground()));
-        style.Setters.Add(new Setter(Control.BorderBrushProperty, SurfaceStroke));
-        style.Setters.Add(new Setter(Control.CornerRadiusProperty, new CornerRadius(3)));
-        style.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(6)));
-        return style;
     }
 
     public static MenuFlyoutSeparator Separator() => new();

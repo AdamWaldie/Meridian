@@ -401,8 +401,8 @@ public sealed record SpaceTheme(string[] Stops, ThemeMode Mode, string Base, dou
         };
         var (baseColor, opacity) = mode switch
         {
-            ThemeMode.Light => ("#F6F6F6", 1.0),
-            ThemeMode.Dark => ("#212121", 1.0),
+            ThemeMode.Light => ("#E2E9EE", 1.0),
+            ThemeMode.Dark => ("#111D29", 1.0),
             _ => ("#808080", 0.0),
         };
         return new SpaceTheme(stops, mode, baseColor, opacity, intensity, grain);
@@ -443,10 +443,6 @@ public sealed record SpaceTheme(string[] Stops, ThemeMode Mode, string Base, dou
             Intensity + (other.Intensity - Intensity) * t,
             Grain + (other.Grain - Grain) * t);
     }
-
-    public double Strength(bool isWash, bool isDark) => isWash
-        ? Intensity * (isDark ? 0.55 : 0.7) * 0.22
-        : (0.25 + 0.55 * Intensity) * (isDark ? 0.8 : 1);
 }
 
 public static class McpCommand

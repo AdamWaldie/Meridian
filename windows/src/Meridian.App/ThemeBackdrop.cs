@@ -4,7 +4,6 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Meridian.Core;
 using Windows.Foundation;
-using Windows.System.Power;
 using Windows.UI.ViewManagement;
 
 namespace Meridian.App;
@@ -45,29 +44,12 @@ public sealed class ThemeBackdrop
         };
     }
 
-    internal static bool SupportsDefaultGrain()
-    {
-        if (!Motion.Enabled || Accessibility.HighContrast) return false;
-        try
-        {
-            if (PowerManager.EnergySaverStatus == EnergySaverStatus.On) return false;
-        }
-        catch (Exception)
-        {
-        }
-        if (Environment.ProcessorCount < 4) return false;
-        var memoryBytes = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;
-        if (memoryBytes > 0 && memoryBytes < 6L * 1024 * 1024 * 1024) return false;
-        return true;
-    }
-
     public SpaceTheme CurrentTheme()
     {
         var model = shell.Model;
         if (model.IsShowingWelcome)
         {
-            return SpaceTheme.Make(WelcomeColors, ThemeMode.Auto, 0.36,
-                SupportsDefaultGrain() ? Onboarding.DefaultProjectGrain / 100.0 : 0);
+            return SpaceTheme.Make(WelcomeColors, ThemeMode.Auto, 0.36, 0);
         }
         var id = model.Pager.CurrentId(model);
         var theme = SpaceTheme.Of(id is null ? null : model.ProjectWithId(id));
@@ -77,7 +59,7 @@ public sealed class ThemeBackdrop
 
     public void Render()
     {
-        var tint = shell.Settings.Choice(SettingKey.ThemeTint, ThemeTint.Off);
+        var tint = shell.Settings.Choice(SettingKey.ThemeTint, ThemeTint.Sidebar);
         var showingWelcome = shell.Model.IsShowingWelcome;
         if (Accessibility.HighContrast || tint == ThemeTint.Off ||
             (!showingWelcome && shell.Model.Projects.Count == 0 && shell.Model.ProjectDraft is null))
@@ -113,7 +95,7 @@ public sealed class ThemeBackdrop
         }
         gradient.Opacity = showingWelcome
             ? (dark ? 0.24 : 0.16)
-            : theme.Strength(isWash: false, isDark: dark) * 0.75;
+            : theme.Intensity * 0.3;
         grain.Opacity = grainVisible ? theme.Grain * (dark ? 0.22 : 0.3) : 0;
         grain.Visibility = grainVisible ? Visibility.Visible : Visibility.Collapsed;
         if (grainVisible && lastRootSize.Width > 0 && lastRootSize.Height > 0) LayoutGrain(lastRootSize);
@@ -121,7 +103,7 @@ public sealed class ThemeBackdrop
 
     public bool SidebarIsDark()
     {
-        var tint = shell.Settings.Choice(SettingKey.ThemeTint, ThemeTint.Off);
+        var tint = shell.Settings.Choice(SettingKey.ThemeTint, ThemeTint.Sidebar);
         if (Accessibility.HighContrast || tint == ThemeTint.Off ||
             (!shell.Model.IsShowingWelcome && shell.Model.Projects.Count == 0 && shell.Model.ProjectDraft is null)) return Ui.IsDark;
         return CurrentTheme().Mode switch { ThemeMode.Dark => true, ThemeMode.Light => false, _ => Ui.IsDark };
@@ -129,7 +111,7 @@ public sealed class ThemeBackdrop
 
     public bool TitleBarIsDark()
     {
-        var tint = shell.Settings.Choice(SettingKey.ThemeTint, ThemeTint.Off);
+        var tint = shell.Settings.Choice(SettingKey.ThemeTint, ThemeTint.Sidebar);
         if (Accessibility.HighContrast || tint != ThemeTint.Window ||
             (!shell.Model.IsShowingWelcome && shell.Model.Projects.Count == 0 && shell.Model.ProjectDraft is null)) return Ui.IsDark;
         return CurrentTheme().Mode switch { ThemeMode.Dark => true, ThemeMode.Light => false, _ => Ui.IsDark };

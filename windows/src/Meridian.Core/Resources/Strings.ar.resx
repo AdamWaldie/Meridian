@@ -532,12 +532,6 @@
   <data name="Cmd_GoToProjectRange" xml:space="preserve">
     <value>الانتقال إلى مشروع 1–9</value>
   </data>
-  <data name="Cmd_HidePageFrame" xml:space="preserve">
-    <value>إخفاء إطار الصفحة</value>
-  </data>
-  <data name="Cmd_ShowPageFrame" xml:space="preserve">
-    <value>إظهار إطار الصفحة</value>
-  </data>
   <data name="Cmd_HideSidebar" xml:space="preserve">
     <value>إخفاء الشريط الجانبي</value>
   </data>
@@ -1268,17 +1262,11 @@
   <data name="ProjectSettings_DeleteLabelTip" xml:space="preserve">
     <value>حذف التسمية</value>
   </data>
-  <data name="ProjectSettings_SectionIcon" xml:space="preserve">
-    <value>الأيقونة</value>
-  </data>
   <data name="ProjectSettings_SectionTheme" xml:space="preserve">
     <value>المظهر</value>
   </data>
   <data name="ProjectSettings_SectionLabels" xml:space="preserve">
     <value>التسميات</value>
-  </data>
-  <data name="ProjectSettings_ThemeHint" xml:space="preserve">
-    <value>يُفتح بجانب الشريط الجانبي: الألوان والوضع الفاتح أو الداكن والشدة والتحبيب بمعاينة فورية.</value>
   </data>
   <data name="ProjectSettings_LabelColorTip" xml:space="preserve">
     <value>لون التسمية</value>
@@ -1292,8 +1280,8 @@
   <data name="IconPicker_IconTab" xml:space="preserve">
     <value>أيقونة</value>
   </data>
-  <data name="IconPicker_RemoveTip" xml:space="preserve">
-    <value>إزالة الأيقونة</value>
+  <data name="IconPicker_NoIcon" xml:space="preserve">
+    <value>بلا أيقونة</value>
   </data>
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>مظهر المشروع</value>
@@ -1337,9 +1325,6 @@
   <data name="Settings_PaneTitleFormat" xml:space="preserve">
     <value>إعدادات {0}</value>
   </data>
-  <data name="Settings_Pixels" xml:space="preserve">
-    <value>{0} بكسل</value>
-  </data>
   <data name="Settings_Tab_General" xml:space="preserve">
     <value>عام</value>
   </data>
@@ -1355,17 +1340,11 @@
   <data name="Settings_Tab_Data" xml:space="preserve">
     <value>البيانات</value>
   </data>
-  <data name="Settings_Tab_Icon" xml:space="preserve">
-    <value>الأيقونة</value>
-  </data>
   <data name="Settings_Tab_Connectors" xml:space="preserve">
     <value>الموصلات</value>
   </data>
   <data name="Settings_Section_Agents" xml:space="preserve">
     <value>الوكلاء</value>
-  </data>
-  <data name="Settings_Section_PageFrame" xml:space="preserve">
-    <value>إطار الصفحة</value>
   </data>
   <data name="Settings_Section_ShowOnCards" xml:space="preserve">
     <value>العرض على البطاقات</value>
@@ -1378,9 +1357,6 @@
   </data>
   <data name="Settings_Section_MoveData" xml:space="preserve">
     <value>نقل بياناتك</value>
-  </data>
-  <data name="Settings_Section_AppIcon" xml:space="preserve">
-    <value>أيقونة التطبيق</value>
   </data>
   <data name="Setting_Language" xml:space="preserve">
     <value>اللغة</value>
@@ -1422,7 +1398,7 @@
     <value>لون التمييز</value>
   </data>
   <data name="Setting_Accent_Desc" xml:space="preserve">
-    <value>اختر لونًا للأزرار وتمييز التحديد. يتبع اللون الأول إعداد Windows.</value>
+    <value>اختر لونًا للأزرار وتمييز التحديد.</value>
   </data>
   <data name="Setting_Density" xml:space="preserve">
     <value>كثافة البطاقات</value>
@@ -1432,27 +1408,6 @@
   </data>
   <data name="Setting_Density_DescDefault" xml:space="preserve">
     <value>التباعد على بطاقات اللوحة.</value>
-  </data>
-  <data name="Setting_TintedOverlays" xml:space="preserve">
-    <value>تلوين البحث والقوائم</value>
-  </data>
-  <data name="Setting_TintedOverlays_Desc" xml:space="preserve">
-    <value>مظهر تجريبي للوحة البحث والقوائم.</value>
-  </data>
-  <data name="Setting_PageFrame" xml:space="preserve">
-    <value>إطار حول الصفحة</value>
-  </data>
-  <data name="Setting_PageFrame_Desc" xml:space="preserve">
-    <value>تظهر الصفحة داخل بطاقة بحواف مستديرة يحيط بها مظهر المشروع. يفعّله أو يوقفه Ctrl+Alt+F.</value>
-  </data>
-  <data name="Setting_PageFrameWidth" xml:space="preserve">
-    <value>عرض الإطار</value>
-  </data>
-  <data name="Setting_PageCornerRadius" xml:space="preserve">
-    <value>زوايا الصفحة</value>
-  </data>
-  <data name="Setting_PageFrameInFullScreen" xml:space="preserve">
-    <value>في ملء الشاشة</value>
   </data>
   <data name="Setting_SidebarAutoHides" xml:space="preserve">
     <value>إظهار الشريط الجانبي المخفي عند الإشارة إلى الحافة</value>
@@ -1472,17 +1427,8 @@
   <data name="Setting_SidebarShowsPlanning" xml:space="preserve">
     <value>إظهار الوحدات والتسميات</value>
   </data>
-  <data name="Setting_SidebarFootnote" xml:space="preserve">
-    <value>لكل مشروع لونه وتدرّجه وشدّته وتحبيبه في إعدادات المشروع. ثبّت المهام والوحدات من قوائمها، وانقر عنوان القسم لطيّه. انقر نقطة المشروع أسفل الشريط الجانبي أو استخدم Ctrl+Alt+← وCtrl+Alt+→ أو Alt+1 إلى Alt+9 للتبديل.</value>
-  </data>
   <data name="Setting_BoardScopeFootnote" xml:space="preserve">
     <value>تنطبق خيارات اللوحة هذه على {0}.</value>
-  </data>
-  <data name="Setting_CardStyle" xml:space="preserve">
-    <value>البطاقات</value>
-  </data>
-  <data name="Setting_CardStyle_Desc" xml:space="preserve">
-    <value>تسمح البطاقات الشفافة بظهور مظهر المشروع عبر اللوحة.</value>
   </data>
   <data name="Setting_ShowTaskId" xml:space="preserve">
     <value>النوع والمعرّف</value>
@@ -1595,12 +1541,6 @@
   <data name="Setting_Transfer_Desc" xml:space="preserve">
     <value>انقل بياناتك إلى جهاز آخر أو احتفظ بنسخة في أي مكان. الملف هو نفس صيغة JSON التي يقرؤها تطبيق Mac.</value>
   </data>
-  <data name="Setting_AppIconLook" xml:space="preserve">
-    <value>المظهر</value>
-  </data>
-  <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>بلاطة فاتحة أو داكنة تحافظ على شكلها في الوضعين الفاتح والداكن.</value>
-  </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>أيقونة التطبيق</value>
   </data>
@@ -1657,18 +1597,6 @@
   </data>
   <data name="Opt_Layout_List" xml:space="preserve">
     <value>قائمة</value>
-  </data>
-  <data name="Opt_CardStyle_Solid" xml:space="preserve">
-    <value>معتم</value>
-  </data>
-  <data name="Opt_CardStyle_Glass" xml:space="preserve">
-    <value>أكريليك</value>
-  </data>
-  <data name="Opt_FullScreen_Keep" xml:space="preserve">
-    <value>إبقاء الإطار</value>
-  </data>
-  <data name="Opt_FullScreen_Hide" xml:space="preserve">
-    <value>إخفاء الإطار</value>
   </data>
   <data name="Opt_NewTaskPos_Top" xml:space="preserve">
     <value>أعلى العمود</value>

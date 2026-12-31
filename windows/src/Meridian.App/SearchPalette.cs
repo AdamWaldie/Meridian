@@ -156,8 +156,8 @@ public sealed class SearchPalette
 
     private void ResizePanel(double width, double height)
     {
-        panel.Width = Math.Clamp(width - 32, 0, Ui.UsesTintedOverlays ? 640 : 600);
-        var preferredTop = Ui.UsesTintedOverlays ? 108.0 : 70.0;
+        panel.Width = Math.Clamp(width - 32, 0, 600);
+        const double preferredTop = 70;
         var top = height > 0 ? Math.Min(preferredTop, Math.Max(24, height * 0.12)) : preferredTop;
         panel.Margin = new Thickness(0, top, 0, 0);
         if (height > 0) scroll.MaxHeight = Math.Clamp(height - top - 140, 160, 420);
@@ -204,7 +204,7 @@ public sealed class SearchPalette
         searchIcon.Foreground = Ui.TextSecondary;
         foreach (var hint in footerHints) hint.Foreground = Ui.TextTertiary;
         foreach (var divider in dividers) divider.Background = Ui.Divider;
-        panel.Background = Ui.OverlayBackground();
+        panel.Background = Ui.SolidLayer;
         panel.CornerRadius = new CornerRadius(8);
         panel.BorderBrush = Ui.SurfaceStroke;
         field.Text = Model.SearchQuery;

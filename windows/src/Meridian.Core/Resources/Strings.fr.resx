@@ -532,12 +532,6 @@
   <data name="Cmd_GoToProjectRange" xml:space="preserve">
     <value>Aller au projet 1–9</value>
   </data>
-  <data name="Cmd_HidePageFrame" xml:space="preserve">
-    <value>Masquer le cadre de la page</value>
-  </data>
-  <data name="Cmd_ShowPageFrame" xml:space="preserve">
-    <value>Afficher le cadre de la page</value>
-  </data>
   <data name="Cmd_HideSidebar" xml:space="preserve">
     <value>Masquer la barre latérale</value>
   </data>
@@ -1268,17 +1262,11 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   <data name="ProjectSettings_DeleteLabelTip" xml:space="preserve">
     <value>Supprimer l’étiquette</value>
   </data>
-  <data name="ProjectSettings_SectionIcon" xml:space="preserve">
-    <value>Icône</value>
-  </data>
   <data name="ProjectSettings_SectionTheme" xml:space="preserve">
     <value>Thème</value>
   </data>
   <data name="ProjectSettings_SectionLabels" xml:space="preserve">
     <value>Étiquettes</value>
-  </data>
-  <data name="ProjectSettings_ThemeHint" xml:space="preserve">
-    <value>S’ouvre à côté de la barre latérale : couleurs, clair ou sombre, intensité et grain, avec aperçu en direct.</value>
   </data>
   <data name="ProjectSettings_LabelColorTip" xml:space="preserve">
     <value>Couleur de l’étiquette</value>
@@ -1292,8 +1280,8 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   <data name="IconPicker_IconTab" xml:space="preserve">
     <value>Icône</value>
   </data>
-  <data name="IconPicker_RemoveTip" xml:space="preserve">
-    <value>Supprimer l’icône</value>
+  <data name="IconPicker_NoIcon" xml:space="preserve">
+    <value>Aucune icône</value>
   </data>
   <data name="ThemeEditor_AccessibleName" xml:space="preserve">
     <value>Thème du projet</value>
@@ -1337,9 +1325,6 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   <data name="Settings_PaneTitleFormat" xml:space="preserve">
     <value>Paramètres : {0}</value>
   </data>
-  <data name="Settings_Pixels" xml:space="preserve">
-    <value>{0} px</value>
-  </data>
   <data name="Settings_Tab_General" xml:space="preserve">
     <value>Général</value>
   </data>
@@ -1355,17 +1340,11 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   <data name="Settings_Tab_Data" xml:space="preserve">
     <value>Données</value>
   </data>
-  <data name="Settings_Tab_Icon" xml:space="preserve">
-    <value>Icône</value>
-  </data>
   <data name="Settings_Tab_Connectors" xml:space="preserve">
     <value>Connecteurs</value>
   </data>
   <data name="Settings_Section_Agents" xml:space="preserve">
     <value>Agents</value>
-  </data>
-  <data name="Settings_Section_PageFrame" xml:space="preserve">
-    <value>Cadre de page</value>
   </data>
   <data name="Settings_Section_ShowOnCards" xml:space="preserve">
     <value>Afficher sur les cartes</value>
@@ -1378,9 +1357,6 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   </data>
   <data name="Settings_Section_MoveData" xml:space="preserve">
     <value>Déplacer vos données</value>
-  </data>
-  <data name="Settings_Section_AppIcon" xml:space="preserve">
-    <value>Icône de l’application</value>
   </data>
   <data name="Setting_Language" xml:space="preserve">
     <value>Langue</value>
@@ -1422,7 +1398,7 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
     <value>Couleur d’accentuation</value>
   </data>
   <data name="Setting_Accent_Desc" xml:space="preserve">
-    <value>Choisissez une couleur pour les boutons et les surbrillances de sélection. La première pastille suit Windows.</value>
+    <value>Choisissez une couleur pour les boutons et les surbrillances de sélection.</value>
   </data>
   <data name="Setting_Density" xml:space="preserve">
     <value>Densité des cartes</value>
@@ -1432,27 +1408,6 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   </data>
   <data name="Setting_Density_DescDefault" xml:space="preserve">
     <value>Espacement des cartes du tableau.</value>
-  </data>
-  <data name="Setting_TintedOverlays" xml:space="preserve">
-    <value>Recherche et menus teintés</value>
-  </data>
-  <data name="Setting_TintedOverlays_Desc" xml:space="preserve">
-    <value>Apparence expérimentale de la palette de recherche et des menus.</value>
-  </data>
-  <data name="Setting_PageFrame" xml:space="preserve">
-    <value>Cadre autour de la page</value>
-  </data>
-  <data name="Setting_PageFrame_Desc" xml:space="preserve">
-    <value>La page repose sur une carte arrondie entourée du thème du projet. Ctrl+Alt+F l’active ou la désactive.</value>
-  </data>
-  <data name="Setting_PageFrameWidth" xml:space="preserve">
-    <value>Largeur du cadre</value>
-  </data>
-  <data name="Setting_PageCornerRadius" xml:space="preserve">
-    <value>Coins de la page</value>
-  </data>
-  <data name="Setting_PageFrameInFullScreen" xml:space="preserve">
-    <value>En plein écran</value>
   </data>
   <data name="Setting_SidebarAutoHides" xml:space="preserve">
     <value>Afficher la barre latérale masquée en pointant le bord gauche</value>
@@ -1472,17 +1427,8 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   <data name="Setting_SidebarShowsPlanning" xml:space="preserve">
     <value>Afficher les modules et les étiquettes</value>
   </data>
-  <data name="Setting_SidebarFootnote" xml:space="preserve">
-    <value>Chaque projet a sa propre couleur, son dégradé, son intensité et son grain dans les paramètres du projet. Épinglez des tâches et des modules à la page d’un projet depuis leurs menus, et cliquez sur un titre de section pour la replier. Pour changer de projet, cliquez sur son point en bas de la barre latérale, appuyez sur Ctrl+Alt+← ou Ctrl+Alt+→, ou sur Alt+1 à Alt+9.</value>
-  </data>
   <data name="Setting_BoardScopeFootnote" xml:space="preserve">
     <value>Ces options de tableau s’appliquent à {0}.</value>
-  </data>
-  <data name="Setting_CardStyle" xml:space="preserve">
-    <value>Cartes</value>
-  </data>
-  <data name="Setting_CardStyle_Desc" xml:space="preserve">
-    <value>Les cartes en acrylique laissent transparaître le thème du projet à travers le tableau.</value>
   </data>
   <data name="Setting_ShowTaskId" xml:space="preserve">
     <value>Type et identifiant</value>
@@ -1595,12 +1541,6 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   <data name="Setting_Transfer_Desc" xml:space="preserve">
     <value>Déplacez vos données vers un autre ordinateur ou gardez-en une copie où vous voulez. Le fichier est le même JSON que lit l’application Mac.</value>
   </data>
-  <data name="Setting_AppIconLook" xml:space="preserve">
-    <value>Aspect</value>
-  </data>
-  <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>Une tuile claire ou foncée. Elle garde son aspect en mode clair comme sombre.</value>
-  </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>Icône de l’application</value>
   </data>
@@ -1657,18 +1597,6 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
   </data>
   <data name="Opt_Layout_List" xml:space="preserve">
     <value>Liste</value>
-  </data>
-  <data name="Opt_CardStyle_Solid" xml:space="preserve">
-    <value>Opaque</value>
-  </data>
-  <data name="Opt_CardStyle_Glass" xml:space="preserve">
-    <value>Acrylique</value>
-  </data>
-  <data name="Opt_FullScreen_Keep" xml:space="preserve">
-    <value>Garder le cadre</value>
-  </data>
-  <data name="Opt_FullScreen_Hide" xml:space="preserve">
-    <value>Masquer le cadre</value>
   </data>
   <data name="Opt_NewTaskPos_Top" xml:space="preserve">
     <value>Haut de la colonne</value>

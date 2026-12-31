@@ -475,10 +475,10 @@ public class AppIconTests
         var byKeyword = SettingEntry.Matching("sqlite");
         Assert.Contains(byKeyword, entry => entry.Id == SettingEntry.DataFile.Id);
 
-        var multiWord = SettingEntry.Matching("page corner");
-        Assert.Single(multiWord);
-        Assert.Equal(SettingKey.PageCornerRadius, multiWord[0].Id);
-        Assert.Equal("Appearance › Page frame", multiWord[0].Location);
+        var multiWord = SettingEntry.Matching("done lane");
+        Assert.Equal(SettingKey.DoneDisplay, multiWord[0].Id);
+        Assert.Equal("Board › Lanes", multiWord[0].Location);
+        Assert.Contains(SettingEntry.Matching("taskbar"), entry => entry.Id == SettingKey.AppIcon && entry.Pane == SettingsTab.Appearance);
 
         var mcp = SettingEntry.Matching("wsl");
         Assert.Contains(mcp, entry => entry.Id == SettingEntry.CopyMcpCommand.Id);

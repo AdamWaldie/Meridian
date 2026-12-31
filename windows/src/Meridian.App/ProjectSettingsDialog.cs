@@ -46,11 +46,15 @@ public static class ProjectSettingsDialog
         };
         notes.TextChanged += (_, _) => draft.Notes = notes.Text;
 
-        var icons = IconPicker.Build(shell, draft, icon =>
+        var icon = Ui.Button(L10n.Get("Cmd_ChangeIcon"), () => { }).Id("project-settings-icon");
+        icon.Click += (_, _) => new Flyout
         {
-            draft.Icon = icon;
-            tile.Content = Parts.ProjectIcon(draft, 40);
-        }, compact: true);
+            Content = IconPicker.Build(shell, draft, picked =>
+            {
+                draft.Icon = picked;
+                tile.Content = Parts.ProjectIcon(draft, 40);
+            }),
+        }.ShowAt(icon);
 
         var labels = new StackPanel { Spacing = 6 };
         var original = model.LabelsFor(project.Id).ToDictionary(label => label.Id);
@@ -136,8 +140,7 @@ public static class ProjectSettingsDialog
             Ui.Columns("auto,*", tile.Margin(0, 0, 12, 0), Ui.Column(4, name, keyHint)),
             Ui.Column(4, keyLabel, key),
             notes,
-            Section(L10n.Get("ProjectSettings_SectionIcon"), icons),
-            Section(L10n.Get("ProjectSettings_SectionTheme"), Ui.Column(6, theme, Ui.Caption(L10n.Get("ProjectSettings_ThemeHint")))),
+            Section(L10n.Get("Settings_Tab_Appearance"), Ui.Row(8, icon, theme)),
             Section(L10n.Get("ProjectSettings_SectionLabels"), labels),
             Section(L10n.Get("Settings_Tab_Connectors"), new ConnectorPanel(model.Store, shell, project.Id)), error);
         content.Width = 520;

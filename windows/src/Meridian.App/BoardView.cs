@@ -425,7 +425,7 @@ public sealed class BoardView
     {
         var sb = new System.Text.StringBuilder(256);
         sb.Append(lane.Id).Append('|').Append(lane.Name).Append('|').Append(lane.Status)
-            .Append('|').Append(density).Append('|').Append(Settings.Choice(SettingKey.CardStyle, CardStyle.Solid))
+            .Append('|').Append(density)
             .Append('|').Append(Settings.Bool(SettingKey.ShowTaskId)).Append(Settings.Bool(SettingKey.ShowPriority))
             .Append(Settings.Bool(SettingKey.ShowDueDate)).Append(Settings.Bool(SettingKey.ShowLabels))
             .Append(Settings.Bool(SettingKey.ShowModule)).Append(Ui.IsDark).Append('|').Append(Ui.AccentColor)
@@ -1238,13 +1238,12 @@ public sealed class BoardView
             column.Children.Add(chips);
         }
 
-        var style = Settings.Choice(SettingKey.CardStyle, CardStyle.Solid);
         var card = new WorkItemCard
         {
             Children = { column },
             Padding = new Thickness(density.Padding()),
             CornerRadius = new CornerRadius(3),
-            Background = style == CardStyle.Solid ? Ui.SolidLayer : Ui.CardBackground,
+            Background = Ui.SolidLayer,
             BorderBrush = selected ? Ui.Accent : Ui.CardStroke,
             BorderThickness = new Thickness(selected ? 2 : 1),
             Tag = task.Id,

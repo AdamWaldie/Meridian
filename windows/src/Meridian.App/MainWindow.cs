@@ -124,7 +124,6 @@ public sealed class MainWindow : Window
     private bool hadDraft;
     private bool sidebarOpen;
     private double peekWidth;
-    private double pageInset;
     private string? shownProjectId;
     private bool shownInspector;
     private SettingsWindow? settingsWindow;
@@ -293,7 +292,7 @@ public sealed class MainWindow : Window
             sidebarMotion.Snap(clamped);
             sidebarColumn.Width = new GridLength(clamped);
             LayoutSidebar(clamped, clamped);
-            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Off) == ThemeTint.Sidebar) Backdrop.Render();
+            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Sidebar) == ThemeTint.Sidebar) Backdrop.Render();
         };
         sidebarGrip.Finished += () => Settings.Set(SettingKey.SidebarWidth, sidebarColumn.Width.Value);
         sidebarGrip.CurrentWidth = () => sidebarColumn.Width.Value;
@@ -605,11 +604,9 @@ public sealed class MainWindow : Window
             "|", task is not null && task.AgentSession.Holds(),
             "|", task is not null && Model.CanMoveTask(task, 1),
             "|", task is not null && Model.CanMoveTask(task, -1),
-            "|", Model.ShowsPageFrame,
             "|", Model.IsSidebarVisible,
             "|", Settings.Choice(SettingKey.DoneDisplay, DoneDisplay.Expanded),
             "|", Ui.IsDark,
-            "|", Ui.OverlayTint,
             "|", L10n.CurrentTag);
         if (sig == menuSignature) return;
         menuSignature = sig;
@@ -620,21 +617,11 @@ public sealed class MainWindow : Window
     {
         renderQueued = false;
         if (Model.OpenPresentation is not null) projectView?.DismissFilters();
-        Ui.OverlayTint = Settings.Bool(SettingKey.TintedOverlays) ? Backdrop.CurrentTheme().Base : null;
         SyncMenuBar();
         SyncShortcuts();
-        var showsFrame = Settings.Bool(SettingKey.PageFrame)
-            && !(AppWindow.Presenter.Kind == AppWindowPresenterKind.FullScreen
-                 && Settings.Choice(SettingKey.PageFrameInFullScreen, FullScreenFrame.Keep) == FullScreenFrame.Hide);
-        var frame = showsFrame ? Settings.Double(SettingKey.PageFrameWidth) : 0;
-        var corner = showsFrame ? Settings.Double(SettingKey.PageCornerRadius) : 0;
-        pageInset = frame;
         UpdateSidebarLayout();
-        pageCard.CornerRadius = new CornerRadius(corner);
         Root.Background = Ui.SolidBase;
         pageCard.Background = Ui.Layer;
-        pageCard.BorderBrush = showsFrame ? Ui.CardStroke : Ui.Transparent;
-        pageCard.BorderThickness = new Thickness(showsFrame ? 1 : 0);
 
         Backdrop.Render();
         if (Model.IsShowingWelcome)
@@ -764,11 +751,11 @@ public sealed class MainWindow : Window
         sidebarMotion.AnimateTo(target, SpringParameters.Panel, value =>
         {
             LayoutSidebar(Math.Clamp(value, 0, width), width);
-            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Off) == ThemeTint.Sidebar) Backdrop.Render();
+            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Sidebar) == ThemeTint.Sidebar) Backdrop.Render();
         }, () =>
         {
             LayoutSidebar(target, width);
-            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Off) == ThemeTint.Sidebar) Backdrop.Render();
+            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Sidebar) == ThemeTint.Sidebar) Backdrop.Render();
         });
         LayoutSidebar(sidebarColumn.Width.Value, width);
     }
@@ -777,9 +764,9 @@ public sealed class MainWindow : Window
     {
         var visible = Math.Max(pinnedWidth, peekWidth);
         sidebarColumn.Width = new GridLength(pinnedWidth);
-        Sidebar.SetFloating(peekWidth > 0, pageInset);
+        Sidebar.SetFloating(peekWidth > 0);
         // Keep the usable width constant, including at the minimum sidebar size.
-        var hostWidth = width + (peekWidth > 0 ? pageInset + 2 * SidebarView.PeekGap : 0);
+        var hostWidth = width + (peekWidth > 0 ? 2 * SidebarView.PeekGap : 0);
         sidebarHost.Width = visible * hostWidth / width;
         sidebarHost.Visibility = visible > 0 ? Visibility.Visible : Visibility.Collapsed;
         sidebarPosition.X = sidebarHost.Width - hostWidth;
@@ -787,7 +774,6 @@ public sealed class MainWindow : Window
         sidebarGrip.Visibility = sidebarOpen && !sidebarMotion.IsRunning ? Visibility.Visible : Visibility.Collapsed;
         edgePeek.Visibility = !sidebarOpen && !sidebarMotion.IsRunning && !isPeeking &&
             Settings.Bool(SettingKey.SidebarAutoHides) ? Visibility.Visible : Visibility.Collapsed;
-        pageCard.Margin = new Thickness(pageInset * (1 - pinnedWidth / width), 0, pageInset, pageInset);
     }
 
     internal double SidebarVisibleWidth => Math.Max(peekWidth, sidebarColumn.Width.Value);
@@ -937,12 +923,12 @@ public sealed class MainWindow : Window
         {
             peekWidth = Math.Clamp(value, 0, width);
             LayoutSidebar(0, width);
-            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Off) == ThemeTint.Sidebar) Backdrop.Render();
+            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Sidebar) == ThemeTint.Sidebar) Backdrop.Render();
         }, () =>
         {
             peekWidth = target;
             LayoutSidebar(0, width);
-            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Off) == ThemeTint.Sidebar) Backdrop.Render();
+            if (Settings.Choice(SettingKey.ThemeTint, ThemeTint.Sidebar) == ThemeTint.Sidebar) Backdrop.Render();
         });
         LayoutSidebar(0, width);
     }

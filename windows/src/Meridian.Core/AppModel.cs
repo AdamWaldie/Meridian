@@ -122,7 +122,6 @@ public sealed class AppModel : INotifyPropertyChanged
     private bool firstTaskAdded;
     public bool IsFirstBoard => firstBoardId is not null && firstBoardId == Destination.ProjectId;
     public bool ShowFirstTaskAction => IsFirstBoard && !firstTaskAdded && Tasks.Count == 0 && !HasActiveFilters;
-    private readonly long defaultProjectGrain;
 
     public bool IsShowingWelcome
     {
@@ -133,12 +132,11 @@ public sealed class AppModel : INotifyPropertyChanged
     public bool IsCreatingProjectFromWelcome => creatingProjectFromWelcome;
 
     public AppModel(ProjectStore store, string storePath, AppSettings settings,
-        Onboarding.LaunchProfile? launchProfile = null, bool supportsDefaultGrain = true)
+        Onboarding.LaunchProfile? launchProfile = null)
     {
         Store = store;
         StorePath = storePath;
         Settings = settings;
-        defaultProjectGrain = Onboarding.DefaultThemeGrain(supportsDefaultGrain);
         Projects = Attempt(() => store.Projects(false)) ?? new List<Project>();
         IndexProjects();
         var last = settings.String(SettingKey.LastProjectId);
@@ -234,16 +232,6 @@ public sealed class AppModel : INotifyPropertyChanged
     public bool IsSidebarVisible { get => isSidebarVisible; set => Set(ref isSidebarVisible, value); }
 
     public void ToggleSidebar() => IsSidebarVisible = !IsSidebarVisible;
-
-    public bool ShowsPageFrame
-    {
-        get => Settings.Bool(SettingKey.PageFrame);
-        set
-        {
-            Settings.Set(SettingKey.PageFrame, value);
-            Changed(nameof(ShowsPageFrame));
-        }
-    }
 
     public Project? SelectedProject => destination.ProjectId is { } id && projectsById.TryGetValue(id, out var project) ? project : null;
 
@@ -1049,7 +1037,7 @@ public sealed class AppModel : INotifyPropertyChanged
         ProjectDraft = new Project
         {
             Id = DraftId, Icon = "folder", Color = Palette.Tokens[Projects.Count % Palette.Tokens.Length],
-            ThemeMode = ThemeMode.Auto, ThemeIntensity = 50, ThemeGrain = defaultProjectGrain,
+            ThemeMode = ThemeMode.Auto, ThemeIntensity = 50,
         };
         DraftKeyEdited = false;
     }

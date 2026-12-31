@@ -599,7 +599,6 @@ public sealed class ProjectView
     private Flyout FilterFlyout()
     {
         var flyout = new Flyout { Placement = L10n.IsRtl ? FlyoutPlacementMode.BottomEdgeAlignedRight : FlyoutPlacementMode.BottomEdgeAlignedLeft, ShowMode = FlyoutShowMode.Standard };
-        if (Ui.UsesTintedOverlays) flyout.FlyoutPresenterStyle = Ui.OverlayStyle<FlyoutPresenter>();
         flyout.Opening += (_, _) => openFilter = flyout;
         flyout.Closed += (_, _) =>
         {
