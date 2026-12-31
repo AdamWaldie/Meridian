@@ -17,7 +17,7 @@ release a headline, add it to `ABOUT` in `changelog.js`. Every release folds; th
   release.
 - `shared/shots/linux-*.webp`: the screenshots on the page, from the Linux app at twice its size
   (`GDK_SCALE=2`) with the sample data.
-- `shared/icons/`: the ten app icons as light and dark tiles, from `mac/tools/make_icon --tiles`.
+- `shared/icons/`: the ten app icons as light and dark tiles, drawn by the Windows icon test (`MERIDIAN_DRAW_ICONS=1 dotnet test --filter AppIconTests` in `windows/`).
 
 ## Preview
 
