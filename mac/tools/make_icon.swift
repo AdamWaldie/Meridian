@@ -83,7 +83,7 @@ struct MakeIcon {
     static func write(_ view: some View, scale: CGFloat, to file: URL) throws {
         let renderer = ImageRenderer(content: view)
         renderer.scale = scale
-        // Full color, though the icons are black and white: macOS 26 puts an icon stored as grayscale in a
+        // Full color, though the icons are nearly gray: macOS 26 puts an icon stored as grayscale in a
         // gray box.
         guard let image = renderer.cgImage, let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
         else { fail("could not render \(file.lastPathComponent)") }
