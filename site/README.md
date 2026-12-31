@@ -16,8 +16,7 @@ release a headline, add it to `ABOUT` in `changelog.js`. Every release folds; th
   marked `data-fact` and `data-fact-href`. The Pages workflow sets the version from the latest
   release.
 - `shared/shots/linux-*.webp`: the screenshots on the page, from the Linux app at twice its size
-  (`GDK_SCALE=2`) with the sample data. The other shots and `shared/clips/` show the macOS app and
-  are not used by the page.
+  (`GDK_SCALE=2`) with the sample data.
 - `shared/icons/`: the ten app icons as light and dark tiles, from `mac/tools/make_icon --tiles`.
 
 ## Preview
