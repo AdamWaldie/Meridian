@@ -14,16 +14,16 @@ window.FACTS = {
   idleCpu: "0.07%",
   idleRam: "52 MB",
   accounts: "0",
-  repo: "https://github.com/YOUR-OWNER/meridian",
+  repo: "https://github.com/AdamWaldie/meridian",
   // The release workflow attaches copies without the version to every release, so these never change.
-  dmg: "https://github.com/YOUR-OWNER/meridian/releases/latest/download/Meridian.dmg",
-  windows: "https://github.com/YOUR-OWNER/meridian/releases/latest/download/Meridian-windows-x64.zip",
-  windowsArm: "https://github.com/YOUR-OWNER/meridian/releases/latest/download/Meridian-windows-arm64.zip",
-  linux: "https://github.com/YOUR-OWNER/meridian/releases/latest/download/Meridian-linux-x86_64.tar.gz",
-  releases: "https://github.com/YOUR-OWNER/meridian/releases",
+  dmg: "https://github.com/AdamWaldie/meridian/releases/latest/download/Meridian.dmg",
+  windows: "https://github.com/AdamWaldie/meridian/releases/latest/download/Meridian-windows-x64.zip",
+  windowsArm: "https://github.com/AdamWaldie/meridian/releases/latest/download/Meridian-windows-arm64.zip",
+  linux: "https://github.com/AdamWaldie/meridian/releases/latest/download/Meridian-linux-x86_64.tar.gz",
+  releases: "https://github.com/AdamWaldie/meridian/releases",
   donate: "https://ko-fi.com/igorrivera",
-  build: "https://github.com/YOUR-OWNER/meridian#build-from-source",
-  license: "https://github.com/YOUR-OWNER/meridian/blob/main/LICENSE",
+  build: "https://github.com/AdamWaldie/meridian#build-from-source",
+  license: "https://github.com/AdamWaldie/meridian/blob/main/LICENSE",
 };
 
 (() => {
