@@ -13,12 +13,11 @@ use gtk4 as gtk;
 use meridian_core::{ImportMode, NewProject, Project, TaskItem, TaskStatus, ThemeMode};
 
 use crate::l10n::{self, LANGUAGES, plural, tr};
-use crate::ui::{self, Glyph, Item, Rgb};
+use crate::ui::{self, Glyph, Item};
 use crate::{A, View, pickers};
 
-/// The accent colors of Settings.
-const ACCENTS: [&str; 10] =
-    ["system", "indigo", "blue", "purple", "pink", "red", "orange", "green", "teal", "graphite"];
+/// The accent colors of Settings, beside the desktop's own.
+const ACCENTS: [&str; 9] = ["teal", "blue", "green", "orange", "red", "pink", "purple", "indigo", "graphite"];
 
 /// What a row of the Ctrl K bar does.
 type Run = Rc<dyn Fn()>;
@@ -507,13 +506,6 @@ fn connectors(app: &A, parent: &gtk::Window) {
     window.present();
 }
 
-/// Marks the chosen one of a row of swatches.
-fn mark(swatches: &[(&str, gtk::Button)], chosen: &str) {
-    for (name, swatch) in swatches {
-        if *name == chosen { swatch.add_css_class("meridian-on") } else { swatch.remove_css_class("meridian-on") }
-    }
-}
-
 pub fn settings(app: &A) {
     let (window, body) = modal(app, tr!("Settings"), 440);
     let (appearance, accent) = {
@@ -555,53 +547,50 @@ pub fn settings(app: &A) {
     });
     body.append(&field(tr!("Language"), &language));
 
-    // The accent choices as swatches; the first follows the desktop's accent color.
+    // The desktop's accent color by name, since its square would look like one of the others.
     let accents = ui::hbox(2);
-    let dots: Rc<RefCell<Vec<(&str, gtk::Button)>>> = Rc::default();
-    for choice in ACCENTS {
-        let color = if choice == "system" { app.system_accent() } else { Rgb::token(choice) };
-        let tip = if choice == "system" { tr!("Use the desktop's accent color") } else { ui::color_title(choice) };
-        let (a, all) = (app.clone(), dots.clone());
-        let dot = ui::button(&ui::glyph(Glyph::Dot(color), 22), "bare swatch", tip, move || {
+    let choices: Rc<RefCell<Vec<(&str, gtk::Button)>>> = Rc::default();
+    for choice in std::iter::once("system").chain(ACCENTS) {
+        let (a, all) = (app.clone(), choices.clone());
+        let pick = move || {
             a.st.borrow_mut().accent = choice.into();
             a.save_settings();
             a.refresh();
-            mark(&all.borrow(), choice);
-        });
-        accents.append(&dot);
-        dots.borrow_mut().push((choice, dot));
+            for (name, button) in all.borrow().iter() {
+                pickers::mark(button, *name == choice);
+            }
+        };
+        let button = if choice == "system" {
+            let name = gtk::Label::new(Some(tr!("System")));
+            ui::button(&name, "pill swatch", tr!("Use the desktop's accent color"), pick)
+        } else {
+            ui::button(&pickers::swatch(Some(choice)), "bare swatch", ui::color_title(choice), pick)
+        };
+        pickers::mark(&button, choice == accent);
+        accents.append(&button);
+        choices.borrow_mut().push((choice, button));
     }
-    mark(&dots.borrow(), &accent);
     body.append(&field(tr!("Accent"), &accents));
 
     // The app icons the binary carries: choosing one writes it where launchers look.
     let current = app.st.borrow().icon.clone();
-    let wanted = if current.is_empty() { crate::assets::DEFAULT_ICON } else { &current };
-    let choice = gtk::Grid::new();
-    choice.set_tooltip_text(Some(tr!("Launchers may show the new icon only after you log in again.")));
-    let tiles: Rc<RefCell<Vec<(&str, gtk::Button)>>> = Rc::default();
-    for (at, (name, _)) in crate::assets::ICONS.iter().enumerate() {
-        let picture = gtk::Image::from_paintable(crate::assets::icon_texture(name).as_ref());
-        picture.set_pixel_size(24);
-        let (a, all) = (app.clone(), tiles.clone());
-        let tile =
-            ui::button(&picture, "bare swatch", &name.replace('-', ", "), move || {
-                match crate::assets::set_icon(name) {
-                    Ok(()) => {
-                        a.st.borrow_mut().icon = name.to_string();
-                        a.save_settings();
-                        a.refresh();
-                        mark(&all.borrow(), name);
-                    }
-                    Err(error) => a.error(&tr!("Couldn't write {0}: {1}", crate::assets::icon_path().display(), error)),
-                }
-            });
-        // Each style's light tile sits under its dark one.
-        choice.attach(&tile, at as i32 / 2, at as i32 % 2, 1, 1);
-        tiles.borrow_mut().push((name, tile));
-    }
-    mark(&tiles.borrow(), wanted);
-    body.append(&field(tr!("App icon"), &choice));
+    let a = app.clone();
+    let icon = pickers::app_icon_button(
+        if current.is_empty() { crate::assets::DEFAULT_ICON } else { &current },
+        move |name| match crate::assets::set_icon(name) {
+            Ok(()) => {
+                a.st.borrow_mut().icon = name.to_string();
+                a.save_settings();
+                a.refresh();
+                true
+            }
+            Err(error) => {
+                a.error(&tr!("Couldn't write {0}: {1}", crate::assets::icon_path().display(), error));
+                false
+            }
+        },
+    );
+    body.append(&field(tr!("App icon"), &icon));
 
     let data = ui::hbox(8);
     let a = app.clone();

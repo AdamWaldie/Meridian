@@ -1,11 +1,11 @@
-//! Two popovers: the project icon picker and the theme editor. Both apply every change at once and
-//! stay open over it.
+//! Three popovers: the project icon picker, the app icon, and the theme editor. Each applies every
+//! change at once and stays open over it.
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use gtk::prelude::*;
-use gtk::{gdk, gio, glib};
+use gtk::{gdk, glib};
 use gtk4 as gtk;
 use meridian_core::{Project, ThemeMode};
 
@@ -31,124 +31,34 @@ fn popover(anchor: &impl IsA<gtk::Widget>, side: gtk::PositionType, child: &impl
         let (x, y, w, h) = (bounds.x() as i32, bounds.y() as i32, bounds.width() as i32, bounds.height() as i32);
         pop.set_pointing_to(Some(&gdk::Rectangle::new(x, y, w.max(1), h.max(1))));
     }
+    drop_when_closed(&pop);
+    pop
+}
+
+fn drop_when_closed(pop: &gtk::Popover) {
     pop.connect_closed(|pop| {
         let pop = pop.clone();
         glib::idle_add_local_once(move || pop.unparent());
     });
-    pop
+}
+
+/// Puts `next` where `pop` is, to open in its place.
+fn place_like(next: &impl IsA<gtk::Popover>, pop: &gtk::Popover) {
+    let next = next.upcast_ref::<gtk::Popover>();
+    if let Some(parent) = pop.parent() {
+        next.set_parent(&parent);
+        next.set_pointing_to(Some(&pop.pointing_to().1));
+        next.set_position(pop.position());
+        drop_when_closed(next);
+    }
 }
 
 // ---- icon picker ----
 
-/// Shows other items in a grid.
-type Show = Rc<dyn Fn(&[&str])>;
-
-struct Emoji {
-    text: String,
-    /// The name and keywords, lowercased, for search.
-    words: String,
-    /// The place of its category in `categories`.
-    category: usize,
-}
-
-/// The category bar: name, icon, and the groups of GTK's emoji data in it.
-fn categories() -> [(&'static str, &'static str, &'static [u32]); 8] {
-    [
-        (tr!("Smileys & People"), "face.smiling", &[0, 1]),
-        (tr!("Animals & Nature"), "sun.max.fill", &[3]),
-        (tr!("Food & Drink"), "cup.and.saucer.fill", &[4]),
-        (tr!("Activity"), "medal", &[6]),
-        (tr!("Travel & Places"), "car.fill", &[5]),
-        (tr!("Objects"), "gift.fill", &[7]),
-        (tr!("Symbols"), "heart.fill", &[8]),
-        (tr!("Flags"), "flag.fill", &[9]),
-    ]
-}
-
-/// Every emoji, category after category, from the data GTK carries for its own emoji chooser: no
-/// table of ours to keep up with Unicode. Empty if a later GTK changes the data's shape.
-fn emoji_catalog() -> Vec<Emoji> {
-    let Ok(bytes) = gio::resources_lookup_data("/org/gtk/libgtk/emoji/en.data", gio::ResourceLookupFlags::NONE) else {
-        return Vec::new();
-    };
-    let Ok(shape) = glib::VariantType::new("a(aussasu)") else { return Vec::new() };
-    let data = glib::Variant::from_bytes_with_type(&bytes, &shape);
-    if !data.is_normal_form() {
-        return Vec::new();
-    }
-    let categories = categories();
-    let mut all: Vec<Emoji> = data
-        .iter()
-        .filter_map(|entry| {
-            let codes: Vec<u32> = entry.child_value(0).get()?;
-            let name: String = entry.child_value(1).get()?;
-            let keywords: Vec<String> = entry.child_value(3).get()?;
-            let group: u32 = entry.child_value(4).get()?;
-            let category = categories.iter().position(|(_, _, groups)| groups.contains(&group))?;
-            // A zero marks where a skin tone would go; without it the emoji is the plain one.
-            let text: String =
-                codes.iter().filter(|code| **code != 0).filter_map(|code| char::from_u32(*code)).collect();
-            Some(Emoji { text, words: format!("{name} {}", keywords.join(" ")).to_lowercase(), category })
-        })
-        .collect();
-    all.sort_by_key(|emoji| emoji.category);
-    all
-}
-
-/// A grid of picks, eight a row; only the rows in view have widgets. Returns it with a function
-/// that shows other items. A click on a cell runs `pick`.
-fn grid(cell: fn(&str) -> gtk::Widget, current: Rc<RefCell<String>>, pick: Rc<dyn Fn(&str)>) -> (gtk::GridView, Show) {
-    let selection = gtk::SingleSelection::new(None::<gtk::StringList>);
-    selection.set_autoselect(false);
-    selection.set_can_unselect(true);
-    let factory = gtk::SignalListItemFactory::new();
-    factory.connect_bind(move |_, item| {
-        let Some(item) = item.downcast_ref::<gtk::ListItem>() else { return };
-        let text = item.item().and_downcast::<gtk::StringObject>().map(|s| s.string()).unwrap_or_default();
-        item.set_child(Some(&cell(&text)));
-    });
-    let view = gtk::GridView::new(Some(selection.clone()), Some(factory));
-    view.set_min_columns(8);
-    view.set_max_columns(8);
-    view.add_css_class("meridian-grid");
-
-    // Showing other items moves the selection too; only a click is a pick.
-    let quiet = Rc::new(Cell::new(false));
-    let silenced = quiet.clone();
-    selection.connect_selected_item_notify(move |selection| {
-        if silenced.get() {
-            return;
-        }
-        if let Some(picked) = selection.selected_item().and_downcast::<gtk::StringObject>() {
-            pick(&picked.string());
-        }
-    });
-    let show: Show = Rc::new(move |items: &[&str]| {
-        quiet.set(true);
-        selection.set_model(Some(&gtk::StringList::new(items)));
-        let at = items.iter().position(|item| *item == current.borrow().as_str());
-        selection.set_selected(at.map(|at| at as u32).unwrap_or(gtk::INVALID_LIST_POSITION));
-        quiet.set(false);
-    });
-    (view, show)
-}
-
-fn scrolled(child: &impl IsA<gtk::Widget>) -> gtk::ScrolledWindow {
-    gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).vexpand(true).child(child).build()
-}
-
-/// A project's icon, picked like a space icon in Arc: Emoji or Icon, and a trash button that clears
-/// it. `pick` gets an emoji, an SF Symbol name, or nothing.
+/// A project's icon: one of the drawn ones, an emoji from the desktop's own chooser, or none. `pick`
+/// gets an SF Symbol name, an emoji, or nothing.
 pub fn icon_picker(anchor: &impl IsA<gtk::Widget>, side: gtk::PositionType, icon: &str, pick: impl Fn(&str) + 'static) {
-    let current = Rc::new(RefCell::new(icon.to_string()));
-    let (held, pick) = (current.clone(), Rc::new(pick));
-    let pick: Rc<dyn Fn(&str)> = Rc::new(move |icon: &str| {
-        if *held.borrow() != icon {
-            held.replace(icon.to_string());
-            pick(icon);
-        }
-    });
-
+    let pick: Rc<dyn Fn(&str)> = Rc::new(pick);
     let body = ui::vbox(10);
     body.set_size_request(280, 330);
     body.set_margin_top(6);
@@ -156,104 +66,178 @@ pub fn icon_picker(anchor: &impl IsA<gtk::Widget>, side: gtk::PositionType, icon
     body.set_margin_start(6);
     body.set_margin_end(6);
 
-    let emoji = emoji_catalog();
-    let (emoji_view, show_emoji) = grid(
-        |text| {
-            let label = gtk::Label::new(Some(text));
-            label.add_css_class("meridian-emoji");
-            label.upcast()
-        },
-        current.clone(),
-        pick.clone(),
-    );
-    let all: Rc<Vec<Emoji>> = Rc::new(emoji);
-    let texts: Vec<&str> = all.iter().map(|e| e.text.as_str()).collect();
-    show_emoji(&texts);
-    let (symbol_view, show_symbols) =
-        grid(|name| ui::glyph(Glyph::Symbol(ui::symbol(name)), 20).upcast(), current.clone(), pick.clone());
+    // A grid of eight a row; only the rows in view have widgets.
     let names: Vec<&str> = icons::SYMBOLS[..icons::PICKER].iter().map(|(name, _)| *name).collect();
-    show_symbols(&names);
-
-    // Emoji: search, the grid, and the categories, which jump to their first emoji.
-    let emoji_tab = ui::vbox(8);
-    let search = gtk::SearchEntry::new();
-    search.set_placeholder_text(Some(tr!("Search")));
-    search.add_css_class("meridian-search");
-    emoji_tab.append(&search);
-    let emoji_scroll = scrolled(&emoji_view);
-    emoji_tab.append(&emoji_scroll);
-    emoji_tab.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-    let (catalog, show) = (all.clone(), show_emoji.clone());
-    search.connect_search_changed(move |search| {
-        let query = search.text().to_lowercase();
-        let words: Vec<&str> = query.split_whitespace().collect();
-        let found: Vec<&str> =
-            catalog.iter().filter(|e| words.iter().all(|w| e.words.contains(w))).map(|e| e.text.as_str()).collect();
-        show(&found);
+    let selection = gtk::SingleSelection::new(Some(gtk::StringList::new(&names)));
+    selection.set_autoselect(false);
+    selection.set_can_unselect(true);
+    // By drawing, since older icons are stored without the grid's `.fill`.
+    let drawn = !icon.is_empty() && !ui::is_emoji(icon);
+    let at = names.iter().position(|name| drawn && ui::symbol(name) == ui::symbol(icon));
+    selection.set_selected(at.map_or(gtk::INVALID_LIST_POSITION, |at| at as u32));
+    let factory = gtk::SignalListItemFactory::new();
+    factory.connect_bind(|_, item| {
+        let Some(item) = item.downcast_ref::<gtk::ListItem>() else { return };
+        let name = item.item().and_downcast::<gtk::StringObject>().map(|s| s.string()).unwrap_or_default();
+        item.set_child(Some(&ui::glyph(Glyph::Symbol(ui::symbol(&name)), 20)));
     });
-    let jumps = ui::hbox(0);
-    jumps.set_homogeneous(true);
-    for (index, (name, symbol, _)) in categories().iter().enumerate() {
-        let (catalog, search, scroll) = (all.clone(), search.clone(), emoji_scroll.clone());
-        let jump = ui::button(&ui::glyph(Glyph::Symbol(ui::symbol(symbol)), 16), "bare dim", name, move || {
-            search.set_text("");
-            let first = catalog.iter().position(|e| e.category == index).unwrap_or(0);
-            let (row, rows) = ((first / 8) as f64, catalog.len().div_ceil(8).max(1) as f64);
-            // After the grid has every emoji again and has measured itself.
-            let scroll = scroll.clone();
-            glib::timeout_add_local_once(std::time::Duration::from_millis(200), move || {
-                let adjustment = scroll.vadjustment();
-                adjustment.set_value(adjustment.upper() * row / rows);
-            });
+    let view = gtk::GridView::new(Some(selection.clone()), Some(factory));
+    view.set_min_columns(8);
+    view.set_max_columns(8);
+    view.add_css_class("meridian-grid");
+    let picked = pick.clone();
+    selection.connect_selected_item_notify(move |selection| {
+        if let Some(name) = selection.selected_item().and_downcast::<gtk::StringObject>() {
+            picked(&name.string());
+        }
+    });
+    body.append(
+        &gtk::ScrolledWindow::builder().hscrollbar_policy(gtk::PolicyType::Never).vexpand(true).child(&view).build(),
+    );
+
+    let foot = ui::hbox(8);
+    let pop = popover(anchor, side, &body);
+    let (weak, picked) = (pop.downgrade(), pick.clone());
+    foot.append(&ui::text_button("Emoji…", "pill", move || {
+        let Some(pop) = weak.upgrade() else { return };
+        let chooser = gtk::EmojiChooser::new();
+        let picked = picked.clone();
+        chooser.connect_emoji_picked(move |_, emoji| picked(emoji));
+        place_like(&chooser, &pop);
+        pop.popdown();
+        chooser.popup();
+    }));
+    let clear = ui::text_button(tr!("No icon"), "pill", move || {
+        selection.set_selected(gtk::INVALID_LIST_POSITION);
+        pick("");
+    });
+    foot.append(&clear);
+    body.append(&foot);
+    pop.popup();
+    if let Some(at) = at {
+        // Once the grid has measured itself.
+        glib::timeout_add_local_once(std::time::Duration::from_millis(100), move || {
+            view.scroll_to(at as u32, gtk::ListScrollFlags::NONE, None);
         });
-        jumps.append(&jump);
     }
-    emoji_tab.append(&jumps);
+}
 
-    let stack = gtk::Stack::new();
-    stack.add_named(&emoji_tab, Some("emoji"));
-    stack.add_named(&scrolled(&symbol_view), Some("icon"));
-    stack.set_vexpand(true);
+// ---- app icon ----
 
-    // Emoji and Icon on a capsule, the chosen one on the accent; the trash beside them.
-    let head = ui::hbox(8);
-    head.set_halign(gtk::Align::Center);
-    let tabs = ui::hbox(0);
-    tabs.add_css_class("meridian-tabs");
-    tabs.set_homogeneous(true);
-    tabs.set_size_request(150, -1);
-    let buttons: Vec<gtk::Button> = ["Emoji", tr!("Icon")].iter().map(|title| gtk::Button::with_label(title)).collect();
-    let choose = {
-        let (stack, buttons) = (stack.clone(), buttons.clone());
-        Rc::new(move |tab: usize| {
-            stack.set_visible_child_name(["emoji", "icon"][tab]);
-            for (index, button) in buttons.iter().enumerate() {
-                if index == tab { button.add_css_class("meridian-on") } else { button.remove_css_class("meridian-on") }
+/// The name of an app icon's style, `columns` for one.
+fn style_title(style: &str) -> &str {
+    match style {
+        "columns" => tr!("Columns"),
+        "roadmap" => tr!("Roadmap"),
+        "checkmark" => tr!("Check"),
+        "stack" => tr!("Stack"),
+        "cycle" => tr!("Cycle"),
+        "forward" => tr!("Forward"),
+        "modules" => tr!("Modules"),
+        "progress" => tr!("Progress"),
+        "checklist" => tr!("Checklist"),
+        "focus" => tr!("Focus"),
+        other => other,
+    }
+}
+
+fn look_title(look: &str) -> &'static str {
+    if look == "light" { tr!("Light") } else { tr!("Dark") }
+}
+
+/// The style and look in an app icon's name: `columns-dark` is `("columns", "dark")`.
+fn style_and_look(name: &str) -> (&str, &str) {
+    name.split_once('-').unwrap_or((name, "dark"))
+}
+
+fn app_icon(name: &str, size: i32) -> gtk::Image {
+    let picture = gtk::Image::from_paintable(crate::assets::icon_texture(name).as_ref());
+    picture.set_pixel_size(size);
+    picture
+}
+
+/// The app icon as a button that opens the choice: a light or a dark tile, and ten marks. `pick`
+/// says whether the icon could be put in place.
+pub fn app_icon_button(current: &str, pick: impl Fn(&'static str) -> bool + 'static) -> gtk::Button {
+    let chosen = Rc::new(RefCell::new(current.to_string()));
+    let face = ui::hbox(8);
+    let button = ui::button(&face, "pill", tr!("Launchers may show the new icon only after you log in again."), || {});
+    button.set_halign(gtk::Align::Start);
+    let show_face = Rc::new(move |name: &str| {
+        while let Some(child) = face.first_child() {
+            face.remove(&child);
+        }
+        let (style, look) = style_and_look(name);
+        face.append(&app_icon(name, 24));
+        face.append(&gtk::Label::new(Some(&format!("{} · {}", style_title(style), look_title(look)))));
+    });
+    show_face(current);
+    let pick = Rc::new(pick);
+    button.connect_clicked(move |button| {
+        let body = ui::vbox(10);
+        body.set_margin_top(6);
+        body.set_margin_bottom(6);
+        body.set_margin_start(6);
+        body.set_margin_end(6);
+        let tabs = ui::hbox(0);
+        tabs.add_css_class("meridian-tabs");
+        tabs.set_homogeneous(true);
+        let grids = gtk::Stack::new();
+        let mut looks: Vec<(&str, gtk::Button)> = Vec::new();
+        let tiles: Rc<RefCell<Vec<(&str, gtk::Button)>>> = Rc::default();
+        for look in ["light", "dark"] {
+            let grid = gtk::Grid::new();
+            grid.set_row_spacing(4);
+            grid.set_column_spacing(4);
+            grid.set_column_homogeneous(true);
+            let names =
+                crate::assets::ICONS.iter().map(|(name, _)| *name).filter(|name| style_and_look(name).1 == look);
+            for (at, name) in names.enumerate() {
+                let tile = ui::vbox(4);
+                tile.append(&app_icon(name, 48));
+                tile.append(&gtk::Label::new(Some(style_title(style_and_look(name).0))));
+                let (pick, chosen, show_face, all) = (pick.clone(), chosen.clone(), show_face.clone(), tiles.clone());
+                let on = *chosen.borrow() == name;
+                let tile = ui::button(&tile, "bare swatch", "", move || {
+                    if pick(name) {
+                        chosen.replace(name.into());
+                        show_face(name);
+                        for (other, tile) in all.borrow().iter() {
+                            mark(tile, *other == name);
+                        }
+                    }
+                });
+                mark(&tile, on);
+                grid.attach(&tile, at as i32 % 5, at as i32 / 5, 1, 1);
+                tiles.borrow_mut().push((name, tile));
             }
-        })
-    };
-    for (index, button) in buttons.iter().enumerate() {
-        let choose = choose.clone();
-        button.connect_clicked(move |_| choose(index));
-        tabs.append(button);
-    }
-    head.append(&tabs);
-    let (clear, emoji_shown, symbols_shown, catalog) = (pick.clone(), show_emoji, show_symbols, all.clone());
-    head.append(&ui::button(
-        &ui::glyph(Glyph::Symbol(ui::symbol("trash")), 14),
-        "bare round",
-        tr!("Remove the icon"),
-        move || {
-            clear("");
-            // Shown again so neither grid keeps a highlight.
-            emoji_shown(&catalog.iter().map(|e| e.text.as_str()).collect::<Vec<_>>());
-            symbols_shown(&icons::SYMBOLS[..icons::PICKER].iter().map(|(name, _)| *name).collect::<Vec<_>>());
-        },
-    ));
-    body.append(&head);
-    body.append(&stack);
-    choose(if ui::is_emoji(icon) { 0 } else { 1 });
-    popover(anchor, side, &body).popup();
+            grids.add_named(&grid, Some(look));
+            looks.push((look, ui::button(&gtk::Label::new(Some(look_title(look))), "", "", || {})));
+        }
+        let shown = style_and_look(&chosen.borrow()).1.to_string();
+        grids.set_visible_child_name(&shown);
+        for (look, tab) in &looks {
+            mark(tab, *look == shown);
+            let (grids, look, looks) =
+                (grids.clone(), *look, looks.iter().map(|(l, t)| (*l, t.downgrade())).collect::<Vec<_>>());
+            tab.connect_clicked(move |_| {
+                grids.set_visible_child_name(look);
+                for (other, tab) in &looks {
+                    if let Some(tab) = tab.upgrade() {
+                        mark(&tab, *other == look);
+                    }
+                }
+            });
+            tabs.append(tab);
+        }
+        body.append(&tabs);
+        body.append(&grids);
+        let pop = popover(button, gtk::PositionType::Bottom, &body);
+        // The tiles hold the list of tiles: let go, or they stay in memory.
+        pop.connect_closed(move |_| tiles.borrow_mut().clear());
+        pop.popup();
+    });
+    button
 }
 
 // ---- theme editor ----
@@ -274,7 +258,7 @@ fn picked(project: &Project) -> Option<&str> {
 }
 
 /// A color's square; `None` is the empty one that turns the theme off.
-fn swatch(token: Option<&'static str>) -> gtk::DrawingArea {
+pub fn swatch(token: Option<&'static str>) -> gtk::DrawingArea {
     let area = gtk::DrawingArea::new();
     area.set_content_width(24);
     area.set_content_height(24);
@@ -398,7 +382,7 @@ pub fn theme_editor(
     pop.popup();
 }
 
-fn mark(button: &gtk::Button, on: bool) {
+pub fn mark(button: &gtk::Button, on: bool) {
     if on { button.add_css_class("meridian-on") } else { button.remove_css_class("meridian-on") }
 }
 
