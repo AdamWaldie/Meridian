@@ -29,7 +29,7 @@ symbol decides it, so "❌ GUI · ✅ CLI" counts as ❌).
 |---|---|---|---|---|
 | macOS | 113 | 17 | 20 | 150 |
 | Windows | 112 | 22 | 16 | 150 |
-| Linux | 40 | 54 | 56 | 150 |
+| Linux | 40 | 55 | 55 | 150 |
 
 Headline gaps:
 
@@ -79,7 +79,7 @@ Headline gaps:
 | Delete project with confirmation | ✅ cascading-delete warning | ✅ | ✅ |
 | Project Settings | ◐ name/key/notes/repo/icon/label renames/new label atomic on Save; label color and delete write immediately | ✅ name/key/notes/icon and label names, colors, new and deleted labels atomic on Save; a refused key writes none of it | ◐ name/key/icon/theme only; no notes, repo, or label editing |
 | Git repository linking in GUI | ✅ path field + folder chooser | ◐ Git Repository… in the project menu; typed path only, no folder chooser | ❌ CLI |
-| Project color as its own picker | ❌ color token assigned by rotation at creation, never editable; theme colors are separate | ◐ theme's first color becomes the project color | ❌ color token assigned by rotation at creation, never editable; theme colors are separate |
+| Project color as its own picker | ❌ color token assigned by rotation at creation, never editable; theme colors are separate | ✅ picked in the theme editor | ✅ picked in the theme editor |
 | Project icon picker (emoji + symbols + clear) | ◐ search in emoji tab only; 111 SF Symbols (mostly filled) | ◐ search in both tabs; 92 of the 111 symbols (names that share a drawing show once): 19 drawn from vector paths, rest Segoe glyphs | ◐ search in emoji tab only; 111 symbols redrawn from Phosphor paths |
 | Tabs Overview/Board/Modules/Labels with shortcuts | ✅ ⌘1–4 | ✅ Ctrl+1–4 | ◐ tabs exist, no shortcuts |
 
@@ -212,7 +212,7 @@ Headline gaps:
 | Appearance system/light/dark + accent choice | ✅ follows system accent option | ✅ follows Windows accent option | ✅ follows GNOME scheme/accent when available (other desktops: light unless set); accent defaults to blue, system accent is opt-in |
 | Global interface style (glass vs solid everywhere) | ✅ Liquid Glass / Solid setting | ❌ no setting (the experimental "tinted search and menus" only tints those) | ❌ no setting; always solid |
 | Card glass/solid style | ✅ own setting, real glass effect | ◐ "Acrylic" label over a translucent brush in dark mode only; light cards opaque white (no AcrylicBrush used) | ❌ no setting; always solid |
-| Per-project theme editor (≤3 colors, Auto/Light/Dark, intensity, grain) | ✅ Arc-style dot field, live preview, saves on close | ✅ same editor; swatch pages unlabelled | ✅ same editor incl. live preview |
+| Per-project theme editor (≤3 colors, Auto/Light/Dark, intensity, grain) | ✅ Arc-style dot field, live preview, saves on close | ◐ ten named colors, mode, and strength with live preview; keeps but can't edit a blend or grain | ◐ same as Windows |
 | Theme tint scope (window+sidebar / sidebar only / off) | ✅ | ✅ | ❌ no setting; theme always tints window, sidebar, and page |
 | App icon picker, 10 styles × light/dark look | ✅ live Dock icon; Finder icon updates at next build | ✅ live window icon and matching Start Menu and taskbar shortcuts | ◐ name-only dropdown, no thumbnails; writes hicolor PNG |
 | Interface languages and right-to-left layout | ◐ English, Arabic, Brazilian Portuguese, French, German, Japanese, Korean, Simplified Chinese, Spanish, Ukrainian, and Vietnamese, following the system or Settings › General, from the next time the app opens, with right-to-left layout; the core's error messages and connector text stay as they come | ◐ English, Arabic, Brazilian Portuguese, French, German, Japanese, Korean, Polish, Simplified Chinese, Spanish, Ukrainian, and Vietnamese, following Windows or Settings › General, switched live, with right-to-left layout; the welcome page, connectors, subtasks, and some newer texts stay English | ◐ English, Arabic, Brazilian Portuguese, French, German, Japanese, Korean, Simplified Chinese, Spanish, Ukrainian, and Vietnamese, following the system or Settings, switched at once, with right-to-left layout; the core's error messages and emoji search words stay English |
