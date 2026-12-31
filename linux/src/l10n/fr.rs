@@ -383,17 +383,9 @@ pub const FR: &[(&str, &str)] = &[
     ("Follow the system", "Suivre le système"),
     ("Light sidebar", "Barre latérale claire"),
     ("Dark sidebar", "Barre latérale sombre"),
-    ("Remove the selected color", "Supprimer la couleur sélectionnée"),
-    ("Add a color (up to three)", "Ajouter une couleur (trois au maximum)"),
     (
         "How strong the theme is: faint on the left, solid on the right",
         "Intensité du thème : discret à gauche, plein à droite",
     ),
-    ("Grain", "Grain"),
-    ("Previous colors", "Couleurs précédentes"),
-    ("More colors", "Plus de couleurs"),
     ("No color", "Aucune couleur"),
-    ("Vivid", "Vif"),
-    ("Pastel", "Pastel"),
-    ("Neutral", "Neutre"),
 ];

@@ -23,7 +23,7 @@ pub fn set_dark(dark: bool) {
 pub struct Rgb(pub f64, pub f64, pub f64);
 
 /// Color tokens stored with projects and labels, the same names in every client.
-pub const TOKENS: [&str; 10] = ["indigo", "blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "gray"];
+pub const TOKENS: [&str; 10] = ["teal", "blue", "green", "yellow", "orange", "red", "pink", "purple", "indigo", "gray"];
 
 /// The text color on light surfaces, #192837.
 const INK: Rgb = Rgb(25.0 / 255.0, 40.0 / 255.0, 55.0 / 255.0);
@@ -90,36 +90,6 @@ impl Rgb {
     }
 }
 
-/// A color as hue, saturation, and brightness, each 0 to 1: what the theme editor's handles move.
-#[derive(Clone, Copy, PartialEq)]
-pub struct Hsb(pub f64, pub f64, pub f64);
-
-impl Hsb {
-    pub fn of(c: Rgb) -> Hsb {
-        let (max, min) = (c.0.max(c.1).max(c.2), c.0.min(c.1).min(c.2));
-        let d = max - min;
-        let hue = if d == 0.0 {
-            0.0
-        } else if max == c.0 {
-            ((c.1 - c.2) / d).rem_euclid(6.0)
-        } else if max == c.1 {
-            (c.2 - c.0) / d + 2.0
-        } else {
-            (c.0 - c.1) / d + 4.0
-        };
-        Hsb(hue / 6.0, if max == 0.0 { 0.0 } else { d / max }, max)
-    }
-
-    pub fn rgb(self) -> Rgb {
-        let h = self.0.rem_euclid(1.0) * 6.0;
-        let f = |n: f64| {
-            let k = (n + h).rem_euclid(6.0);
-            self.2 - self.2 * self.1 * k.min(4.0 - k).clamp(0.0, 1.0)
-        };
-        Rgb(f(5.0), f(3.0), f(1.0))
-    }
-}
-
 /// The theme colors of a project, or its color token when none are set.
 pub fn theme_colors(project: &Project) -> Vec<Rgb> {
     let colors: Vec<Rgb> = project.theme_colors.iter().filter_map(|c| Rgb::hex(c)).collect();
@@ -128,7 +98,7 @@ pub fn theme_colors(project: &Project) -> Vec<Rgb> {
 
 /// Named colors for this project and appearance, then the fixed rules. Every color is mixed here to
 /// an opaque one, so the window paints two gradients and flat fills: nothing to blend per frame.
-/// The sidebar takes the gradient at 0.04 + 0.12 x intensity, the page a wash of it at 0.22 x intensity.
+/// The sidebar takes the gradient at 0.16 x intensity, the page a wash of it at 0.22 x intensity.
 /// The surfaces under it are the Windows client's (`Ui.cs`: SolidBase, Layer, SolidLayer, CardStroke).
 pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String {
     let (colors, mode, intensity) = match project {
@@ -148,7 +118,7 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
     };
     let slate = |hex: &str| Rgb::hex(hex).unwrap_or(Rgb::gray(0.5));
     let base = slate(if side_dark { "111D29" } else { "E2E9EE" });
-    let strength = (0.04 + 0.12 * intensity) * if side_dark { 0.8 } else { 1.0 };
+    let strength = 0.16 * intensity * if side_dark { 0.8 } else { 1.0 };
     let win = stops.map(|s| base.mix(s, strength).css());
     // The page: the window background color with the same gradient washed over it.
     let page_base = slate(if dark { "192837" } else { "F1F5F8" });
@@ -1338,16 +1308,6 @@ mod tests {
                 assert!(css.contains(&format!("@define-color {name} ")), "{name} is used but never defined");
             }
         }
-    }
-
-    #[test]
-    fn hue_saturation_brightness_round_trips() {
-        for hex in ["#E5484D", "#12A594", "#3E63DD", "#FFFFFF", "#000000", "#747474"] {
-            let color = Rgb::hex(hex).unwrap();
-            assert_eq!(Hsb::of(color).rgb().css(), hex);
-        }
-        assert_eq!(Hsb(0.0, 1.0, 1.0).rgb().css(), "#FF0000");
-        assert_eq!(Hsb(1.0 / 3.0, 1.0, 1.0).rgb().css(), "#00FF00");
     }
 
     /// Every icon's path reads to its end and stays on the 256 grid: a misread number or arc flag

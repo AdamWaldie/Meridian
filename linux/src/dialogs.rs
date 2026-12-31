@@ -245,6 +245,7 @@ pub fn edit_theme(app: &A, project: &Project) {
             match (draft, stored) {
                 (Some(draft), Some(stored)) => {
                     b.act(b.store.update_project(Project {
+                        color: draft.color.clone(),
                         theme_colors: draft.theme_colors.clone(),
                         theme_mode: draft.theme_mode,
                         theme_intensity: draft.theme_intensity,
@@ -316,6 +317,7 @@ pub fn edit_project(app: &A, project: Option<Project>) {
             move |edited| {
                 {
                     let mut d = d.borrow_mut();
+                    d.color = edited.color.clone();
                     d.theme_colors = edited.theme_colors.clone();
                     (d.theme_mode, d.theme_intensity, d.theme_grain) =
                         (edited.theme_mode, edited.theme_intensity, edited.theme_grain);

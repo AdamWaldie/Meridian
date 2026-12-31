@@ -362,17 +362,9 @@ pub const VI: &[(&str, &str)] = &[
     ("Follow the system", "Theo hệ thống"),
     ("Light sidebar", "Thanh bên sáng"),
     ("Dark sidebar", "Thanh bên tối"),
-    ("Remove the selected color", "Gỡ màu đã chọn"),
-    ("Add a color (up to three)", "Thêm một màu (tối đa ba màu)"),
     (
         "How strong the theme is: faint on the left, solid on the right",
         "Độ đậm của chủ đề: nhạt ở bên trái, đậm ở bên phải",
     ),
-    ("Grain", "Độ hạt"),
-    ("Previous colors", "Màu trước đó"),
-    ("More colors", "Thêm màu"),
     ("No color", "Không màu"),
-    ("Vivid", "Rực rỡ"),
-    ("Pastel", "Pastel"),
-    ("Neutral", "Trung tính"),
 ];

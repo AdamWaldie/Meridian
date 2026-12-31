@@ -376,17 +376,9 @@ pub const DE: &[(&str, &str)] = &[
     ("Follow the system", "Wie das System"),
     ("Light sidebar", "Helle Seitenleiste"),
     ("Dark sidebar", "Dunkle Seitenleiste"),
-    ("Remove the selected color", "Ausgewählte Farbe entfernen"),
-    ("Add a color (up to three)", "Farbe hinzufügen (bis zu drei)"),
     (
         "How strong the theme is: faint on the left, solid on the right",
         "Stärke des Designs: links dezent, rechts deckend",
     ),
-    ("Grain", "Körnung"),
-    ("Previous colors", "Vorherige Farben"),
-    ("More colors", "Mehr Farben"),
     ("No color", "Keine Farbe"),
-    ("Vivid", "Kräftig"),
-    ("Pastel", "Pastell"),
-    ("Neutral", "Neutral"),
 ];

@@ -133,11 +133,11 @@ gridview.meridian-grid > child:hover { background: alpha(currentColor, 0.09); }
 gridview.meridian-grid > child:selected { background: alpha(currentColor, 0.18); }
 .meridian-emoji { font-size: 20px; }
 popover entry.meridian-search { background: alpha(currentColor, 0.08); color: inherit; border: none; box-shadow: none; border-radius: 3px; min-height: 28px; }
-.meridian-field { background: alpha(currentColor, 0.07); border-radius: 3px; }
-button.meridian-mode { min-width: 34px; min-height: 34px; padding: 0; opacity: 0.6; }
-button.meridian-mode.meridian-on { opacity: 1; box-shadow: inset 0 0 0 2px @accent; }
 button.meridian-swatch { padding: 3px; }
+scale { padding: 8px 4px; }
+scale trough { background: alpha(currentColor, 0.18); border: none; min-height: 4px; border-radius: 2px; }
+scale highlight { background: @accent; border: none; min-height: 4px; border-radius: 2px; }
+scale slider { background: @accent; border: none; box-shadow: none; min-width: 8px; min-height: 20px; margin: -8px 0; border-radius: 2px; }
+scale:focus-visible slider { outline: 2px solid currentColor; outline-offset: 1px; }
 button.meridian-swatch.meridian-on { box-shadow: inset 0 0 0 2px alpha(currentColor, 0.8); }
 button.meridian-bare:disabled { opacity: 0.3; }
-.meridian-page-dot { min-width: 5px; min-height: 5px; border-radius: 9999px; background: alpha(currentColor, 0.25); }
-.meridian-page-dot.meridian-on { background: alpha(currentColor, 0.6); }

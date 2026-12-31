@@ -365,17 +365,9 @@ pub const UK: &[(&str, &str)] = &[
     ("Follow the system", "Як у системі"),
     ("Light sidebar", "Світла бічна панель"),
     ("Dark sidebar", "Темна бічна панель"),
-    ("Remove the selected color", "Прибрати вибраний колір"),
-    ("Add a color (up to three)", "Додати колір (до трьох)"),
     (
         "How strong the theme is: faint on the left, solid on the right",
         "Насиченість теми: ліворуч ледь помітна, праворуч повна",
     ),
-    ("Grain", "Зернистість"),
-    ("Previous colors", "Попередні кольори"),
-    ("More colors", "Більше кольорів"),
     ("No color", "Без кольору"),
-    ("Vivid", "Яскраві"),
-    ("Pastel", "Пастельні"),
-    ("Neutral", "Нейтральні"),
 ];
