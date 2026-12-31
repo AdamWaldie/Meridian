@@ -1599,7 +1599,7 @@
     <value>Варіант</value>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>Біла або чорна плитка. Вона не змінюється у світлому й темному режимах.</value>
+    <value>Світла або темна плитка. Вона не змінюється у світлому й темному режимах.</value>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>Іконка застосунку</value>

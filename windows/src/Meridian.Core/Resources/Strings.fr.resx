@@ -1599,7 +1599,7 @@ Activez Paramètres › Général › « Ajouter meridian au PATH » pour l’
     <value>Aspect</value>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>Une tuile blanche ou noire. Elle garde son aspect en mode clair comme sombre.</value>
+    <value>Une tuile claire ou foncée. Elle garde son aspect en mode clair comme sombre.</value>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>Icône de l’application</value>

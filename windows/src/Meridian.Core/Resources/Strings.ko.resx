@@ -1599,7 +1599,7 @@
     <value>스타일</value>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>흰색 또는 검은색 타일입니다. 밝은 모드와 어두운 모드에서 모양이 유지됩니다.</value>
+    <value>밝은색 또는 어두운색 타일입니다. 밝은 모드와 어두운 모드에서 모양이 유지됩니다.</value>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>앱 아이콘</value>

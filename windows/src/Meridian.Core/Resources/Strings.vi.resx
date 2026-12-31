@@ -1598,7 +1598,7 @@ Bật Cài đặt › Chung › «Thêm meridian vào PATH» để dùng lệnh 
     <value>Diện mạo</value>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>Ô trắng hoặc đen, giữ nguyên diện mạo ở chế độ sáng và tối.</value>
+    <value>Ô sáng hoặc tối, giữ nguyên diện mạo ở chế độ sáng và tối.</value>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>Biểu tượng ứng dụng</value>

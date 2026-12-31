@@ -1599,7 +1599,7 @@ Aktiviere Einstellungen › Allgemein › „meridian zu PATH hinzufügen“, um
     <value>Variante</value>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>Eine weiße oder schwarze Kachel. Sie bleibt im hellen und dunklen Modus gleich.</value>
+    <value>Eine helle oder dunkle Kachel. Sie bleibt im hellen und dunklen Modus gleich.</value>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>App-Symbol</value>

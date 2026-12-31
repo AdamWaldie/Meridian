@@ -2124,7 +2124,7 @@ Turn on Settings › General › “Add meridian to PATH” to use it from any t
     <comment>Setting title</comment>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>A white or a black tile. It keeps its look in light and dark mode.</value>
+    <value>A light or a dark tile. It keeps its look in light and dark mode.</value>
     <comment>Setting description</comment>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">

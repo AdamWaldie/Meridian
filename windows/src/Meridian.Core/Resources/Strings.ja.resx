@@ -1599,7 +1599,7 @@
     <value>見た目</value>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>白または黒のタイル。ライト モードでもダーク モードでも見た目は変わりません。</value>
+    <value>明るいタイルまたは暗いタイル。ライト モードでもダーク モードでも見た目は変わりません。</value>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>アプリのアイコン</value>

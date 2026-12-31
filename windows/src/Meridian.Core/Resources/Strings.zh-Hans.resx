@@ -2124,7 +2124,7 @@
     <comment>Setting title</comment>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>白色或黑色底板，在浅色和深色模式下保持不变。</value>
+    <value>浅色或深色底板，在浅色和深色模式下保持不变。</value>
     <comment>Setting description</comment>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">

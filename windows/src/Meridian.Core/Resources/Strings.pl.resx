@@ -1599,7 +1599,7 @@ Włącz Ustawienia › Ogólne › „Dodaj meridian do PATH”, aby używać go
     <value>Wariant</value>
   </data>
   <data name="Setting_AppIconLook_Desc" xml:space="preserve">
-    <value>Biały lub czarny kafelek. Wygląda tak samo w trybie jasnym i ciemnym.</value>
+    <value>Jasny lub ciemny kafelek. Wygląda tak samo w trybie jasnym i ciemnym.</value>
   </data>
   <data name="Setting_AppIcon" xml:space="preserve">
     <value>Ikona aplikacji</value>
