@@ -419,6 +419,7 @@ public sealed class SettingsWindow : Window
             description is null ? null : Ui.Text(description, 13, null, Ui.TextSecondary, wrap: true));
         text.VerticalAlignment = VerticalAlignment.Center;
         var icon = glyph is null ? null : Ui.Icon(glyph, 18, Ui.TextSecondary).Margin(0, 0, 16, 0);
+        if (stacked && icon is not null) icon.VerticalAlignment = VerticalAlignment.Top;
         var grid = stacked ? Ui.Columns("auto,*", icon, Ui.Column(12, text, control)) : Ui.Columns("auto,*,auto", icon, text, control);
         if (control is FrameworkElement element)
         {

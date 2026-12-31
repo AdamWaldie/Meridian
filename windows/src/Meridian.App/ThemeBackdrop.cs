@@ -95,7 +95,7 @@ public sealed class ThemeBackdrop
         }
         gradient.Opacity = showingWelcome
             ? (dark ? 0.24 : 0.16)
-            : theme.Intensity * 0.3;
+            : theme.Intensity * 0.16;
         grain.Opacity = grainVisible ? theme.Grain * (dark ? 0.22 : 0.3) : 0;
         grain.Visibility = grainVisible ? Visibility.Visible : Visibility.Collapsed;
         if (grainVisible && lastRootSize.Width > 0 && lastRootSize.Height > 0) LayoutGrain(lastRootSize);
